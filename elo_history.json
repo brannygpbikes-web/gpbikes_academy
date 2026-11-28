@@ -9456,6 +9456,15 @@
             "track": "",
             "finish": 5,
             "race_id": "4417079a45ed3566db449f43e93681581fd946fb5287a29e8892d09d96244eae"
+        },
+        {
+            "date": "2026-11-28T18:13:13",
+            "elo": 1011,
+            "elo_before": 1011,
+            "change": 0,
+            "track": "",
+            "finish": 3,
+            "race_id": "55ea2d66082ff5560750639d67d5eefd7b539cda8b4dd20382c4427f7718db00"
         }
     ],
     "s1r2p": [
@@ -10638,6 +10647,15 @@
             "track": "",
             "finish": 1,
             "race_id": "228674c4317bf93a1f927fc911d9833341c1f8aef26206e173a27f842be6b03b"
+        },
+        {
+            "date": "2026-11-28T18:13:13",
+            "elo": 1100,
+            "elo_before": 1096,
+            "change": 4,
+            "track": "",
+            "finish": 2,
+            "race_id": "55ea2d66082ff5560750639d67d5eefd7b539cda8b4dd20382c4427f7718db00"
         }
     ],
     "Sergi04ab": [
@@ -11805,6 +11823,15 @@
             "track": "",
             "finish": 3,
             "race_id": "9231d5c0ae06bafd3550cdbfa7ccf4261d4770fae61c7e8784c6d983f3f10c75"
+        },
+        {
+            "date": "2026-11-28T18:13:13",
+            "elo": 1008,
+            "elo_before": 990,
+            "change": 18,
+            "track": "",
+            "finish": 1,
+            "race_id": "55ea2d66082ff5560750639d67d5eefd7b539cda8b4dd20382c4427f7718db00"
         }
     ],
     "AwashMicrobe": [
@@ -11887,6 +11914,28 @@
             "track": "",
             "finish": 3,
             "race_id": "a83b66c7dff946b30839dcc128871e9bd19e3f03d4cb357c0213a2af49da9f4b"
+        }
+    ],
+    "cri": [
+        {
+            "date": "2026-11-28T18:13:13",
+            "elo": 993,
+            "elo_before": 1000,
+            "change": -7,
+            "track": "",
+            "finish": 4,
+            "race_id": "55ea2d66082ff5560750639d67d5eefd7b539cda8b4dd20382c4427f7718db00"
+        }
+    ],
+    "Aggressive Tax collector": [
+        {
+            "date": "2026-11-28T18:13:13",
+            "elo": 985,
+            "elo_before": 1000,
+            "change": -15,
+            "track": "",
+            "finish": 5,
+            "race_id": "55ea2d66082ff5560750639d67d5eefd7b539cda8b4dd20382c4427f7718db00"
         }
     ]
 }
