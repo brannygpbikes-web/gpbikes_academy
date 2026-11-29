@@ -206,6 +206,15 @@
             "track": "",
             "finish": 1,
             "race_id": "e0116bc4e1aea9838a2b98e2c9aaca522ce3ed1597554183a86c7dd1bcb89368"
+        },
+        {
+            "date": "2026-11-29T18:52:41",
+            "elo": 1097,
+            "elo_before": 1095,
+            "change": 2,
+            "track": "",
+            "finish": 2,
+            "race_id": "131302ff2f47e115f61f9fefda533382b6d35c0d44139c27d94a182bce9279a8"
         }
     ],
     "branny": [
@@ -397,6 +406,15 @@
             "track": "",
             "finish": 6,
             "race_id": "e0116bc4e1aea9838a2b98e2c9aaca522ce3ed1597554183a86c7dd1bcb89368"
+        },
+        {
+            "date": "2026-11-29T18:52:41",
+            "elo": 1050,
+            "elo_before": 1034,
+            "change": 16,
+            "track": "",
+            "finish": 1,
+            "race_id": "131302ff2f47e115f61f9fefda533382b6d35c0d44139c27d94a182bce9279a8"
         }
     ],
     "Miquel_Sinke60": [
@@ -9645,6 +9663,15 @@
             "track": "",
             "finish": 3,
             "race_id": "55ea2d66082ff5560750639d67d5eefd7b539cda8b4dd20382c4427f7718db00"
+        },
+        {
+            "date": "2026-11-29T18:52:41",
+            "elo": 1007,
+            "elo_before": 1011,
+            "change": -4,
+            "track": "",
+            "finish": 3,
+            "race_id": "131302ff2f47e115f61f9fefda533382b6d35c0d44139c27d94a182bce9279a8"
         }
     ],
     "s1r2p": [
@@ -12268,6 +12295,17 @@
             "track": "",
             "finish": 5,
             "race_id": "e0116bc4e1aea9838a2b98e2c9aaca522ce3ed1597554183a86c7dd1bcb89368"
+        }
+    ],
+    "ShadowDrippZ": [
+        {
+            "date": "2026-11-29T18:52:41",
+            "elo": 986,
+            "elo_before": 1000,
+            "change": -14,
+            "track": "",
+            "finish": 4,
+            "race_id": "131302ff2f47e115f61f9fefda533382b6d35c0d44139c27d94a182bce9279a8"
         }
     ]
 }
