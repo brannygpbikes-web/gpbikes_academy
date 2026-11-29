@@ -16,10 +16,10 @@
         "grade": "C"
     },
     "AhyaAL": {
-        "safety": 207,
-        "races": 19,
+        "safety": 212,
+        "races": 20,
         "contacts": 11,
-        "clean_races": 13,
+        "clean_races": 14,
         "large_lobby_clean_streak": 0,
         "grade": "A"
     },
@@ -1806,6 +1806,22 @@
         "races": 1,
         "contacts": 0,
         "clean_races": 1,
+        "large_lobby_clean_streak": 0,
+        "grade": "B"
+    },
+    "sbara": {
+        "safety": 130,
+        "races": 1,
+        "contacts": 0,
+        "clean_races": 1,
+        "large_lobby_clean_streak": 0,
+        "grade": "B"
+    },
+    "Cabá du Cabá": {
+        "safety": 125,
+        "races": 1,
+        "contacts": 0,
+        "clean_races": 0,
         "large_lobby_clean_streak": 0,
         "grade": "B"
     }
