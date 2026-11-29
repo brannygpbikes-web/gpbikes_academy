@@ -152,6 +152,15 @@
             "track": "",
             "finish": 14,
             "race_id": "221ed2dcd8fa2b8b641e9fcf9d372ff81b7b41f88223941302b09175751aa886"
+        },
+        {
+            "date": "2026-11-29T15:23:20",
+            "elo": 1039,
+            "elo_before": 1030,
+            "change": 9,
+            "track": "",
+            "finish": 1,
+            "race_id": "1a7c504efa77914abe0c2a800a3e375898d3fcce0dc9c8f6ae7e6c80de098468"
         }
     ],
     "branny": [
@@ -12019,6 +12028,17 @@
             "track": "",
             "finish": 4,
             "race_id": "fd033def20fb98b45e2f4c6a52b8669665afce651b7bbe88d9eb80af47645950"
+        }
+    ],
+    "MALOUINE": [
+        {
+            "date": "2026-11-29T15:23:20",
+            "elo": 991,
+            "elo_before": 1000,
+            "change": -9,
+            "track": "",
+            "finish": 2,
+            "race_id": "1a7c504efa77914abe0c2a800a3e375898d3fcce0dc9c8f6ae7e6c80de098468"
         }
     ]
 }

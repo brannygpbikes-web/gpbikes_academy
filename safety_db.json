@@ -16,10 +16,10 @@
         "grade": "C"
     },
     "AhyaAL": {
-        "safety": 202,
-        "races": 18,
+        "safety": 207,
+        "races": 19,
         "contacts": 11,
-        "clean_races": 12,
+        "clean_races": 13,
         "large_lobby_clean_streak": 0,
         "grade": "A"
     },
@@ -1798,6 +1798,14 @@
         "races": 1,
         "contacts": 0,
         "clean_races": 0,
+        "large_lobby_clean_streak": 0,
+        "grade": "B"
+    },
+    "MALOUINE": {
+        "safety": 130,
+        "races": 1,
+        "contacts": 0,
+        "clean_races": 1,
         "large_lobby_clean_streak": 0,
         "grade": "B"
     }
