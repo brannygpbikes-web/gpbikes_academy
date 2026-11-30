@@ -1311,6 +1311,15 @@
             "track": "",
             "finish": 2,
             "race_id": "c0ed8d38c31d4f6d8f704c7e40d4e5be41f2af279792cc2cb9e38172f0be649d"
+        },
+        {
+            "date": "2026-11-30T16:54:55",
+            "elo": 1038,
+            "elo_before": 1024,
+            "change": 14,
+            "track": "",
+            "finish": 1,
+            "race_id": "8b37abb12581486e3bbcf1a00dba4e72755aad22d47c92921a59a0a35634f809"
         }
     ],
     "Andro": [
@@ -10261,6 +10270,15 @@
             "track": "",
             "finish": 1,
             "race_id": "d16d0a64a9ae639450295f394f23399239c499e7866b6e970fd511b1b44dbeb7"
+        },
+        {
+            "date": "2026-11-30T16:54:55",
+            "elo": 1007,
+            "elo_before": 1002,
+            "change": 5,
+            "track": "",
+            "finish": 2,
+            "race_id": "8b37abb12581486e3bbcf1a00dba4e72755aad22d47c92921a59a0a35634f809"
         }
     ],
     "vNoHxpe_KJ45": [
@@ -11720,6 +11738,15 @@
             "track": "",
             "finish": 2,
             "race_id": "d16d0a64a9ae639450295f394f23399239c499e7866b6e970fd511b1b44dbeb7"
+        },
+        {
+            "date": "2026-11-30T16:54:55",
+            "elo": 959,
+            "elo_before": 962,
+            "change": -3,
+            "track": "",
+            "finish": 3,
+            "race_id": "8b37abb12581486e3bbcf1a00dba4e72755aad22d47c92921a59a0a35634f809"
         }
     ],
     "Scottogden19": [
@@ -12344,6 +12371,17 @@
             "track": "",
             "finish": 3,
             "race_id": "d16d0a64a9ae639450295f394f23399239c499e7866b6e970fd511b1b44dbeb7"
+        }
+    ],
+    "adrianrufin7": [
+        {
+            "date": "2026-11-30T16:54:55",
+            "elo": 984,
+            "elo_before": 1000,
+            "change": -16,
+            "track": "",
+            "finish": 4,
+            "race_id": "8b37abb12581486e3bbcf1a00dba4e72755aad22d47c92921a59a0a35634f809"
         }
     ]
 }
