@@ -1320,6 +1320,15 @@
             "track": "",
             "finish": 1,
             "race_id": "8b37abb12581486e3bbcf1a00dba4e72755aad22d47c92921a59a0a35634f809"
+        },
+        {
+            "date": "2026-12-01T18:57:57",
+            "elo": 1052,
+            "elo_before": 1038,
+            "change": 14,
+            "track": "",
+            "finish": 1,
+            "race_id": "d4d9502b9e58ff2b55e76bd69d07328c8064472e7a86cd64a6354c83d81f7ef4"
         }
     ],
     "Andro": [
@@ -4559,6 +4568,15 @@
             "track": "",
             "finish": 3,
             "race_id": "a9281fccc4b1bb9ae81fd1a40bceae77a1661f17b8b7b38748622844d719b3a1"
+        },
+        {
+            "date": "2026-12-01T18:57:57",
+            "elo": 1001,
+            "elo_before": 993,
+            "change": 8,
+            "track": "",
+            "finish": 2,
+            "race_id": "d4d9502b9e58ff2b55e76bd69d07328c8064472e7a86cd64a6354c83d81f7ef4"
         }
     ],
     "The Gyatt": [
@@ -11891,6 +11909,15 @@
             "track": "",
             "finish": 3,
             "race_id": "8b37abb12581486e3bbcf1a00dba4e72755aad22d47c92921a59a0a35634f809"
+        },
+        {
+            "date": "2026-12-01T18:57:57",
+            "elo": 953,
+            "elo_before": 959,
+            "change": -6,
+            "track": "",
+            "finish": 4,
+            "race_id": "d4d9502b9e58ff2b55e76bd69d07328c8064472e7a86cd64a6354c83d81f7ef4"
         }
     ],
     "Scottogden19": [
@@ -12493,6 +12520,15 @@
             "track": "",
             "finish": 5,
             "race_id": "e0116bc4e1aea9838a2b98e2c9aaca522ce3ed1597554183a86c7dd1bcb89368"
+        },
+        {
+            "date": "2026-12-01T18:57:57",
+            "elo": 991,
+            "elo_before": 991,
+            "change": 0,
+            "track": "",
+            "finish": 3,
+            "race_id": "d4d9502b9e58ff2b55e76bd69d07328c8064472e7a86cd64a6354c83d81f7ef4"
         }
     ],
     "ShadowDrippZ": [
@@ -12537,6 +12573,17 @@
             "track": "",
             "finish": 5,
             "race_id": "431c7c410a6f9a1be8f6f23ae97419891e10c3b0092a516c5237e3cb305ab6f6"
+        }
+    ],
+    "DALLO": [
+        {
+            "date": "2026-12-01T18:57:57",
+            "elo": 984,
+            "elo_before": 1000,
+            "change": -16,
+            "track": "",
+            "finish": 5,
+            "race_id": "d4d9502b9e58ff2b55e76bd69d07328c8064472e7a86cd64a6354c83d81f7ef4"
         }
     ]
 }
