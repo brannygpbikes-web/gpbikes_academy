@@ -1329,6 +1329,15 @@
             "track": "",
             "finish": 1,
             "race_id": "d4d9502b9e58ff2b55e76bd69d07328c8064472e7a86cd64a6354c83d81f7ef4"
+        },
+        {
+            "date": "2026-12-01T19:21:12",
+            "elo": 1056,
+            "elo_before": 1052,
+            "change": 4,
+            "track": "",
+            "finish": 3,
+            "race_id": "bb294834bd27e4b8f192404bae8c85c3f596aaa76d361eb0206ef127e54127b0"
         }
     ],
     "Andro": [
@@ -11305,6 +11314,15 @@
             "track": "",
             "finish": 9,
             "race_id": "5972feb824bdd37f793e9e0cb5c369380da1f44488b8bf5388668d8bc205da43"
+        },
+        {
+            "date": "2026-12-01T19:21:12",
+            "elo": 862,
+            "elo_before": 881,
+            "change": -19,
+            "track": "",
+            "finish": 7,
+            "race_id": "bb294834bd27e4b8f192404bae8c85c3f596aaa76d361eb0206ef127e54127b0"
         }
     ],
     "Nico Rosbot": [
@@ -11918,6 +11936,15 @@
             "track": "",
             "finish": 4,
             "race_id": "d4d9502b9e58ff2b55e76bd69d07328c8064472e7a86cd64a6354c83d81f7ef4"
+        },
+        {
+            "date": "2026-12-01T19:21:12",
+            "elo": 957,
+            "elo_before": 953,
+            "change": 4,
+            "track": "",
+            "finish": 4,
+            "race_id": "bb294834bd27e4b8f192404bae8c85c3f596aaa76d361eb0206ef127e54127b0"
         }
     ],
     "Scottogden19": [
@@ -11947,6 +11974,15 @@
             "track": "",
             "finish": 2,
             "race_id": "9231d5c0ae06bafd3550cdbfa7ccf4261d4770fae61c7e8784c6d983f3f10c75"
+        },
+        {
+            "date": "2026-12-01T19:21:12",
+            "elo": 1053,
+            "elo_before": 1028,
+            "change": 25,
+            "track": "",
+            "finish": 1,
+            "race_id": "bb294834bd27e4b8f192404bae8c85c3f596aaa76d361eb0206ef127e54127b0"
         }
     ],
     "Shoop46": [
@@ -12076,6 +12112,15 @@
             "track": "",
             "finish": 2,
             "race_id": "4106f760cc42228c5ab4dd8e71daa8b7e8bc560850508daecba7834677429118"
+        },
+        {
+            "date": "2026-12-01T19:21:12",
+            "elo": 1022,
+            "elo_before": 1036,
+            "change": -14,
+            "track": "",
+            "finish": 5,
+            "race_id": "bb294834bd27e4b8f192404bae8c85c3f596aaa76d361eb0206ef127e54127b0"
         }
     ],
     "Bitxo": [
@@ -12487,6 +12532,15 @@
             "track": "",
             "finish": 4,
             "race_id": "fd033def20fb98b45e2f4c6a52b8669665afce651b7bbe88d9eb80af47645950"
+        },
+        {
+            "date": "2026-12-01T19:21:12",
+            "elo": 1003,
+            "elo_before": 983,
+            "change": 20,
+            "track": "",
+            "finish": 2,
+            "race_id": "bb294834bd27e4b8f192404bae8c85c3f596aaa76d361eb0206ef127e54127b0"
         }
     ],
     "MALOUINE": [
@@ -12584,6 +12638,17 @@
             "track": "",
             "finish": 5,
             "race_id": "d4d9502b9e58ff2b55e76bd69d07328c8064472e7a86cd64a6354c83d81f7ef4"
+        }
+    ],
+    "Flo": [
+        {
+            "date": "2026-12-01T19:21:12",
+            "elo": 980,
+            "elo_before": 1000,
+            "change": -20,
+            "track": "",
+            "finish": 6,
+            "race_id": "bb294834bd27e4b8f192404bae8c85c3f596aaa76d361eb0206ef127e54127b0"
         }
     ]
 }
