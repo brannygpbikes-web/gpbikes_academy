@@ -1356,6 +1356,15 @@
             "track": "",
             "finish": 2,
             "race_id": "42d53fd26701e60fa2e2a8cb535875d806c087e07e4b4f89fa9fdd0802519b4a"
+        },
+        {
+            "date": "2026-12-01T20:30:30",
+            "elo": 1075,
+            "elo_before": 1088,
+            "change": -13,
+            "track": "",
+            "finish": 6,
+            "race_id": "e3cfca8806a1d71aca98fc0f16dbd70f8f9388ec18b587ea8777986abeafb378"
         }
     ],
     "Andro": [
@@ -2021,6 +2030,15 @@
             "track": "",
             "finish": 2,
             "race_id": "4e105dc0695e339e25e3ae1fdedb05685ef8659ba67f7ea388c8d891f9b19d03"
+        },
+        {
+            "date": "2026-12-01T20:30:30",
+            "elo": 1152,
+            "elo_before": 1156,
+            "change": -4,
+            "track": "",
+            "finish": 4,
+            "race_id": "e3cfca8806a1d71aca98fc0f16dbd70f8f9388ec18b587ea8777986abeafb378"
         }
     ],
     "Ricoway46": [
@@ -2158,6 +2176,15 @@
             "track": "",
             "finish": 1,
             "race_id": "c0ed8d38c31d4f6d8f704c7e40d4e5be41f2af279792cc2cb9e38172f0be649d"
+        },
+        {
+            "date": "2026-12-01T20:30:30",
+            "elo": 1059,
+            "elo_before": 1063,
+            "change": -4,
+            "track": "",
+            "finish": 5,
+            "race_id": "e3cfca8806a1d71aca98fc0f16dbd70f8f9388ec18b587ea8777986abeafb378"
         }
     ],
     "Mopee": [
@@ -4012,6 +4039,15 @@
             "track": "",
             "finish": 3,
             "race_id": "5dd491407afeba1e3b37628482c8f58dabe9585a2f3e41c0af66d08b829d01d8"
+        },
+        {
+            "date": "2026-12-01T20:30:30",
+            "elo": 963,
+            "elo_before": 926,
+            "change": 37,
+            "track": "",
+            "finish": 1,
+            "race_id": "e3cfca8806a1d71aca98fc0f16dbd70f8f9388ec18b587ea8777986abeafb378"
         }
     ],
     "rayzenev": [
@@ -8116,6 +8152,15 @@
             "track": "",
             "finish": 5,
             "race_id": "42d53fd26701e60fa2e2a8cb535875d806c087e07e4b4f89fa9fdd0802519b4a"
+        },
+        {
+            "date": "2026-12-01T20:30:30",
+            "elo": 948,
+            "elo_before": 956,
+            "change": -8,
+            "track": "",
+            "finish": 7,
+            "race_id": "e3cfca8806a1d71aca98fc0f16dbd70f8f9388ec18b587ea8777986abeafb378"
         }
     ],
     "MARCO": [
@@ -8645,6 +8690,15 @@
             "track": "",
             "finish": 2,
             "race_id": "4298058f2f988d613773327ef2850ab14fd7948be89b75cc8f5f5e10221cb690"
+        },
+        {
+            "date": "2026-12-01T20:30:30",
+            "elo": 1046,
+            "elo_before": 1032,
+            "change": 14,
+            "track": "",
+            "finish": 3,
+            "race_id": "e3cfca8806a1d71aca98fc0f16dbd70f8f9388ec18b587ea8777986abeafb378"
         }
     ],
     "dwiputra": [
@@ -10540,6 +10594,15 @@
             "track": "",
             "finish": 4,
             "race_id": "42d53fd26701e60fa2e2a8cb535875d806c087e07e4b4f89fa9fdd0802519b4a"
+        },
+        {
+            "date": "2026-12-01T20:30:30",
+            "elo": 1053,
+            "elo_before": 1032,
+            "change": 21,
+            "track": "",
+            "finish": 2,
+            "race_id": "e3cfca8806a1d71aca98fc0f16dbd70f8f9388ec18b587ea8777986abeafb378"
         }
     ],
     "vNoHxpe_KJ45": [
@@ -12258,6 +12321,15 @@
             "track": "",
             "finish": 6,
             "race_id": "42d53fd26701e60fa2e2a8cb535875d806c087e07e4b4f89fa9fdd0802519b4a"
+        },
+        {
+            "date": "2026-12-01T20:30:30",
+            "elo": 933,
+            "elo_before": 956,
+            "change": -23,
+            "track": "",
+            "finish": 9,
+            "race_id": "e3cfca8806a1d71aca98fc0f16dbd70f8f9388ec18b587ea8777986abeafb378"
         }
     ],
     "SuperSic": [
@@ -12784,6 +12856,17 @@
             "track": "",
             "finish": 6,
             "race_id": "bb294834bd27e4b8f192404bae8c85c3f596aaa76d361eb0206ef127e54127b0"
+        }
+    ],
+    "Hectru": [
+        {
+            "date": "2026-12-01T20:30:30",
+            "elo": 980,
+            "elo_before": 1000,
+            "change": -20,
+            "track": "",
+            "finish": 8,
+            "race_id": "e3cfca8806a1d71aca98fc0f16dbd70f8f9388ec18b587ea8777986abeafb378"
         }
     ]
 }
