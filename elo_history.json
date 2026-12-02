@@ -215,6 +215,15 @@
             "track": "",
             "finish": 2,
             "race_id": "131302ff2f47e115f61f9fefda533382b6d35c0d44139c27d94a182bce9279a8"
+        },
+        {
+            "date": "2026-12-02T17:27:30",
+            "elo": 1109,
+            "elo_before": 1097,
+            "change": 12,
+            "track": "",
+            "finish": 1,
+            "race_id": "45ee6ce9e3dfaeb30f7817607668fd3b7a6c11dddfcd13774b2b4d3cbcb10001"
         }
     ],
     "branny": [
@@ -4102,6 +4111,15 @@
             "track": "",
             "finish": 1,
             "race_id": "2e4f878a9c152d445eb7d9baa378aac9b7cefc7e08bdce5b414a760fa3dc2779"
+        },
+        {
+            "date": "2026-12-02T17:27:30",
+            "elo": 981,
+            "elo_before": 995,
+            "change": -14,
+            "track": "",
+            "finish": 5,
+            "race_id": "45ee6ce9e3dfaeb30f7817607668fd3b7a6c11dddfcd13774b2b4d3cbcb10001"
         }
     ],
     "rayzenev": [
@@ -4721,6 +4739,15 @@
             "track": "",
             "finish": 1,
             "race_id": "c7b6fe5e5b4ddac911469fcf384e2c0809e550d063fb058b68e2442ccb976412"
+        },
+        {
+            "date": "2026-12-02T17:27:30",
+            "elo": 1030,
+            "elo_before": 1022,
+            "change": 8,
+            "track": "",
+            "finish": 2,
+            "race_id": "45ee6ce9e3dfaeb30f7817607668fd3b7a6c11dddfcd13774b2b4d3cbcb10001"
         }
     ],
     "The Gyatt": [
@@ -10765,6 +10792,15 @@
             "track": "",
             "finish": 2,
             "race_id": "c7b6fe5e5b4ddac911469fcf384e2c0809e550d063fb058b68e2442ccb976412"
+        },
+        {
+            "date": "2026-12-02T17:27:30",
+            "elo": 1027,
+            "elo_before": 1027,
+            "change": 0,
+            "track": "",
+            "finish": 3,
+            "race_id": "45ee6ce9e3dfaeb30f7817607668fd3b7a6c11dddfcd13774b2b4d3cbcb10001"
         }
     ],
     "vNoHxpe_KJ45": [
@@ -13107,6 +13143,17 @@
             "track": "",
             "finish": 14,
             "race_id": "396f8ec05fdf627d7e060043638f3530bd3a732f8f5ee5f58f941a65ce14cb1e"
+        }
+    ],
+    "nick": [
+        {
+            "date": "2026-12-02T17:27:30",
+            "elo": 994,
+            "elo_before": 1000,
+            "change": -6,
+            "track": "",
+            "finish": 4,
+            "race_id": "45ee6ce9e3dfaeb30f7817607668fd3b7a6c11dddfcd13774b2b4d3cbcb10001"
         }
     ]
 }
