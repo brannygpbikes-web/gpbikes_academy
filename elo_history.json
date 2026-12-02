@@ -224,6 +224,15 @@
             "track": "",
             "finish": 1,
             "race_id": "45ee6ce9e3dfaeb30f7817607668fd3b7a6c11dddfcd13774b2b4d3cbcb10001"
+        },
+        {
+            "date": "2026-12-02T17:48:57",
+            "elo": 1116,
+            "elo_before": 1109,
+            "change": 7,
+            "track": "",
+            "finish": 1,
+            "race_id": "eb655ded8802d9482a7a77eef8ec7e8de65f02ebac0bd78852b60fd0aceed9dc"
         }
     ],
     "branny": [
@@ -4748,6 +4757,15 @@
             "track": "",
             "finish": 2,
             "race_id": "45ee6ce9e3dfaeb30f7817607668fd3b7a6c11dddfcd13774b2b4d3cbcb10001"
+        },
+        {
+            "date": "2026-12-02T17:48:57",
+            "elo": 1031,
+            "elo_before": 1030,
+            "change": 1,
+            "track": "",
+            "finish": 2,
+            "race_id": "eb655ded8802d9482a7a77eef8ec7e8de65f02ebac0bd78852b60fd0aceed9dc"
         }
     ],
     "The Gyatt": [
@@ -13154,6 +13172,17 @@
             "track": "",
             "finish": 4,
             "race_id": "45ee6ce9e3dfaeb30f7817607668fd3b7a6c11dddfcd13774b2b4d3cbcb10001"
+        }
+    ],
+    "zee": [
+        {
+            "date": "2026-12-02T17:48:57",
+            "elo": 992,
+            "elo_before": 1000,
+            "change": -8,
+            "track": "",
+            "finish": 3,
+            "race_id": "eb655ded8802d9482a7a77eef8ec7e8de65f02ebac0bd78852b60fd0aceed9dc"
         }
     ]
 }
