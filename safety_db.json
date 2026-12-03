@@ -162,9 +162,9 @@
         "grade": "C"
     },
     "Ibai Merino": {
-        "safety": 114,
-        "races": 9,
-        "contacts": 16,
+        "safety": 112,
+        "races": 10,
+        "contacts": 18,
         "clean_races": 3,
         "large_lobby_clean_streak": 0,
         "grade": "C"
@@ -194,9 +194,9 @@
         "grade": "B"
     },
     "HectorLl93": {
-        "safety": 98,
-        "races": 18,
-        "contacts": 27,
+        "safety": 95,
+        "races": 19,
+        "contacts": 30,
         "clean_races": 6,
         "large_lobby_clean_streak": 0,
         "grade": "D"
@@ -250,12 +250,12 @@
         "grade": "B"
     },
     "AngeLo": {
-        "safety": 126,
-        "races": 24,
-        "contacts": 27,
+        "safety": 122,
+        "races": 25,
+        "contacts": 31,
         "clean_races": 10,
-        "large_lobby_clean_streak": 1,
-        "grade": "B"
+        "large_lobby_clean_streak": 0,
+        "grade": "C"
     },
     "xXxDeadpoolxXx": {
         "safety": 122,
@@ -266,9 +266,9 @@
         "grade": "C"
     },
     "sergioo14": {
-        "safety": 23,
-        "races": 60,
-        "contacts": 139,
+        "safety": 18,
+        "races": 61,
+        "contacts": 144,
         "clean_races": 7,
         "large_lobby_clean_streak": 0,
         "grade": "E"
@@ -418,9 +418,9 @@
         "grade": "D"
     },
     "will 77": {
-        "safety": 61,
-        "races": 25,
-        "contacts": 53,
+        "safety": 59,
+        "races": 26,
+        "contacts": 55,
         "clean_races": 7,
         "large_lobby_clean_streak": 0,
         "grade": "E"
@@ -715,10 +715,10 @@
     },
     "EgoMan": {
         "safety": 178,
-        "races": 69,
+        "races": 70,
         "contacts": 118,
-        "clean_races": 28,
-        "large_lobby_clean_streak": 0,
+        "clean_races": 29,
+        "large_lobby_clean_streak": 1,
         "grade": "A"
     },
     "TheJr": {
@@ -762,9 +762,9 @@
         "grade": "B"
     },
     "Riccardo": {
-        "safety": 112,
-        "races": 6,
-        "contacts": 14,
+        "safety": 110,
+        "races": 7,
+        "contacts": 16,
         "clean_races": 2,
         "large_lobby_clean_streak": 0,
         "grade": "C"
@@ -1019,7 +1019,7 @@
     },
     "DUCKSWORTH": {
         "safety": 179,
-        "races": 15,
+        "races": 16,
         "contacts": 21,
         "clean_races": 7,
         "large_lobby_clean_streak": 0,
@@ -1098,9 +1098,9 @@
         "grade": "C"
     },
     "TITO": {
-        "safety": 118,
-        "races": 3,
-        "contacts": 6,
+        "safety": 114,
+        "races": 4,
+        "contacts": 10,
         "clean_races": 1,
         "large_lobby_clean_streak": 0,
         "grade": "C"
@@ -1523,10 +1523,10 @@
     },
     "Shimmy": {
         "safety": 135,
-        "races": 9,
+        "races": 10,
         "contacts": 10,
-        "clean_races": 5,
-        "large_lobby_clean_streak": 1,
+        "clean_races": 6,
+        "large_lobby_clean_streak": 2,
         "grade": "B"
     },
     "Xxx.Trayhard.xxX": {
@@ -1754,11 +1754,11 @@
         "grade": "C"
     },
     "Simone Ghilardini": {
-        "safety": 149,
-        "races": 4,
-        "contacts": 3,
+        "safety": 147,
+        "races": 5,
+        "contacts": 5,
         "clean_races": 3,
-        "large_lobby_clean_streak": 1,
+        "large_lobby_clean_streak": 0,
         "grade": "B"
     },
     "Aggressive Tax collector": {
@@ -1946,19 +1946,27 @@
         "grade": "B"
     },
     "URSZIN": {
-        "safety": 118,
-        "races": 2,
-        "contacts": 7,
+        "safety": 116,
+        "races": 3,
+        "contacts": 9,
         "clean_races": 0,
         "large_lobby_clean_streak": 0,
         "grade": "C"
     },
     "Tescoskolbi": {
         "safety": 121,
-        "races": 2,
+        "races": 3,
         "contacts": 4,
-        "clean_races": 0,
-        "large_lobby_clean_streak": 0,
+        "clean_races": 1,
+        "large_lobby_clean_streak": 1,
         "grade": "C"
+    },
+    "Fabio_34": {
+        "safety": 125,
+        "races": 1,
+        "contacts": 0,
+        "clean_races": 1,
+        "large_lobby_clean_streak": 1,
+        "grade": "B"
     }
 }
