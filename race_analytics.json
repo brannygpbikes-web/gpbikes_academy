@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-03T23:00:23.282990+00:00",
+  "generated_at": "2026-12-04T23:00:10.071716+00:00",
   "summary": {
-    "unique_races": 240,
+    "unique_races": 241,
     "unique_riders": 236,
     "duplicates_skipped": 0,
-    "invalid_files_skipped": 52,
+    "invalid_files_skipped": 54,
     "tracks": [
       "Autodromo do Algarve v2.0",
       "Automotodrom Brno v1.0a",
@@ -2664,21 +2664,21 @@
     {
       "guid": "FF011000014446DF0B",
       "name": "Emir Eyupoglu",
-      "races": 20,
-      "wins": 6,
-      "podiums": 11,
-      "win_rate": 30.0,
-      "podium_rate": 55.0,
-      "average_finish": 3.9,
-      "average_start": 2.75,
-      "average_positions_gained": -1.15,
+      "races": 21,
+      "wins": 7,
+      "podiums": 12,
+      "win_rate": 33.3,
+      "podium_rate": 57.1,
+      "average_finish": 3.762,
+      "average_start": 2.667,
+      "average_positions_gained": -1.095,
       "best_finish": 1,
       "best_recorded_lap": 89.526611,
-      "average_gap_percent": -6.049,
-      "contacts": 38,
-      "contacts_per_race": 1.9,
+      "average_gap_percent": -5.761,
+      "contacts": 39,
+      "contacts_per_race": 1.857,
       "clean_races": 5,
-      "clean_race_percent": 25.0,
+      "clean_race_percent": 23.8,
       "worst_contact_severity": 20.05,
       "tracks": {
         "Automotodrom Brno v1.0a": {
@@ -2768,6 +2768,14 @@
           "average_finish": 1.5,
           "contacts": 0,
           "clean_race_percent": 100.0
+        },
+        "Circuit de Catalunya - 2021 v1.0b": {
+          "races": 1,
+          "wins": 1,
+          "podiums": 1,
+          "average_finish": 1,
+          "contacts": 1,
+          "clean_race_percent": 0.0
         }
       },
       "bikes": {
@@ -2785,6 +2793,11 @@
           "races": 6,
           "wins": 1,
           "podiums": 3
+        },
+        "CBR1000RR-R SP 2025": {
+          "races": 1,
+          "wins": 1,
+          "podiums": 1
         }
       }
     },
@@ -8361,6 +8374,114 @@
       }
     },
     {
+      "guid": "FF011000013F8E9311",
+      "name": "Simone Ghilardini",
+      "races": 8,
+      "wins": 0,
+      "podiums": 4,
+      "win_rate": 0.0,
+      "podium_rate": 50.0,
+      "average_finish": 4,
+      "average_start": 5.875,
+      "average_positions_gained": 1.875,
+      "best_finish": 2,
+      "best_recorded_lap": 103.179291,
+      "average_gap_percent": 4.94,
+      "contacts": 10,
+      "contacts_per_race": 1.25,
+      "clean_races": 2,
+      "clean_race_percent": 25.0,
+      "worst_contact_severity": 20.826,
+      "tracks": {
+        "Circuit of the Americas v.1.2": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 2,
+          "contacts": 3,
+          "clean_race_percent": 0.0
+        },
+        "Mugello Circuit v2.2": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 2,
+          "contacts": 0,
+          "clean_race_percent": 100.0
+        },
+        "Pertamina Mandalika International Circuit v1.2": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 4,
+          "contacts": 1,
+          "clean_race_percent": 0.0
+        },
+        "Automotodrom Brno v1.0a": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 6,
+          "contacts": 1,
+          "clean_race_percent": 0.0
+        },
+        "Autodromo do Algarve v2.0": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 8,
+          "contacts": 2,
+          "clean_race_percent": 0.0
+        },
+        "Lusail International Circuit - Night v1.0": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 3,
+          "contacts": 0,
+          "clean_race_percent": 100.0
+        },
+        "Le Mans Circuit Bugatti v1.1": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 5,
+          "contacts": 2,
+          "clean_race_percent": 0.0
+        },
+        "Circuit de Catalunya - 2021 v1.0b": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 2,
+          "contacts": 1,
+          "clean_race_percent": 0.0
+        }
+      },
+      "bikes": {
+        "FORWARD": {
+          "races": 2,
+          "wins": 0,
+          "podiums": 2
+        },
+        "Honda NSF250RW 2026": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0
+        },
+        "Aprilia RS660 Trofeo": {
+          "races": 4,
+          "wins": 0,
+          "podiums": 1
+        },
+        "CBR1000RR-R SP 2025": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1
+        }
+      }
+    },
+    {
       "guid": "FF011000016A726F06",
       "name": "vNoHxpe_KJ45",
       "races": 8,
@@ -9236,101 +9357,6 @@
           "races": 1,
           "wins": 0,
           "podiums": 0
-        }
-      }
-    },
-    {
-      "guid": "FF011000013F8E9311",
-      "name": "Simone Ghilardini",
-      "races": 7,
-      "wins": 0,
-      "podiums": 3,
-      "win_rate": 0.0,
-      "podium_rate": 42.9,
-      "average_finish": 4.286,
-      "average_start": 6.429,
-      "average_positions_gained": 2.143,
-      "best_finish": 2,
-      "best_recorded_lap": 103.179291,
-      "average_gap_percent": 4.504,
-      "contacts": 9,
-      "contacts_per_race": 1.286,
-      "clean_races": 2,
-      "clean_race_percent": 28.6,
-      "worst_contact_severity": 20.826,
-      "tracks": {
-        "Circuit of the Americas v.1.2": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1,
-          "average_finish": 2,
-          "contacts": 3,
-          "clean_race_percent": 0.0
-        },
-        "Mugello Circuit v2.2": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1,
-          "average_finish": 2,
-          "contacts": 0,
-          "clean_race_percent": 100.0
-        },
-        "Pertamina Mandalika International Circuit v1.2": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 4,
-          "contacts": 1,
-          "clean_race_percent": 0.0
-        },
-        "Automotodrom Brno v1.0a": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 6,
-          "contacts": 1,
-          "clean_race_percent": 0.0
-        },
-        "Autodromo do Algarve v2.0": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 8,
-          "contacts": 2,
-          "clean_race_percent": 0.0
-        },
-        "Lusail International Circuit - Night v1.0": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1,
-          "average_finish": 3,
-          "contacts": 0,
-          "clean_race_percent": 100.0
-        },
-        "Le Mans Circuit Bugatti v1.1": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 5,
-          "contacts": 2,
-          "clean_race_percent": 0.0
-        }
-      },
-      "bikes": {
-        "FORWARD": {
-          "races": 2,
-          "wins": 0,
-          "podiums": 2
-        },
-        "Honda NSF250RW 2026": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0
-        },
-        "Aprilia RS660 Trofeo": {
-          "races": 4,
-          "wins": 0,
-          "podiums": 1
         }
       }
     },
@@ -75484,6 +75510,83 @@
         }
       ],
       "contacts": []
+    },
+    {
+      "source_file": "20261204-164631-Circuit de Catalunya 2021 v1.0b.xml",
+      "event_timestamp": 1796402791,
+      "date": "2026-12-04T16:46:31+00:00",
+      "event_type": "Race",
+      "track": "Circuit de Catalunya - 2021 v1.0b",
+      "track_id": "Circuit de Catalunya 2021 v1.0b",
+      "track_length_m": 4739.226074,
+      "scheduled_laps": 5,
+      "field_size": 2,
+      "contact_events": 1,
+      "riders": [
+        {
+          "race_num": "21",
+          "name": "Emir Eyupoglu",
+          "bike": "CBR1000RR-R SP 2025",
+          "category": "OEM Superbikes",
+          "guid": "FF011000014446DF0B",
+          "qualifying_position": 1,
+          "qualifying_time": 104.014343,
+          "start_position": 1,
+          "finish_position": 1,
+          "positions_gained": 0,
+          "race_time": 664.747131,
+          "laps_completed": 5,
+          "gap_seconds": 0.0,
+          "gap_percent": 0.0,
+          "penalty": 0.0,
+          "fastest_lap": 104.416077,
+          "fastest_lap_number": 5,
+          "speed": 86.059067,
+          "valid_timed_laps": 5,
+          "average_lap": 132.949,
+          "median_lap": 111.191,
+          "lap_consistency_stdev": 42.921,
+          "contacts": 1,
+          "max_contact_severity": 0.96,
+          "average_contact_severity": 0.96
+        },
+        {
+          "race_num": "71",
+          "name": "Simone Ghilardini",
+          "bike": "CBR1000RR-R SP 2025",
+          "category": "OEM Superbikes",
+          "guid": "FF011000013F8E9311",
+          "qualifying_position": 2,
+          "qualifying_time": 108.067688,
+          "start_position": 2,
+          "finish_position": 2,
+          "positions_gained": 0,
+          "race_time": 717.874146,
+          "laps_completed": 5,
+          "gap_seconds": 53.127014,
+          "gap_percent": 7.9921,
+          "penalty": 0.0,
+          "fastest_lap": 107.766052,
+          "fastest_lap_number": 5,
+          "speed": 85.909843,
+          "valid_timed_laps": 5,
+          "average_lap": 143.575,
+          "median_lap": 116.79,
+          "lap_consistency_stdev": 51.468,
+          "contacts": 1,
+          "max_contact_severity": 0.96,
+          "average_contact_severity": 0.96
+        }
+      ],
+      "contacts": [
+        {
+          "time_ms": 14157,
+          "rider1": "Simone Ghilardini",
+          "rider2": "Emir Eyupoglu",
+          "relative_speed": -0.960482,
+          "severity": 0.96
+        }
+      ]
     }
   ]
 }
