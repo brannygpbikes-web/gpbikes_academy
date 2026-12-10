@@ -242,6 +242,15 @@
             "track": "",
             "finish": 2,
             "race_id": "de87268007d675992b2795f89c040eddf3540ddaae2f07bbf4f61fdfd9d725fa"
+        },
+        {
+            "date": "2026-12-10T17:29:27",
+            "elo": 1120,
+            "elo_before": 1113,
+            "change": 7,
+            "track": "",
+            "finish": 1,
+            "race_id": "5cb49983dd90e1b420d41c95073bfd89f0deb495e1190e8c426673092f592ada"
         }
     ],
     "branny": [
@@ -9403,6 +9412,15 @@
             "track": "",
             "finish": 3,
             "race_id": "de87268007d675992b2795f89c040eddf3540ddaae2f07bbf4f61fdfd9d725fa"
+        },
+        {
+            "date": "2026-12-10T17:29:27",
+            "elo": 1005,
+            "elo_before": 1004,
+            "change": 1,
+            "track": "",
+            "finish": 2,
+            "race_id": "5cb49983dd90e1b420d41c95073bfd89f0deb495e1190e8c426673092f592ada"
         }
     ],
     "MARCO": [
@@ -15390,6 +15408,15 @@
             "track": "",
             "finish": 1,
             "race_id": "de87268007d675992b2795f89c040eddf3540ddaae2f07bbf4f61fdfd9d725fa"
+        },
+        {
+            "date": "2026-12-10T17:29:27",
+            "elo": 1003,
+            "elo_before": 1011,
+            "change": -8,
+            "track": "",
+            "finish": 3,
+            "race_id": "5cb49983dd90e1b420d41c95073bfd89f0deb495e1190e8c426673092f592ada"
         }
     ]
 }
