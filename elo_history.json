@@ -14700,6 +14700,15 @@
             "track": "",
             "finish": 2,
             "race_id": "b6b0d0598db06edc820fe3ff1ee5ce8f90a5ffc6a7c24465d68a7df6331c471e"
+        },
+        {
+            "date": "2026-12-10T20:06:17",
+            "elo": 994,
+            "elo_before": 977,
+            "change": 17,
+            "track": "",
+            "finish": 1,
+            "race_id": "50428959225b0b1687d0d83cefd90d2d39f23d0a895452e245fad74b1bf020f7"
         }
     ],
     "P-DUKIsalmon": [
@@ -15223,6 +15232,15 @@
             "track": "",
             "finish": 6,
             "race_id": "16410dafa070d521aaa017081ce92301d5dcf19e010ab5740c1dfdda5add54a0"
+        },
+        {
+            "date": "2026-12-10T20:06:17",
+            "elo": 961,
+            "elo_before": 976,
+            "change": -15,
+            "track": "",
+            "finish": 4,
+            "race_id": "50428959225b0b1687d0d83cefd90d2d39f23d0a895452e245fad74b1bf020f7"
         }
     ],
     "MALOUINE": [
@@ -15743,6 +15761,15 @@
             "track": "",
             "finish": 3,
             "race_id": "b6b0d0598db06edc820fe3ff1ee5ce8f90a5ffc6a7c24465d68a7df6331c471e"
+        },
+        {
+            "date": "2026-12-10T20:06:17",
+            "elo": 1007,
+            "elo_before": 1003,
+            "change": 4,
+            "track": "",
+            "finish": 2,
+            "race_id": "50428959225b0b1687d0d83cefd90d2d39f23d0a895452e245fad74b1bf020f7"
         }
     ],
     "ethan.sparks62": [
@@ -15754,6 +15781,17 @@
             "track": "",
             "finish": 6,
             "race_id": "b6b0d0598db06edc820fe3ff1ee5ce8f90a5ffc6a7c24465d68a7df6331c471e"
+        }
+    ],
+    "Gerardas Racing": [
+        {
+            "date": "2026-12-10T20:06:17",
+            "elo": 994,
+            "elo_before": 1000,
+            "change": -6,
+            "track": "",
+            "finish": 3,
+            "race_id": "50428959225b0b1687d0d83cefd90d2d39f23d0a895452e245fad74b1bf020f7"
         }
     ]
 }
