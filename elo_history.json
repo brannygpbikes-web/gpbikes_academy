@@ -4813,6 +4813,15 @@
             "track": "",
             "finish": 7,
             "race_id": "00462bd483652c5f25e52d1624ad5ec99d6c4786a28e7d2e06ce99b4d592ff95"
+        },
+        {
+            "date": "2026-12-10T19:46:24",
+            "elo": 911,
+            "elo_before": 882,
+            "change": 29,
+            "track": "",
+            "finish": 1,
+            "race_id": "b6b0d0598db06edc820fe3ff1ee5ce8f90a5ffc6a7c24465d68a7df6331c471e"
         }
     ],
     "rayzenev": [
@@ -8131,6 +8140,15 @@
             "track": "",
             "finish": 4,
             "race_id": "00462bd483652c5f25e52d1624ad5ec99d6c4786a28e7d2e06ce99b4d592ff95"
+        },
+        {
+            "date": "2026-12-10T19:46:24",
+            "elo": 1030,
+            "elo_before": 1049,
+            "change": -19,
+            "track": "",
+            "finish": 5,
+            "race_id": "b6b0d0598db06edc820fe3ff1ee5ce8f90a5ffc6a7c24465d68a7df6331c471e"
         }
     ],
     "mrarcin": [
@@ -14673,6 +14691,15 @@
             "track": "",
             "finish": 2,
             "race_id": "00462bd483652c5f25e52d1624ad5ec99d6c4786a28e7d2e06ce99b4d592ff95"
+        },
+        {
+            "date": "2026-12-10T19:46:24",
+            "elo": 977,
+            "elo_before": 963,
+            "change": 14,
+            "track": "",
+            "finish": 2,
+            "race_id": "b6b0d0598db06edc820fe3ff1ee5ce8f90a5ffc6a7c24465d68a7df6331c471e"
         }
     ],
     "P-DUKIsalmon": [
@@ -15427,6 +15454,15 @@
             "track": "",
             "finish": 6,
             "race_id": "00462bd483652c5f25e52d1624ad5ec99d6c4786a28e7d2e06ce99b4d592ff95"
+        },
+        {
+            "date": "2026-12-10T19:46:24",
+            "elo": 955,
+            "elo_before": 958,
+            "change": -3,
+            "track": "",
+            "finish": 4,
+            "race_id": "b6b0d0598db06edc820fe3ff1ee5ce8f90a5ffc6a7c24465d68a7df6331c471e"
         }
     ],
     "ffdez__": [
@@ -15696,6 +15732,28 @@
             "track": "",
             "finish": 1,
             "race_id": "64a484996a7780708fd2a1ac942cec47578e55152fd5aaf104d97a650c7fb0ab"
+        }
+    ],
+    "ELDIABLO": [
+        {
+            "date": "2026-12-10T19:46:24",
+            "elo": 1003,
+            "elo_before": 1000,
+            "change": 3,
+            "track": "",
+            "finish": 3,
+            "race_id": "b6b0d0598db06edc820fe3ff1ee5ce8f90a5ffc6a7c24465d68a7df6331c471e"
+        }
+    ],
+    "ethan.sparks62": [
+        {
+            "date": "2026-12-10T19:46:24",
+            "elo": 976,
+            "elo_before": 1000,
+            "change": -24,
+            "track": "",
+            "finish": 6,
+            "race_id": "b6b0d0598db06edc820fe3ff1ee5ce8f90a5ffc6a7c24465d68a7df6331c471e"
         }
     ]
 }
