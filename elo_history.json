@@ -233,6 +233,15 @@
             "track": "",
             "finish": 1,
             "race_id": "eb655ded8802d9482a7a77eef8ec7e8de65f02ebac0bd78852b60fd0aceed9dc"
+        },
+        {
+            "date": "2026-12-10T17:08:30",
+            "elo": 1113,
+            "elo_before": 1116,
+            "change": -3,
+            "track": "",
+            "finish": 2,
+            "race_id": "de87268007d675992b2795f89c040eddf3540ddaae2f07bbf4f61fdfd9d725fa"
         }
     ],
     "branny": [
@@ -9385,6 +9394,15 @@
             "track": "",
             "finish": 8,
             "race_id": "8e156165fb8af75bd0f4536805420487118e85166349a28266035fc8ad42fd7c"
+        },
+        {
+            "date": "2026-12-10T17:08:30",
+            "elo": 1004,
+            "elo_before": 1012,
+            "change": -8,
+            "track": "",
+            "finish": 3,
+            "race_id": "de87268007d675992b2795f89c040eddf3540ddaae2f07bbf4f61fdfd9d725fa"
         }
     ],
     "MARCO": [
@@ -15361,6 +15379,17 @@
             "track": "",
             "finish": 4,
             "race_id": "16410dafa070d521aaa017081ce92301d5dcf19e010ab5740c1dfdda5add54a0"
+        }
+    ],
+    "filippo.sampaoli": [
+        {
+            "date": "2026-12-10T17:08:30",
+            "elo": 1011,
+            "elo_before": 1000,
+            "change": 11,
+            "track": "",
+            "finish": 1,
+            "race_id": "de87268007d675992b2795f89c040eddf3540ddaae2f07bbf4f61fdfd9d725fa"
         }
     ]
 }

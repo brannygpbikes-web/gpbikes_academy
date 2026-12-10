@@ -16,9 +16,9 @@
         "grade": "B"
     },
     "AhyaAL": {
-        "safety": 231,
-        "races": 28,
-        "contacts": 14,
+        "safety": 222,
+        "races": 29,
+        "contacts": 17,
         "clean_races": 18,
         "large_lobby_clean_streak": 0,
         "grade": "A"
@@ -714,9 +714,9 @@
         "grade": "B"
     },
     "EgoMan": {
-        "safety": 186,
-        "races": 72,
-        "contacts": 120,
+        "safety": 174,
+        "races": 73,
+        "contacts": 124,
         "clean_races": 30,
         "large_lobby_clean_streak": 0,
         "grade": "A"
@@ -2008,5 +2008,13 @@
         "clean_races": 1,
         "large_lobby_clean_streak": 0,
         "grade": "B"
+    },
+    "filippo.sampaoli": {
+        "safety": 122,
+        "races": 1,
+        "contacts": 1,
+        "clean_races": 0,
+        "large_lobby_clean_streak": 0,
+        "grade": "C"
     }
 }

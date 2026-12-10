@@ -1,9 +1,9 @@
 {
     "AhyaAL": {
-        "elo": 1116,
+        "elo": 1113,
         "wins": 13,
-        "races": 26,
-        "podiums": 17
+        "races": 27,
+        "podiums": 18
     },
     "branny": {
         "elo": 1111,
@@ -510,10 +510,10 @@
         "podiums": 1
     },
     "EgoMan": {
-        "elo": 1012,
+        "elo": 1004,
         "wins": 7,
-        "races": 67,
-        "podiums": 25
+        "races": 68,
+        "podiums": 26
     },
     "MARCO": {
         "elo": 1022,
@@ -1432,5 +1432,11 @@
         "wins": 0,
         "races": 1,
         "podiums": 0
+    },
+    "filippo.sampaoli": {
+        "elo": 1011,
+        "wins": 1,
+        "races": 1,
+        "podiums": 1
     }
 }
