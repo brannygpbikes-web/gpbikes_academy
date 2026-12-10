@@ -266,12 +266,12 @@
         "grade": "C"
     },
     "sergioo14": {
-        "safety": 83,
-        "races": 72,
-        "contacts": 184,
+        "safety": 65,
+        "races": 73,
+        "contacts": 190,
         "clean_races": 9,
         "large_lobby_clean_streak": 0,
-        "grade": "D"
+        "grade": "E"
     },
     "rayzenev": {
         "safety": 119,
@@ -2010,12 +2010,12 @@
         "grade": "B"
     },
     "filippo.sampaoli": {
-        "safety": 117,
-        "races": 3,
-        "contacts": 4,
+        "safety": 99,
+        "races": 4,
+        "contacts": 10,
         "clean_races": 0,
         "large_lobby_clean_streak": 0,
-        "grade": "C"
+        "grade": "D"
     },
     "ethan.sparks62": {
         "safety": 135,
@@ -2038,6 +2038,14 @@
         "races": 1,
         "contacts": 0,
         "clean_races": 1,
+        "large_lobby_clean_streak": 0,
+        "grade": "B"
+    },
+    "F1and3R5": {
+        "safety": 125,
+        "races": 1,
+        "contacts": 0,
+        "clean_races": 0,
         "large_lobby_clean_streak": 0,
         "grade": "B"
     }
