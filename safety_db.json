@@ -16,10 +16,10 @@
         "grade": "B"
     },
     "AhyaAL": {
-        "safety": 228,
-        "races": 35,
-        "contacts": 23,
-        "clean_races": 20,
+        "safety": 250,
+        "races": 39,
+        "contacts": 24,
+        "clean_races": 23,
         "large_lobby_clean_streak": 0,
         "grade": "A"
     },
@@ -50,18 +50,18 @@
         "grade": "B"
     },
     "fast46": {
-        "safety": 131,
-        "races": 8,
-        "contacts": 10,
-        "clean_races": 3,
+        "safety": 144,
+        "races": 11,
+        "contacts": 12,
+        "clean_races": 5,
         "large_lobby_clean_streak": 0,
         "grade": "B"
     },
     "sandnes": {
-        "safety": 118,
-        "races": 5,
-        "contacts": 8,
-        "clean_races": 2,
+        "safety": 114,
+        "races": 8,
+        "contacts": 14,
+        "clean_races": 3,
         "large_lobby_clean_streak": 0,
         "grade": "C"
     },
@@ -138,11 +138,11 @@
         "grade": "C"
     },
     "moe": {
-        "safety": 275,
-        "races": 67,
-        "contacts": 59,
-        "clean_races": 28,
-        "large_lobby_clean_streak": 2,
+        "safety": 291,
+        "races": 70,
+        "contacts": 60,
+        "clean_races": 30,
+        "large_lobby_clean_streak": 0,
         "grade": "S"
     },
     "moleo": {
@@ -250,10 +250,10 @@
         "grade": "B"
     },
     "AngeLo": {
-        "safety": 116,
-        "races": 28,
-        "contacts": 37,
-        "clean_races": 10,
+        "safety": 120,
+        "races": 31,
+        "contacts": 40,
+        "clean_races": 11,
         "large_lobby_clean_streak": 0,
         "grade": "C"
     },
@@ -266,9 +266,9 @@
         "grade": "C"
     },
     "sergioo14": {
-        "safety": 65,
-        "races": 73,
-        "contacts": 190,
+        "safety": 51,
+        "races": 76,
+        "contacts": 198,
         "clean_races": 9,
         "large_lobby_clean_streak": 0,
         "grade": "E"
@@ -378,11 +378,11 @@
         "grade": "C"
     },
     "J_44": {
-        "safety": 150,
-        "races": 1,
-        "contacts": 1,
-        "clean_races": 0,
-        "large_lobby_clean_streak": 0,
+        "safety": 158,
+        "races": 3,
+        "contacts": 2,
+        "clean_races": 1,
+        "large_lobby_clean_streak": 1,
         "grade": "B"
     },
     "Gixnni.": {
@@ -867,7 +867,7 @@
     },
     "IG: tom_kuil_racing": {
         "safety": 108,
-        "races": 5,
+        "races": 6,
         "contacts": 17,
         "clean_races": 0,
         "large_lobby_clean_streak": 0,
@@ -1226,11 +1226,11 @@
         "grade": "C"
     },
     "foxerboxer": {
-        "safety": 127,
-        "races": 6,
+        "safety": 141,
+        "races": 7,
         "contacts": 10,
-        "clean_races": 2,
-        "large_lobby_clean_streak": 2,
+        "clean_races": 3,
+        "large_lobby_clean_streak": 3,
         "grade": "B"
     },
     "EtHaN27": {
@@ -1266,9 +1266,9 @@
         "grade": "B"
     },
     "fisherman": {
-        "safety": 139,
-        "races": 12,
-        "contacts": 14,
+        "safety": 131,
+        "races": 13,
+        "contacts": 18,
         "clean_races": 7,
         "large_lobby_clean_streak": 0,
         "grade": "B"
@@ -1554,9 +1554,9 @@
         "grade": "B"
     },
     "pableko": {
-        "safety": 120,
-        "races": 13,
-        "contacts": 24,
+        "safety": 112,
+        "races": 14,
+        "contacts": 28,
         "clean_races": 5,
         "large_lobby_clean_streak": 0,
         "grade": "C"
@@ -1666,12 +1666,12 @@
         "grade": "C"
     },
     "Revil6745": {
-        "safety": 253,
-        "races": 22,
-        "contacts": 18,
-        "clean_races": 14,
+        "safety": 267,
+        "races": 26,
+        "contacts": 21,
+        "clean_races": 16,
         "large_lobby_clean_streak": 0,
-        "grade": "A"
+        "grade": "S"
     },
     "P-DUKIsalmon": {
         "safety": 119,
@@ -1778,9 +1778,9 @@
         "grade": "C"
     },
     "AITOR_44 on ig": {
-        "safety": 96,
-        "races": 13,
-        "contacts": 28,
+        "safety": 90,
+        "races": 15,
+        "contacts": 31,
         "clean_races": 2,
         "large_lobby_clean_streak": 0,
         "grade": "D"
@@ -2046,6 +2046,30 @@
         "races": 1,
         "contacts": 0,
         "clean_races": 0,
+        "large_lobby_clean_streak": 0,
+        "grade": "B"
+    },
+    "Mkbillion": {
+        "safety": 125,
+        "races": 1,
+        "contacts": 0,
+        "clean_races": 0,
+        "large_lobby_clean_streak": 0,
+        "grade": "B"
+    },
+    "Yung Savade": {
+        "safety": 123,
+        "races": 1,
+        "contacts": 1,
+        "clean_races": 0,
+        "large_lobby_clean_streak": 0,
+        "grade": "C"
+    },
+    "JaviLapLab": {
+        "safety": 135,
+        "races": 1,
+        "contacts": 0,
+        "clean_races": 1,
         "large_lobby_clean_streak": 0,
         "grade": "B"
     }
