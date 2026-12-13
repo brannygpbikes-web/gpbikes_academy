@@ -32,7 +32,7 @@
 
     .setup-toggle:hover { background: #191919; color: #ffffff; }
     .setup-toggle .setup-arrow { margin-left: auto; transition: transform .18s ease; }
-    .setup-toggle.open .setup-arrow { transform: rotate(180deg); }
+    .setup-toggle.open .setup-arrow { transform: rotate(225deg); }
 
     .setup-panel {
       display: none;
@@ -76,6 +76,15 @@
       .setup-panel { padding-left: 18px; }
       .setup-row { align-items: flex-start; flex-direction: column; }
     }
+
+    /* Each bike and its setups form one block, with a gap before the next bike */
+    .download-item { border-bottom: 10px solid #0e0e0e; }
+    .download-item:last-child { border-bottom: 0; }
+    .download-item .download-card { border-bottom: 0; padding-bottom: 8px; }
+    .download-item .setup-toggle { border-top: 0; background: #191919; }
+    /* Drop down arrow drawn in CSS */
+    .setup-toggle .setup-arrow { width: 9px; height: 9px; margin-right: 4px; border: solid #ffffff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .setup-toggle.open .setup-arrow { border-color: #ff0000; }
   </style>
 
 </head>
@@ -238,6 +247,7 @@ async function loadDownloads() {
             toggle.className = "setup-toggle";
             toggle.innerHTML = `
               <span>Setups (${setups.length})</span>
+              <span class="setup-arrow" aria-hidden="true"></span>
             `;
 
             const panel = document.createElement("div");
