@@ -91,7 +91,7 @@
             color: #ff0000;
 
             background:
-                #191919;
+                #0e0e0e;
 
             font-size: 10px;
 
@@ -140,7 +140,8 @@
 
         }
 
-    </style>
+      .announcement-photo { display:block; max-width:100%; height:auto; margin-top:14px; border-radius:4px; }
+  </style>
 
 </head>
 
@@ -204,10 +205,6 @@
                 <h1>
                     Announcements
                 </h1>
-
-                <p>
-                    News and updates from GP Bikes Academy
-                </p>
 
             </div>
 
@@ -382,6 +379,9 @@ async function loadAnnouncements() {
                         )}
 
                     </p>
+          ${(announcement.images || []).map(src =>
+            `<img class="announcement-photo" src="${escapeHTML(src).replace(/"/g, "&quot;")}" alt="" loading="lazy">`
+          ).join("")}
 
                 `;
 

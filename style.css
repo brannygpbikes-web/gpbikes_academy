@@ -11,7 +11,7 @@
 
 
 :root { --red:#ff0000; --red-light:#ff0000; --red-dark:#ff0000; --topbar-height:0px; --sidebar-width:210px;
- --page-bg:#0e0e0e; --panel:#191919; --panel-header:#191919; --border:#0e0e0e; --text:#ffffff; --text-soft:#ffffff; --text-muted:#ffffff; --blue:#ffffff; --green:#ffffff; }
+ --page-bg:#0e0e0e; --panel:#0e0e0e; --panel-header:#0e0e0e; --border:#191919; --text:#ffffff; --text-soft:#ffffff; --text-muted:#ffffff; --blue:#ffffff; --green:#ffffff; }
 
 
 html {
@@ -119,7 +119,7 @@ a {
     padding-top: 18px;
 
     background:
-        #191919;
+        #0e0e0e;
 
     border-right:
         1px solid var(--border);
@@ -204,7 +204,7 @@ a {
     margin: 14px 18px;
 
     background:
-        #191919;
+        #0e0e0e;
 }
 
 
@@ -295,7 +295,7 @@ a {
         3px;
 
     background:
-        #191919;
+        #0e0e0e;
 
     color:
         #ffffff;
@@ -315,7 +315,7 @@ a {
     border-radius: 50%;
 
     background:
-        #191919;
+        #0e0e0e;
 
     
 }
@@ -448,7 +448,7 @@ a {
         #ffffff;
 
     background:
-        #191919;
+        #0e0e0e;
 
     font-size:
         10px;
@@ -568,7 +568,7 @@ a {
         #ffffff;
 
     background:
-        #191919;
+        #0e0e0e;
 
     border-bottom:
         1px solid var(--border);
@@ -647,7 +647,7 @@ a {
         #ff0000;
 
     background:
-        #191919;
+        #0e0e0e;
 }
 
 
@@ -1098,7 +1098,6 @@ a {
 /* ---------- THEME OVERRIDES ---------- */
 .rank-gold,.rank-silver,.rank-bronze { color:#ff0000; }
 .elo { color:#ffffff; }
-.leaderboard-header,.panel-title { border-bottom:2px solid #ff0000; }
 .sidebar { border-right:1px solid #191919; background:#0e0e0e; }
 .sidebar a:hover, .sidebar a.active { background:#191919; }
 input::placeholder { color:#ffffff; }
