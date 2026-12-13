@@ -1112,3 +1112,9 @@ button:focus-visible, a:focus-visible { outline:2px solid #ff0000; }
   .page { margin-left:0; min-height:0; }
   .download-button { width:auto; min-width:0; padding:0 10px; }
 }
+
+/* ---------- BACKGROUND IMAGE ---------- */
+body::before { content:""; position:fixed; top:0; right:0; bottom:0; left:var(--sidebar-width);
+  background:linear-gradient(rgba(14,14,14,.42),rgba(14,14,14,.62)), url("./background.png") center / cover no-repeat;
+  z-index:0; pointer-events:none; }
+@media (max-width:700px) { body::before { left:0; } }
