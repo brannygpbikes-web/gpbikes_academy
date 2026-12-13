@@ -30,10 +30,10 @@
         "podiums": 3
     },
     "sandnes": {
-        "elo": 1030,
+        "elo": 1037,
         "wins": 2,
-        "races": 8,
-        "podiums": 6
+        "races": 9,
+        "podiums": 7
     },
     "Bonzo": {
         "elo": 1000,
@@ -96,10 +96,10 @@
         "podiums": 1
     },
     "moe": {
-        "elo": 983,
-        "wins": 4,
-        "races": 64,
-        "podiums": 25
+        "elo": 1001,
+        "wins": 5,
+        "races": 65,
+        "podiums": 26
     },
     "moleo": {
         "elo": 1040,
@@ -426,9 +426,9 @@
         "podiums": 8
     },
     "mrarcin": {
-        "elo": 953,
+        "elo": 940,
         "wins": 0,
-        "races": 6,
+        "races": 7,
         "podiums": 1
     },
     "Vinsky": {
@@ -948,9 +948,9 @@
         "podiums": 0
     },
     "tobimayer29 on ig": {
-        "elo": 1107,
+        "elo": 1094,
         "wins": 7,
-        "races": 22,
+        "races": 23,
         "podiums": 15
     },
     "Sergi04ab": {
@@ -1468,5 +1468,11 @@
         "wins": 0,
         "races": 1,
         "podiums": 0
+    },
+    "Mkbillion": {
+        "elo": 1001,
+        "wins": 0,
+        "races": 1,
+        "podiums": 1
     }
 }

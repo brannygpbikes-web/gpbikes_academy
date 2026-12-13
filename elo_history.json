@@ -1404,6 +1404,15 @@
             "track": "",
             "finish": 3,
             "race_id": "4ba84b9af3fdf2658f93aad7062d52e6f479935ab64d110ebf364566c62e4e4e"
+        },
+        {
+            "date": "2026-12-13T16:56:40",
+            "elo": 1037,
+            "elo_before": 1030,
+            "change": 7,
+            "track": "",
+            "finish": 2,
+            "race_id": "af33efb4ea9410cb4eeb6a3e65ed98dc5f0b51de4ebaa3f93c9b9bdbb15d98f8"
         }
     ],
     "Bonzo": [
@@ -3271,6 +3280,15 @@
             "track": "",
             "finish": 1,
             "race_id": "071572c1a41c06096e8b7b07a0cf19d9e1822a5a2d8b3c813e7d2b9b23a68e90"
+        },
+        {
+            "date": "2026-12-13T16:56:40",
+            "elo": 1001,
+            "elo_before": 983,
+            "change": 18,
+            "track": "",
+            "finish": 1,
+            "race_id": "af33efb4ea9410cb4eeb6a3e65ed98dc5f0b51de4ebaa3f93c9b9bdbb15d98f8"
         }
     ],
     "moleo": [
@@ -8430,6 +8448,15 @@
             "track": "",
             "finish": 7,
             "race_id": "c3af6dc53a24884abf7f7d64c3ba9ca941a0ca8f29dd5bfbf0543ef98259efef"
+        },
+        {
+            "date": "2026-12-13T16:56:40",
+            "elo": 940,
+            "elo_before": 953,
+            "change": -13,
+            "track": "",
+            "finish": 5,
+            "race_id": "af33efb4ea9410cb4eeb6a3e65ed98dc5f0b51de4ebaa3f93c9b9bdbb15d98f8"
         }
     ],
     "Vinsky": [
@@ -13419,6 +13446,15 @@
             "track": "",
             "finish": 2,
             "race_id": "071572c1a41c06096e8b7b07a0cf19d9e1822a5a2d8b3c813e7d2b9b23a68e90"
+        },
+        {
+            "date": "2026-12-13T16:56:40",
+            "elo": 1094,
+            "elo_before": 1107,
+            "change": -13,
+            "track": "",
+            "finish": 4,
+            "race_id": "af33efb4ea9410cb4eeb6a3e65ed98dc5f0b51de4ebaa3f93c9b9bdbb15d98f8"
         }
     ],
     "Sergi04ab": [
@@ -16138,6 +16174,17 @@
             "track": "",
             "finish": 6,
             "race_id": "2441eec2733a9fe5f780ea53d3867af7aa19ec794beece2bb92310b491d9aefc"
+        }
+    ],
+    "Mkbillion": [
+        {
+            "date": "2026-12-13T16:56:40",
+            "elo": 1001,
+            "elo_before": 1000,
+            "change": 1,
+            "track": "",
+            "finish": 3,
+            "race_id": "af33efb4ea9410cb4eeb6a3e65ed98dc5f0b51de4ebaa3f93c9b9bdbb15d98f8"
         }
     ]
 }
