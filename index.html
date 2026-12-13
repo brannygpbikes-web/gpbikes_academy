@@ -224,6 +224,47 @@
     .rider-search input:focus { border-color: #ff0000; }
 
 
+
+    /* RIDER STATS */
+    .stats-hidden{display:none}
+    .rider-heading{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+    .rider-heading h2{margin:0;font-size:27px}.muted{color:#ffffff}
+    .stat-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}
+    .stat-card{background:#191919;border:1px solid #191919;border-radius:7px;padding:15px;text-align:center}
+    .stat-card strong{display:block;font-size:23px}.stat-card span{display:block;margin-top:5px;color:#ffffff;font-size:11px;text-transform:uppercase}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .mini-stat{background:#191919;border:1px solid #191919;border-radius:6px;padding:12px}.mini-stat span{display:block;color:#ffffff;font-size:11px;text-transform:uppercase;margin-bottom:5px}
+    .stats-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+    .stats-table{width:100%;border-collapse:collapse}.stats-table th,.stats-table td{padding:10px 8px;border-bottom:1px solid #191919;text-align:left;font-size:13px}.stats-table th{color:#ffffff;font-size:11px;text-transform:uppercase}
+    .subpanel{margin-top:18px}.subpanel-title{font-weight:bold;margin-bottom:13px}.subpanel-title i{color:#ff0000;margin-right:7px}
+    .race-row{display:grid;grid-template-columns:100px 1.5fr 1.2fr 65px 65px 70px;gap:8px;padding:10px 7px;border-bottom:1px solid #191919;font-size:13px;align-items:center}.race-row.header{color:#ffffff;font-size:11px;text-transform:uppercase;font-weight:bold}
+    .chartbox{height:260px;position:relative}.chart-empty{height:100%;display:flex;align-items:center;justify-content:center;color:#ffffff;text-align:center}
+    #elo-canvas{width:100%;height:100%}
+    @media(max-width:900px){.stat-cards{grid-template-columns:repeat(3,1fr)}.stats-grid{grid-template-columns:repeat(2,1fr)}.stats-columns{grid-template-columns:1fr}}
+    @media(max-width:700px){.stat-cards{grid-template-columns:repeat(2,1fr)}.race-row{grid-template-columns:90px 1fr 65px}.race-row>*:nth-child(3),.race-row>*:nth-child(5),.race-row>*:nth-child(6){display:none}}
+
+    /* Rider stats panel spacing fix */
+    #profile { padding: 22px 24px 26px; }
+    #loading { padding: 24px; }
+    .rider-heading { margin-bottom: 4px; }
+    .subpanel { padding-top: 4px; }
+    .stats-columns .subpanel { min-width: 0; }
+    .stats-table th:first-child,
+    .stats-table td:first-child { padding-left: 4px; }
+    .stats-table th:last-child,
+    .stats-table td:last-child { padding-right: 4px; }
+    @media(max-width:700px) {
+      #profile { padding: 16px 14px 20px; }
+    }
+    /* Safety score - colour coded by grade */
+    .stat-card, .mini-stat { background:#0e0e0e; border-color:#0e0e0e; }
+    .rider-link { display:flex; align-items:center; gap:10px; max-width:100%; padding:0; border:0; background:none; color:inherit; font:inherit; cursor:pointer; text-align:left; }
+    .rider-name { overflow:hidden; text-overflow:ellipsis; }
+    .see-stats { flex-shrink:0; color:#ff0000; font-size:11px; opacity:0; }
+    .rider-link:hover .see-stats, .rider-link:focus-visible .see-stats { opacity:1; }
+    .rider-link:hover .rider-name { text-decoration:underline; }
+    @media (hover:none) { .see-stats { display:none; } .rider-name { text-decoration:underline; } }
+    .back-button { border:1px solid #ff0000; border-radius:4px; padding:7px 12px; background:#0e0e0e; color:#ffffff; font:inherit; font-size:12px; font-weight:bold; cursor:pointer; }
   </style>
 </head>
 
@@ -233,10 +274,6 @@
 
   <a href="./index.html" class="active">
     <span>Ranked</span>
-  </a>
-
-  <a href="./stats.html">
-    <span>Rider Stats</span>
   </a>
 
   <a href="./announcements.html">
@@ -280,10 +317,6 @@
         <div>
           Leaderboard
         </div>
-
-        <span id="sort-description">
-          Elo • Highest first
-        </span>
 
       </div>
 
@@ -341,6 +374,15 @@
 
       </div>
 
+    </section>
+
+    <section id="rider-view" class="panel" hidden>
+      <div class="panel-title">
+        <button type="button" id="back" class="back-button">Back to leaderboard</button>
+        <span id="panel-status"></span>
+      </div>
+      <div id="loading" class="status-message"></div>
+      <div id="profile" class="stats-hidden"></div>
     </section>
 
   </div>
@@ -674,7 +716,10 @@ function renderPlayers() {
         </div>
 
         <div class="player-name">
-          ${escapeHTML(player.name)}
+          <button type="button" class="rider-link">
+            <span class="rider-name">${escapeHTML(player.name)}</span>
+            <span class="see-stats">See stats</span>
+          </button>
         </div>
 
         <div class="elo">
@@ -700,9 +745,11 @@ function renderPlayers() {
       `;
 
 
-      container.appendChild(
-        row
-      );
+      row.querySelector(".rider-link").addEventListener("click", () => {
+        location.hash = "rider=" + encodeURIComponent(player.name);
+      });
+
+      container.appendChild(row);
     }
   );
 }
@@ -752,16 +799,6 @@ document
 
 function updateSortDisplay() {
 
-  const labels = {
-    name: "Player",
-    elo: "Elo",
-    safety: "Safety",
-    wins: "Wins",
-    races: "Races",
-    podiums: "Podiums"
-  };
-
-
   document
     .querySelectorAll(".sort-button")
     .forEach(button => {
@@ -788,35 +825,6 @@ function updateSortDisplay() {
       }
 
     });
-
-
-  let directionText;
-
-
-  if (sortBy === "name") {
-
-    directionText =
-      sortDirection === "asc"
-        ? "A–Z"
-        : "Z–A";
-
-  } else {
-
-    directionText =
-      sortDirection === "desc"
-        ? "Highest first"
-        : "Lowest first";
-  }
-
-
-  document
-    .getElementById(
-      "sort-description"
-    )
-    .textContent =
-      labels[sortBy] +
-      " • " +
-      directionText;
 }
 
 
@@ -844,6 +852,68 @@ document
 /* START */
 
 loadPlayers();
+</script>
+
+<script>
+/* RIDER STATS */
+(()=>{
+const $=id=>document.getElementById(id);
+const profile=$("profile"),loading=$("loading"),view=$("rider-view");
+const board=document.querySelector(".leaderboard").closest(".panel"),searchBox=document.querySelector(".rider-search");
+let ready=null;
+const BASE="https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/";
+let data=null,elo={},safety={},history={};
+const esc=v=>{const d=document.createElement("div");d.textContent=String(v??"");return d.innerHTML};
+const n=(v,d=1)=>v==null?"—":Number(v).toFixed(d).replace(/\.0$/,"");
+const pos=v=>v==null?"—":v+({1:"st",2:"nd",3:"rd"}[v]||"th");
+const lap=v=>{if(v==null)return"—";let m=Math.floor(v/60),s=v-m*60;return m?m+":"+s.toFixed(3).padStart(6,"0"):s.toFixed(3)+"s"};
+function safetyBadge(v, suppliedGrade){
+  if(v==null)return "—";
+  const g=String(suppliedGrade??"").trim().toUpperCase();
+  return `${esc(v)}${/^[SABCDE]$/.test(g)?" "+g:""}`;
+}
+function find(obj,name){if(!obj)return null;if(obj[name]!=null)return obj[name];const k=Object.keys(obj).find(k=>k.toLowerCase()===name.toLowerCase());return k?obj[k]:null}
+async function j(name,opt=false){try{const r=await fetch(BASE+name+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error(name);return await r.json()}catch(e){if(opt)return{};throw e}}
+const load=()=>ready||(ready=Promise.all([j("race_analytics.json"),j("elo_db.json",true),j("safety_db.json",true),j("elo_history.json",true)]).then(a=>{[data,elo,safety,history]=a}).catch(e=>{ready=null;throw e}));
+const current=()=>{const m=location.hash.match(/^#rider=(.+)$/);try{return m?decodeURIComponent(m[1]):null}catch(e){return null}};
+async function route(){
+  const name=current();
+  view.hidden=!name;board.hidden=searchBox.hidden=!!name;
+  if(!name)return;
+  window.scrollTo(0,0);
+  profile.classList.add("stats-hidden");loading.classList.remove("stats-hidden");
+  loading.textContent="Loading stats...";$("panel-status").textContent="";
+  try{await load()}catch(e){loading.textContent="race_analytics.json could not be loaded.";return}
+  if(current()!==name)return;
+  const rider=data.riders.find(x=>x.name.toLowerCase()===name.toLowerCase());
+  if(!rider){loading.textContent="No race stats recorded for "+name+" yet.";return}
+  show(rider.guid);
+}
+$("back").addEventListener("click",()=>{location.hash=""});
+window.addEventListener("hashchange",route);
+route();
+function show(g){
+ let r=data.riders.find(x=>x.guid===g);if(!r)return;
+ let e=find(elo,r.name),s=find(safety,r.name),ev=typeof e==="object"?e.elo:e,sv=typeof s==="object"?(s.safety??s.rating??s.score):s;
+ let races=(data.races||[]).map(z=>{let rr=(z.riders||[]).find(y=>y.guid===g);return rr?{...rr,track:z.track,date:z.date}:null}).filter(Boolean).sort((a,b)=>new Date(b.date)-new Date(a.date));
+ let tracks=Object.entries(r.tracks||{}).sort((a,b)=>b[1].races-a[1].races),bikes=Object.entries(r.bikes||{}).sort((a,b)=>b[1].races-a[1].races);
+ profile.innerHTML=`<div class="rider-heading"><div><h2>${esc(r.name)}</h2><div class="muted">GP Bikes Academy rider profile</div></div></div>
+ <div class="stat-cards"><div class="stat-card"><strong>${ev??"—"}</strong><span>Elo</span></div><div class="stat-card"><strong>${safetyBadge(sv,typeof s==="object"?s?.grade:null)}</strong><span>Safety</span></div><div class="stat-card"><strong>${r.races}</strong><span>Races</span></div><div class="stat-card"><strong>${r.wins}</strong><span>Wins</span></div><div class="stat-card"><strong>${r.podiums}</strong><span>Podiums</span></div><div class="stat-card"><strong>${n(r.win_rate)}%</strong><span>Win rate</span></div></div>
+ <div class="subpanel"><div class="subpanel-title">Elo History</div><div id="chart" class="chartbox"></div></div>
+ <div class="subpanel"><div class="subpanel-title">Performance</div><div class="stats-grid">${mini("Podium rate",n(r.podium_rate)+"%")}${mini("Average finish",n(r.average_finish,2))}${mini("Average start",n(r.average_start,2))}${mini("Avg positions gained",n(r.average_positions_gained,2))}</div></div>
+ <div class="subpanel"><div class="subpanel-title">Safety & Contacts</div><div class="stats-grid">${mini("Total contacts",r.contacts)}${mini("Contacts / race",n(r.contacts_per_race,2))}${mini("Clean races",r.clean_races)}${mini("Clean race %",n(r.clean_race_percent)+"%")}${mini("Worst severity",n(r.worst_contact_severity,2))}</div></div>
+ <div class="stats-columns"><div class="subpanel"><div class="subpanel-title">Track Performance</div><table class="stats-table"><tr><th>Track</th><th>Races</th><th>Wins</th><th>Avg</th></tr>${tracks.map(([k,x])=>`<tr><td>${esc(k)}</td><td>${x.races}</td><td>${x.wins}</td><td>${n(x.average_finish,2)}</td></tr>`).join("")}</table></div>
+ <div class="subpanel"><div class="subpanel-title">Bike Performance</div><table class="stats-table"><tr><th>Bike</th><th>Races</th><th>Wins</th><th>Podiums</th></tr>${bikes.map(([k,x])=>`<tr><td>${esc(k)}</td><td>${x.races}</td><td>${x.wins}</td><td>${x.podiums}</td></tr>`).join("")}</table></div></div>
+ <div class="subpanel"><div class="subpanel-title">Race History</div><div class="race-row header"><div>Date</div><div>Track</div><div>Bike</div><div>Start</div><div>Finish</div><div>Contacts</div></div>${races.map(x=>`<div class="race-row"><div>${new Date(x.date).toLocaleDateString("en-GB")}</div><div>${esc(x.track)}</div><div>${esc(x.bike)}</div><div>${pos(x.start_position)}</div><div>${pos(x.finish_position)}</div><div>${x.contacts??0}</div></div>`).join("")}</div>`;
+ loading.classList.add("stats-hidden");profile.classList.remove("stats-hidden");document.getElementById("panel-status").textContent=r.races+" races recorded";draw(r.name,ev)
+}
+function mini(a,b){return `<div class="mini-stat"><span>${a}</span><strong>${b}</strong></div>`}
+function draw(name,current){
+ let h=find(history,name)||[];if(!Array.isArray(h))h=[];if(!h.length&&current!=null)h=[{label:"Current",elo:Number(current)}];let box=document.getElementById("chart");
+ if(h.length<2){box.innerHTML=`<div class="chart-empty">Current Elo: ${current??"—"}<br>Elo history will appear here as future races are recorded.</div>`;return}
+ let c=document.createElement("canvas");c.id="elo-canvas";box.innerHTML="";box.appendChild(c);let d=window.devicePixelRatio||1,w=box.clientWidth,H=box.clientHeight;c.width=w*d;c.height=H*d;let x=c.getContext("2d");x.scale(d,d);let vs=h.map(z=>Number(z.elo)),mn=Math.min(...vs),mx=Math.max(...vs),pd=Math.max(10,(mx-mn)*.2);mn-=pd;mx+=pd;let L=48,R=15,T=15,B=35,W=w-L-R,HH=H-T-B;x.font="11px Arial";x.fillStyle="#ffffff";x.strokeStyle="#191919";for(let i=0;i<5;i++){let y=T+HH*i/4,v=mx-(mx-mn)*i/4;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.fillText(Math.round(v),5,y+4)}let pts=h.map((z,i)=>({x:L+W*i/(h.length-1),y:T+(mx-Number(z.elo))/(mx-mn)*HH}));x.strokeStyle="#ff0000";x.lineWidth=3;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y));x.stroke();x.fillStyle="#ffffff";pts.forEach(p=>{x.beginPath();x.arc(p.x,p.y,4,0,Math.PI*2);x.fill()})
+}
+})();
 </script>
 
 </body>
