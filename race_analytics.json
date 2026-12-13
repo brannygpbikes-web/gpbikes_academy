@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-12T23:00:22.995666+00:00",
+  "generated_at": "2026-12-13T23:00:26.234283+00:00",
   "summary": {
-    "unique_races": 282,
+    "unique_races": 286,
     "unique_riders": 246,
     "duplicates_skipped": 0,
-    "invalid_files_skipped": 72,
+    "invalid_files_skipped": 74,
     "tracks": [
       "Autodromo do Algarve v2.0",
       "Automotodrom Brno v1.0a",
@@ -455,21 +455,21 @@
     {
       "guid": "FF0110000100F622BC",
       "name": "moe",
-      "races": 70,
-      "wins": 3,
-      "podiums": 26,
-      "win_rate": 4.3,
-      "podium_rate": 37.1,
-      "average_finish": 4.957,
-      "average_start": 4.746,
-      "average_positions_gained": -0.194,
+      "races": 72,
+      "wins": 5,
+      "podiums": 28,
+      "win_rate": 6.9,
+      "podium_rate": 38.9,
+      "average_finish": 4.847,
+      "average_start": 4.681,
+      "average_positions_gained": -0.145,
       "best_finish": 1,
       "best_recorded_lap": 84.102386,
-      "average_gap_percent": -10.008,
-      "contacts": 67,
-      "contacts_per_race": 0.957,
+      "average_gap_percent": -9.685,
+      "contacts": 71,
+      "contacts_per_race": 0.986,
       "clean_races": 30,
-      "clean_race_percent": 42.9,
+      "clean_race_percent": 41.7,
       "worst_contact_severity": 26.741,
       "tracks": {
         "Red Bull Ring 2.0 Beta3": {
@@ -513,19 +513,19 @@
           "clean_race_percent": 60.0
         },
         "Sepang International Circuit v2.1": {
-          "races": 7,
-          "wins": 0,
-          "podiums": 2,
-          "average_finish": 6,
-          "contacts": 5,
-          "clean_race_percent": 85.7
+          "races": 8,
+          "wins": 1,
+          "podiums": 3,
+          "average_finish": 5.375,
+          "contacts": 8,
+          "clean_race_percent": 75.0
         },
         "Circuit of the Americas v.1.2": {
-          "races": 4,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 6.75,
-          "contacts": 7,
+          "races": 5,
+          "wins": 1,
+          "podiums": 1,
+          "average_finish": 5.6,
+          "contacts": 8,
           "clean_race_percent": 0.0
         },
         "Le Mans Circuit Bugatti v1.1": {
@@ -619,9 +619,9 @@
       },
       "bikes": {
         "Ducati Motorcorsa Racing": {
-          "races": 18,
-          "wins": 0,
-          "podiums": 7
+          "races": 20,
+          "wins": 2,
+          "podiums": 9
         },
         "Honda NSF250RW 2026": {
           "races": 9,
@@ -1477,6 +1477,184 @@
       }
     },
     {
+      "guid": "FF011000012F419D3D",
+      "name": "AITOR_44 on ig",
+      "races": 33,
+      "wins": 3,
+      "podiums": 8,
+      "win_rate": 9.1,
+      "podium_rate": 24.2,
+      "average_finish": 5.576,
+      "average_start": 4.818,
+      "average_positions_gained": -0.758,
+      "best_finish": 1,
+      "best_recorded_lap": 90.370514,
+      "average_gap_percent": -17.865,
+      "contacts": 73,
+      "contacts_per_race": 2.212,
+      "clean_races": 8,
+      "clean_race_percent": 24.2,
+      "worst_contact_severity": 54.43,
+      "tracks": {
+        "Red Bull Ring 2.0 Beta3": {
+          "races": 3,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 7.333,
+          "contacts": 9,
+          "clean_race_percent": 0.0
+        },
+        "Motorland Aragon 1.0b": {
+          "races": 5,
+          "wins": 1,
+          "podiums": 1,
+          "average_finish": 5.6,
+          "contacts": 15,
+          "clean_race_percent": 0.0
+        },
+        "Phillip Island Circuit v1.0": {
+          "races": 3,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 7.667,
+          "contacts": 8,
+          "clean_race_percent": 33.3
+        },
+        "Mugello Circuit v2.2": {
+          "races": 6,
+          "wins": 0,
+          "podiums": 4,
+          "average_finish": 4,
+          "contacts": 15,
+          "clean_race_percent": 33.3
+        },
+        "TT Circuit Assen v1.0": {
+          "races": 2,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 7.5,
+          "contacts": 2,
+          "clean_race_percent": 50.0
+        },
+        "Automotodrom Brno v1.0a": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 6,
+          "contacts": 2,
+          "clean_race_percent": 0.0
+        },
+        "Twin Ring Motegi - GP Layout": {
+          "races": 2,
+          "wins": 1,
+          "podiums": 1,
+          "average_finish": 7,
+          "contacts": 1,
+          "clean_race_percent": 50.0
+        },
+        "Pertamina Mandalika International Circuit v1.2": {
+          "races": 3,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 4.333,
+          "contacts": 10,
+          "clean_race_percent": 0.0
+        },
+        "Lusail International Circuit - Night v1.0": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 7,
+          "contacts": 1,
+          "clean_race_percent": 0.0
+        },
+        "Circuito de Jerez v2.1": {
+          "races": 3,
+          "wins": 1,
+          "podiums": 1,
+          "average_finish": 5,
+          "contacts": 7,
+          "clean_race_percent": 33.3
+        },
+        "Le Mans Circuit Bugatti v1.1": {
+          "races": 2,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 4.5,
+          "contacts": 2,
+          "clean_race_percent": 50.0
+        },
+        "Silverstone Circuit v1.0": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 6,
+          "contacts": 1,
+          "clean_race_percent": 0.0
+        },
+        "Sachsenring v1.0b": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 2,
+          "contacts": 0,
+          "clean_race_percent": 100.0
+        }
+      },
+      "bikes": {
+        "KALEX Akrapovic 1": {
+          "races": 3,
+          "wins": 1,
+          "podiums": 1
+        },
+        "KTM RC250GP 2026": {
+          "races": 4,
+          "wins": 0,
+          "podiums": 0
+        },
+        "Honda NSF250RW 2026": {
+          "races": 9,
+          "wins": 0,
+          "podiums": 3
+        },
+        "Ducati V2": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0
+        },
+        "BMW ROKIT Motorrad Team": {
+          "races": 2,
+          "wins": 0,
+          "podiums": 0
+        },
+        "Yamaha PATA Prometeon Team": {
+          "races": 4,
+          "wins": 1,
+          "podiums": 2
+        },
+        "Honda HRC Team": {
+          "races": 3,
+          "wins": 0,
+          "podiums": 0
+        },
+        "BOSCOSCURO SC": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1
+        },
+        "Honda CBR600RR": {
+          "races": 2,
+          "wins": 0,
+          "podiums": 0
+        },
+        "Aprilia RS660 Trofeo": {
+          "races": 4,
+          "wins": 1,
+          "podiums": 1
+        }
+      }
+    },
+    {
       "guid": "FF011000012832FDCF",
       "name": "Revil6745",
       "races": 33,
@@ -1808,176 +1986,6 @@
         },
         "FORWARD": {
           "races": 1,
-          "wins": 1,
-          "podiums": 1
-        }
-      }
-    },
-    {
-      "guid": "FF011000012F419D3D",
-      "name": "AITOR_44 on ig",
-      "races": 31,
-      "wins": 2,
-      "podiums": 6,
-      "win_rate": 6.5,
-      "podium_rate": 19.4,
-      "average_finish": 5.839,
-      "average_start": 5,
-      "average_positions_gained": -0.839,
-      "best_finish": 1,
-      "best_recorded_lap": 90.370514,
-      "average_gap_percent": -18.269,
-      "contacts": 67,
-      "contacts_per_race": 2.161,
-      "clean_races": 7,
-      "clean_race_percent": 22.6,
-      "worst_contact_severity": 54.43,
-      "tracks": {
-        "Red Bull Ring 2.0 Beta3": {
-          "races": 3,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 7.333,
-          "contacts": 9,
-          "clean_race_percent": 0.0
-        },
-        "Motorland Aragon 1.0b": {
-          "races": 5,
-          "wins": 1,
-          "podiums": 1,
-          "average_finish": 5.6,
-          "contacts": 15,
-          "clean_race_percent": 0.0
-        },
-        "Phillip Island Circuit v1.0": {
-          "races": 3,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 7.667,
-          "contacts": 8,
-          "clean_race_percent": 33.3
-        },
-        "Mugello Circuit v2.2": {
-          "races": 6,
-          "wins": 0,
-          "podiums": 4,
-          "average_finish": 4,
-          "contacts": 15,
-          "clean_race_percent": 33.3
-        },
-        "TT Circuit Assen v1.0": {
-          "races": 2,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 7.5,
-          "contacts": 2,
-          "clean_race_percent": 50.0
-        },
-        "Automotodrom Brno v1.0a": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 6,
-          "contacts": 2,
-          "clean_race_percent": 0.0
-        },
-        "Twin Ring Motegi - GP Layout": {
-          "races": 2,
-          "wins": 1,
-          "podiums": 1,
-          "average_finish": 7,
-          "contacts": 1,
-          "clean_race_percent": 50.0
-        },
-        "Pertamina Mandalika International Circuit v1.2": {
-          "races": 3,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 4.333,
-          "contacts": 10,
-          "clean_race_percent": 0.0
-        },
-        "Lusail International Circuit - Night v1.0": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 7,
-          "contacts": 1,
-          "clean_race_percent": 0.0
-        },
-        "Circuito de Jerez v2.1": {
-          "races": 2,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 7,
-          "contacts": 1,
-          "clean_race_percent": 50.0
-        },
-        "Le Mans Circuit Bugatti v1.1": {
-          "races": 2,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 4.5,
-          "contacts": 2,
-          "clean_race_percent": 50.0
-        },
-        "Silverstone Circuit v1.0": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 6,
-          "contacts": 1,
-          "clean_race_percent": 0.0
-        }
-      },
-      "bikes": {
-        "KALEX Akrapovic 1": {
-          "races": 3,
-          "wins": 1,
-          "podiums": 1
-        },
-        "KTM RC250GP 2026": {
-          "races": 4,
-          "wins": 0,
-          "podiums": 0
-        },
-        "Honda NSF250RW 2026": {
-          "races": 9,
-          "wins": 0,
-          "podiums": 3
-        },
-        "Ducati V2": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0
-        },
-        "BMW ROKIT Motorrad Team": {
-          "races": 2,
-          "wins": 0,
-          "podiums": 0
-        },
-        "Yamaha PATA Prometeon Team": {
-          "races": 2,
-          "wins": 0,
-          "podiums": 0
-        },
-        "Honda HRC Team": {
-          "races": 3,
-          "wins": 0,
-          "podiums": 0
-        },
-        "BOSCOSCURO SC": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1
-        },
-        "Honda CBR600RR": {
-          "races": 2,
-          "wins": 0,
-          "podiums": 0
-        },
-        "Aprilia RS660 Trofeo": {
-          "races": 4,
           "wins": 1,
           "podiums": 1
         }
@@ -3473,6 +3481,182 @@
       }
     },
     {
+      "guid": "FF0110000142FE6435",
+      "name": "tobimayer29 on ig",
+      "races": 24,
+      "wins": 7,
+      "podiums": 15,
+      "win_rate": 29.2,
+      "podium_rate": 62.5,
+      "average_finish": 3.333,
+      "average_start": 3.75,
+      "average_positions_gained": 0.417,
+      "best_finish": 1,
+      "best_recorded_lap": 88.397888,
+      "average_gap_percent": -7.886,
+      "contacts": 68,
+      "contacts_per_race": 2.833,
+      "clean_races": 6,
+      "clean_race_percent": 25.0,
+      "worst_contact_severity": 22.204,
+      "tracks": {
+        "Sachsenring v1.0b": {
+          "races": 3,
+          "wins": 1,
+          "podiums": 2,
+          "average_finish": 3.333,
+          "contacts": 3,
+          "clean_race_percent": 33.3
+        },
+        "Red Bull Ring 2.0 Beta3": {
+          "races": 2,
+          "wins": 1,
+          "podiums": 1,
+          "average_finish": 2.5,
+          "contacts": 4,
+          "clean_race_percent": 0.0
+        },
+        "Twin Ring Motegi - GP Layout": {
+          "races": 2,
+          "wins": 1,
+          "podiums": 1,
+          "average_finish": 4,
+          "contacts": 4,
+          "clean_race_percent": 50.0
+        },
+        "Motorland Aragon 1.0b": {
+          "races": 3,
+          "wins": 1,
+          "podiums": 2,
+          "average_finish": 3.667,
+          "contacts": 20,
+          "clean_race_percent": 0.0
+        },
+        "Le Mans Circuit Bugatti v1.1": {
+          "races": 2,
+          "wins": 1,
+          "podiums": 1,
+          "average_finish": 5,
+          "contacts": 0,
+          "clean_race_percent": 100.0
+        },
+        "Autodromo do Algarve v2.0": {
+          "races": 1,
+          "wins": 1,
+          "podiums": 1,
+          "average_finish": 1,
+          "contacts": 3,
+          "clean_race_percent": 0.0
+        },
+        "Pertamina Mandalika International Circuit v1.2": {
+          "races": 2,
+          "wins": 1,
+          "podiums": 2,
+          "average_finish": 1.5,
+          "contacts": 16,
+          "clean_race_percent": 0.0
+        },
+        "Automotodrom Brno v1.0a": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 5,
+          "contacts": 1,
+          "clean_race_percent": 0.0
+        },
+        "Phillip Island Circuit v1.0": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 6,
+          "contacts": 2,
+          "clean_race_percent": 0.0
+        },
+        "Circuito de Jerez v2.1": {
+          "races": 2,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 4,
+          "contacts": 9,
+          "clean_race_percent": 0.0
+        },
+        "Silverstone Circuit v1.0": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 2,
+          "contacts": 0,
+          "clean_race_percent": 100.0
+        },
+        "Circuit of the Americas v.1.2": {
+          "races": 2,
+          "wins": 0,
+          "podiums": 2,
+          "average_finish": 2.5,
+          "contacts": 4,
+          "clean_race_percent": 0.0
+        },
+        "Mugello Circuit v2.2": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 2,
+          "contacts": 2,
+          "clean_race_percent": 0.0
+        },
+        "Sepang International Circuit v2.1": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 4,
+          "contacts": 0,
+          "clean_race_percent": 100.0
+        }
+      },
+      "bikes": {
+        "Honda NSF250RW 2026": {
+          "races": 7,
+          "wins": 3,
+          "podiums": 5
+        },
+        "Panigale V4R 2026": {
+          "races": 3,
+          "wins": 2,
+          "podiums": 2
+        },
+        "Triumph 765RS": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1
+        },
+        "Yamaha R6": {
+          "races": 1,
+          "wins": 1,
+          "podiums": 1
+        },
+        "CBR1000RR-R SP 2025": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0
+        },
+        "Aprilia RS660 Trofeo": {
+          "races": 5,
+          "wins": 1,
+          "podiums": 2
+        },
+        "Ducati Aruba.it Racing": {
+          "races": 4,
+          "wins": 0,
+          "podiums": 3
+        },
+        "Honda HRC Team": {
+          "races": 2,
+          "wins": 0,
+          "podiums": 1
+        }
+      }
+    },
+    {
       "guid": "FF011000011874EC13",
       "name": "oover",
       "races": 23,
@@ -3638,174 +3822,6 @@
           "races": 3,
           "wins": 2,
           "podiums": 2
-        }
-      }
-    },
-    {
-      "guid": "FF0110000142FE6435",
-      "name": "tobimayer29 on ig",
-      "races": 22,
-      "wins": 7,
-      "podiums": 14,
-      "win_rate": 31.8,
-      "podium_rate": 63.6,
-      "average_finish": 3.364,
-      "average_start": 3.955,
-      "average_positions_gained": 0.591,
-      "best_finish": 1,
-      "best_recorded_lap": 88.397888,
-      "average_gap_percent": -4.697,
-      "contacts": 67,
-      "contacts_per_race": 3.045,
-      "clean_races": 5,
-      "clean_race_percent": 22.7,
-      "worst_contact_severity": 22.204,
-      "tracks": {
-        "Sachsenring v1.0b": {
-          "races": 3,
-          "wins": 1,
-          "podiums": 2,
-          "average_finish": 3.333,
-          "contacts": 3,
-          "clean_race_percent": 33.3
-        },
-        "Red Bull Ring 2.0 Beta3": {
-          "races": 2,
-          "wins": 1,
-          "podiums": 1,
-          "average_finish": 2.5,
-          "contacts": 4,
-          "clean_race_percent": 0.0
-        },
-        "Twin Ring Motegi - GP Layout": {
-          "races": 2,
-          "wins": 1,
-          "podiums": 1,
-          "average_finish": 4,
-          "contacts": 4,
-          "clean_race_percent": 50.0
-        },
-        "Motorland Aragon 1.0b": {
-          "races": 3,
-          "wins": 1,
-          "podiums": 2,
-          "average_finish": 3.667,
-          "contacts": 20,
-          "clean_race_percent": 0.0
-        },
-        "Le Mans Circuit Bugatti v1.1": {
-          "races": 2,
-          "wins": 1,
-          "podiums": 1,
-          "average_finish": 5,
-          "contacts": 0,
-          "clean_race_percent": 100.0
-        },
-        "Autodromo do Algarve v2.0": {
-          "races": 1,
-          "wins": 1,
-          "podiums": 1,
-          "average_finish": 1,
-          "contacts": 3,
-          "clean_race_percent": 0.0
-        },
-        "Pertamina Mandalika International Circuit v1.2": {
-          "races": 2,
-          "wins": 1,
-          "podiums": 2,
-          "average_finish": 1.5,
-          "contacts": 16,
-          "clean_race_percent": 0.0
-        },
-        "Automotodrom Brno v1.0a": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 5,
-          "contacts": 1,
-          "clean_race_percent": 0.0
-        },
-        "Phillip Island Circuit v1.0": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 6,
-          "contacts": 2,
-          "clean_race_percent": 0.0
-        },
-        "Circuito de Jerez v2.1": {
-          "races": 2,
-          "wins": 0,
-          "podiums": 1,
-          "average_finish": 4,
-          "contacts": 9,
-          "clean_race_percent": 0.0
-        },
-        "Silverstone Circuit v1.0": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1,
-          "average_finish": 2,
-          "contacts": 0,
-          "clean_race_percent": 100.0
-        },
-        "Circuit of the Americas v.1.2": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1,
-          "average_finish": 3,
-          "contacts": 3,
-          "clean_race_percent": 0.0
-        },
-        "Mugello Circuit v2.2": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1,
-          "average_finish": 2,
-          "contacts": 2,
-          "clean_race_percent": 0.0
-        }
-      },
-      "bikes": {
-        "Honda NSF250RW 2026": {
-          "races": 7,
-          "wins": 3,
-          "podiums": 5
-        },
-        "Panigale V4R 2026": {
-          "races": 3,
-          "wins": 2,
-          "podiums": 2
-        },
-        "Triumph 765RS": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1
-        },
-        "Yamaha R6": {
-          "races": 1,
-          "wins": 1,
-          "podiums": 1
-        },
-        "CBR1000RR-R SP 2025": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0
-        },
-        "Aprilia RS660 Trofeo": {
-          "races": 5,
-          "wins": 1,
-          "podiums": 2
-        },
-        "Ducati Aruba.it Racing": {
-          "races": 3,
-          "wins": 0,
-          "podiums": 2
-        },
-        "Honda HRC Team": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1
         }
       }
     },
@@ -7686,6 +7702,140 @@
       }
     },
     {
+      "guid": "FF0110000136EBC89B",
+      "name": "maxithm",
+      "races": 11,
+      "wins": 2,
+      "podiums": 5,
+      "win_rate": 18.2,
+      "podium_rate": 45.5,
+      "average_finish": 4,
+      "average_start": 5.727,
+      "average_positions_gained": 1.727,
+      "best_finish": 1,
+      "best_recorded_lap": 100.823502,
+      "average_gap_percent": -10.408,
+      "contacts": 22,
+      "contacts_per_race": 2.0,
+      "clean_races": 2,
+      "clean_race_percent": 18.2,
+      "worst_contact_severity": 21.026,
+      "tracks": {
+        "Automotodrom Brno v1.0a": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 6,
+          "contacts": 2,
+          "clean_race_percent": 0.0
+        },
+        "Twin Ring Motegi - GP Layout": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 6,
+          "contacts": 1,
+          "clean_race_percent": 0.0
+        },
+        "Phillip Island Circuit v1.0": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 3,
+          "contacts": 0,
+          "clean_race_percent": 100.0
+        },
+        "Red Bull Ring 2.0 Beta3": {
+          "races": 1,
+          "wins": 1,
+          "podiums": 1,
+          "average_finish": 1,
+          "contacts": 2,
+          "clean_race_percent": 0.0
+        },
+        "Sachsenring v1.0b": {
+          "races": 2,
+          "wins": 1,
+          "podiums": 1,
+          "average_finish": 3.5,
+          "contacts": 4,
+          "clean_race_percent": 50.0
+        },
+        "Circuit of the Americas v.1.2": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 8,
+          "contacts": 1,
+          "clean_race_percent": 0.0
+        },
+        "Circuit de Catalunya - 2021 v1.0b": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 5,
+          "contacts": 1,
+          "clean_race_percent": 0.0
+        },
+        "Le Mans Circuit Bugatti v1.1": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 2,
+          "contacts": 4,
+          "clean_race_percent": 0.0
+        },
+        "Misano World Circuit Marco Simoncelli v1.0": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 4,
+          "contacts": 1,
+          "clean_race_percent": 0.0
+        },
+        "Circuito de Jerez v2.1": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 2,
+          "contacts": 6,
+          "clean_race_percent": 0.0
+        }
+      },
+      "bikes": {
+        "KALEX SPARKIT": {
+          "races": 2,
+          "wins": 0,
+          "podiums": 0
+        },
+        "Panigale V4R 2026": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1
+        },
+        "KTM RC250GP 2026": {
+          "races": 2,
+          "wins": 1,
+          "podiums": 1
+        },
+        "Yamaha PATA Prometeon Team": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0
+        },
+        "Yamaha R6": {
+          "races": 3,
+          "wins": 0,
+          "podiums": 1
+        },
+        "Kawasaki Racing Team": {
+          "races": 2,
+          "wins": 1,
+          "podiums": 2
+        }
+      }
+    },
+    {
       "guid": "FF01100001081D2E23",
       "name": "Postal",
       "races": 11,
@@ -8324,6 +8474,108 @@
       }
     },
     {
+      "guid": "FF011000010C91FF05",
+      "name": "mrarcin",
+      "races": 10,
+      "wins": 0,
+      "podiums": 1,
+      "win_rate": 0.0,
+      "podium_rate": 10.0,
+      "average_finish": 7.5,
+      "average_start": 6.4,
+      "average_positions_gained": -1.1,
+      "best_finish": 3,
+      "best_recorded_lap": 96.772202,
+      "average_gap_percent": -3.252,
+      "contacts": 17,
+      "contacts_per_race": 1.7,
+      "clean_races": 4,
+      "clean_race_percent": 40.0,
+      "worst_contact_severity": 27.059,
+      "tracks": {
+        "Automotodrom Brno v1.0a": {
+          "races": 2,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 8,
+          "contacts": 7,
+          "clean_race_percent": 0.0
+        },
+        "Pertamina Mandalika International Circuit v1.2": {
+          "races": 3,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 5,
+          "contacts": 1,
+          "clean_race_percent": 66.7
+        },
+        "Misano World Circuit Marco Simoncelli v1.0": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 9,
+          "contacts": 0,
+          "clean_race_percent": 100.0
+        },
+        "Lusail International Circuit - Night v1.0": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 10,
+          "contacts": 4,
+          "clean_race_percent": 0.0
+        },
+        "Circuito de Jerez v2.1": {
+          "races": 2,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 10,
+          "contacts": 4,
+          "clean_race_percent": 50.0
+        },
+        "Sepang International Circuit v2.1": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 5,
+          "contacts": 1,
+          "clean_race_percent": 0.0
+        }
+      },
+      "bikes": {
+        "Honda Petronas MIE Racing": {
+          "races": 2,
+          "wins": 0,
+          "podiums": 0
+        },
+        "KALEX SC": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0
+        },
+        "Honda NSF250RW 2026": {
+          "races": 2,
+          "wins": 0,
+          "podiums": 1
+        },
+        "Aprilia RS660 Trofeo": {
+          "races": 3,
+          "wins": 0,
+          "podiums": 0
+        },
+        "CBR1000RR-R SP 2025": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0
+        },
+        "BMW ROKIT Motorrad Team": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0
+        }
+      }
+    },
+    {
       "guid": "FF011000014D574043",
       "name": "Hervass08",
       "races": 9,
@@ -8405,216 +8657,6 @@
         },
         "Aprilia RS660 Trofeo": {
           "races": 2,
-          "wins": 0,
-          "podiums": 0
-        }
-      }
-    },
-    {
-      "guid": "FF0110000136EBC89B",
-      "name": "maxithm",
-      "races": 9,
-      "wins": 1,
-      "podiums": 3,
-      "win_rate": 11.1,
-      "podium_rate": 33.3,
-      "average_finish": 4.556,
-      "average_start": 6.778,
-      "average_positions_gained": 2.222,
-      "best_finish": 1,
-      "best_recorded_lap": 100.823502,
-      "average_gap_percent": -12.741,
-      "contacts": 16,
-      "contacts_per_race": 1.778,
-      "clean_races": 1,
-      "clean_race_percent": 11.1,
-      "worst_contact_severity": 16.58,
-      "tracks": {
-        "Automotodrom Brno v1.0a": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 6,
-          "contacts": 2,
-          "clean_race_percent": 0.0
-        },
-        "Twin Ring Motegi - GP Layout": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 6,
-          "contacts": 1,
-          "clean_race_percent": 0.0
-        },
-        "Phillip Island Circuit v1.0": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1,
-          "average_finish": 3,
-          "contacts": 0,
-          "clean_race_percent": 100.0
-        },
-        "Red Bull Ring 2.0 Beta3": {
-          "races": 1,
-          "wins": 1,
-          "podiums": 1,
-          "average_finish": 1,
-          "contacts": 2,
-          "clean_race_percent": 0.0
-        },
-        "Sachsenring v1.0b": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 6,
-          "contacts": 4,
-          "clean_race_percent": 0.0
-        },
-        "Circuit of the Americas v.1.2": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 8,
-          "contacts": 1,
-          "clean_race_percent": 0.0
-        },
-        "Circuit de Catalunya - 2021 v1.0b": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 5,
-          "contacts": 1,
-          "clean_race_percent": 0.0
-        },
-        "Le Mans Circuit Bugatti v1.1": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1,
-          "average_finish": 2,
-          "contacts": 4,
-          "clean_race_percent": 0.0
-        },
-        "Misano World Circuit Marco Simoncelli v1.0": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 4,
-          "contacts": 1,
-          "clean_race_percent": 0.0
-        }
-      },
-      "bikes": {
-        "KALEX SPARKIT": {
-          "races": 2,
-          "wins": 0,
-          "podiums": 0
-        },
-        "Panigale V4R 2026": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1
-        },
-        "KTM RC250GP 2026": {
-          "races": 2,
-          "wins": 1,
-          "podiums": 1
-        },
-        "Yamaha PATA Prometeon Team": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0
-        },
-        "Yamaha R6": {
-          "races": 3,
-          "wins": 0,
-          "podiums": 1
-        }
-      }
-    },
-    {
-      "guid": "FF011000010C91FF05",
-      "name": "mrarcin",
-      "races": 9,
-      "wins": 0,
-      "podiums": 1,
-      "win_rate": 0.0,
-      "podium_rate": 11.1,
-      "average_finish": 7.778,
-      "average_start": 6.556,
-      "average_positions_gained": -1.222,
-      "best_finish": 3,
-      "best_recorded_lap": 96.772202,
-      "average_gap_percent": -3.252,
-      "contacts": 16,
-      "contacts_per_race": 1.778,
-      "clean_races": 4,
-      "clean_race_percent": 44.4,
-      "worst_contact_severity": 27.059,
-      "tracks": {
-        "Automotodrom Brno v1.0a": {
-          "races": 2,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 8,
-          "contacts": 7,
-          "clean_race_percent": 0.0
-        },
-        "Pertamina Mandalika International Circuit v1.2": {
-          "races": 3,
-          "wins": 0,
-          "podiums": 1,
-          "average_finish": 5,
-          "contacts": 1,
-          "clean_race_percent": 66.7
-        },
-        "Misano World Circuit Marco Simoncelli v1.0": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 9,
-          "contacts": 0,
-          "clean_race_percent": 100.0
-        },
-        "Lusail International Circuit - Night v1.0": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 10,
-          "contacts": 4,
-          "clean_race_percent": 0.0
-        },
-        "Circuito de Jerez v2.1": {
-          "races": 2,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 10,
-          "contacts": 4,
-          "clean_race_percent": 50.0
-        }
-      },
-      "bikes": {
-        "Honda Petronas MIE Racing": {
-          "races": 2,
-          "wins": 0,
-          "podiums": 0
-        },
-        "KALEX SC": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0
-        },
-        "Honda NSF250RW 2026": {
-          "races": 2,
-          "wins": 0,
-          "podiums": 1
-        },
-        "Aprilia RS660 Trofeo": {
-          "races": 3,
-          "wins": 0,
-          "podiums": 0
-        },
-        "CBR1000RR-R SP 2025": {
-          "races": 1,
           "wins": 0,
           "podiums": 0
         }
@@ -8823,6 +8865,127 @@
           "races": 2,
           "wins": 0,
           "podiums": 0
+        }
+      }
+    },
+    {
+      "guid": "FF01100001713038FC",
+      "name": "sandnes",
+      "races": 9,
+      "wins": 2,
+      "podiums": 7,
+      "win_rate": 22.2,
+      "podium_rate": 77.8,
+      "average_finish": 3,
+      "average_start": 3.111,
+      "average_positions_gained": 0.111,
+      "best_finish": 1,
+      "best_recorded_lap": 89.749847,
+      "average_gap_percent": -1.885,
+      "contacts": 18,
+      "contacts_per_race": 2.0,
+      "clean_races": 3,
+      "clean_race_percent": 33.3,
+      "worst_contact_severity": 14.741,
+      "tracks": {
+        "TT Circuit Assen v1.0": {
+          "races": 1,
+          "wins": 1,
+          "podiums": 1,
+          "average_finish": 1,
+          "contacts": 1,
+          "clean_race_percent": 0.0
+        },
+        "Phillip Island Circuit v1.0": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 2,
+          "contacts": 0,
+          "clean_race_percent": 100.0
+        },
+        "Lusail International Circuit - Night v1.0": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 2,
+          "contacts": 0,
+          "clean_race_percent": 100.0
+        },
+        "Circuit of the Americas v.1.2": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 5,
+          "contacts": 3,
+          "clean_race_percent": 0.0
+        },
+        "Mugello Circuit v2.2": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 8,
+          "contacts": 4,
+          "clean_race_percent": 0.0
+        },
+        "Motorland Aragon 1.0b": {
+          "races": 1,
+          "wins": 1,
+          "podiums": 1,
+          "average_finish": 1,
+          "contacts": 0,
+          "clean_race_percent": 100.0
+        },
+        "Sachsenring v1.0b": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 3,
+          "contacts": 3,
+          "clean_race_percent": 0.0
+        },
+        "Circuito de Jerez v2.1": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 3,
+          "contacts": 3,
+          "clean_race_percent": 0.0
+        },
+        "Sepang International Circuit v2.1": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 2,
+          "contacts": 4,
+          "clean_race_percent": 0.0
+        }
+      },
+      "bikes": {
+        "Suzuki GSXR 1000 2007": {
+          "races": 1,
+          "wins": 1,
+          "podiums": 1
+        },
+        "Honda CBR 1000RR 2005": {
+          "races": 2,
+          "wins": 0,
+          "podiums": 1
+        },
+        "Yamaha YZF-R1 2008": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1
+        },
+        "KTM RC250GP 2026": {
+          "races": 4,
+          "wins": 1,
+          "podiums": 3
+        },
+        "Ducati Team GoEleven": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1
         }
       }
     },
@@ -9622,114 +9785,6 @@
           "races": 3,
           "wins": 0,
           "podiums": 1
-        }
-      }
-    },
-    {
-      "guid": "FF01100001713038FC",
-      "name": "sandnes",
-      "races": 8,
-      "wins": 2,
-      "podiums": 6,
-      "win_rate": 25.0,
-      "podium_rate": 75.0,
-      "average_finish": 3.125,
-      "average_start": 3.375,
-      "average_positions_gained": 0.25,
-      "best_finish": 1,
-      "best_recorded_lap": 89.749847,
-      "average_gap_percent": -2.149,
-      "contacts": 14,
-      "contacts_per_race": 1.75,
-      "clean_races": 3,
-      "clean_race_percent": 37.5,
-      "worst_contact_severity": 14.741,
-      "tracks": {
-        "TT Circuit Assen v1.0": {
-          "races": 1,
-          "wins": 1,
-          "podiums": 1,
-          "average_finish": 1,
-          "contacts": 1,
-          "clean_race_percent": 0.0
-        },
-        "Phillip Island Circuit v1.0": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1,
-          "average_finish": 2,
-          "contacts": 0,
-          "clean_race_percent": 100.0
-        },
-        "Lusail International Circuit - Night v1.0": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1,
-          "average_finish": 2,
-          "contacts": 0,
-          "clean_race_percent": 100.0
-        },
-        "Circuit of the Americas v.1.2": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 5,
-          "contacts": 3,
-          "clean_race_percent": 0.0
-        },
-        "Mugello Circuit v2.2": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 8,
-          "contacts": 4,
-          "clean_race_percent": 0.0
-        },
-        "Motorland Aragon 1.0b": {
-          "races": 1,
-          "wins": 1,
-          "podiums": 1,
-          "average_finish": 1,
-          "contacts": 0,
-          "clean_race_percent": 100.0
-        },
-        "Sachsenring v1.0b": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1,
-          "average_finish": 3,
-          "contacts": 3,
-          "clean_race_percent": 0.0
-        },
-        "Circuito de Jerez v2.1": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1,
-          "average_finish": 3,
-          "contacts": 3,
-          "clean_race_percent": 0.0
-        }
-      },
-      "bikes": {
-        "Suzuki GSXR 1000 2007": {
-          "races": 1,
-          "wins": 1,
-          "podiums": 1
-        },
-        "Honda CBR 1000RR 2005": {
-          "races": 2,
-          "wins": 0,
-          "podiums": 1
-        },
-        "Yamaha YZF-R1 2008": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 1
-        },
-        "KTM RC250GP 2026": {
-          "races": 4,
-          "wins": 1,
-          "podiums": 3
         }
       }
     },
@@ -15763,6 +15818,56 @@
       }
     },
     {
+      "guid": "FF0110000137BABCA4",
+      "name": "Mkbillion",
+      "races": 2,
+      "wins": 0,
+      "podiums": 1,
+      "win_rate": 0.0,
+      "podium_rate": 50.0,
+      "average_finish": 7,
+      "average_start": 7.5,
+      "average_positions_gained": 0.5,
+      "best_finish": 3,
+      "best_recorded_lap": 126.518921,
+      "average_gap_percent": 4.184,
+      "contacts": 0,
+      "contacts_per_race": 0.0,
+      "clean_races": 2,
+      "clean_race_percent": 100.0,
+      "worst_contact_severity": null,
+      "tracks": {
+        "Circuito de Jerez v2.1": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0,
+          "average_finish": 11,
+          "contacts": 0,
+          "clean_race_percent": 100.0
+        },
+        "Sepang International Circuit v2.1": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1,
+          "average_finish": 3,
+          "contacts": 0,
+          "clean_race_percent": 100.0
+        }
+      },
+      "bikes": {
+        "KTM RC250GP 2026": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 0
+        },
+        "Yamaha GYTR GRT Team": {
+          "races": 1,
+          "wins": 0,
+          "podiums": 1
+        }
+      }
+    },
+    {
       "guid": "FF01100001187CE813",
       "name": "Mohze",
       "races": 2,
@@ -18366,43 +18471,6 @@
       },
       "bikes": {
         "Honda NSF250RW 2026": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0
-        }
-      }
-    },
-    {
-      "guid": "FF0110000137BABCA4",
-      "name": "Mkbillion",
-      "races": 1,
-      "wins": 0,
-      "podiums": 0,
-      "win_rate": 0.0,
-      "podium_rate": 0.0,
-      "average_finish": 11,
-      "average_start": 11,
-      "average_positions_gained": 0,
-      "best_finish": 11,
-      "best_recorded_lap": null,
-      "average_gap_percent": null,
-      "contacts": 0,
-      "contacts_per_race": 0.0,
-      "clean_races": 1,
-      "clean_race_percent": 100.0,
-      "worst_contact_severity": null,
-      "tracks": {
-        "Circuito de Jerez v2.1": {
-          "races": 1,
-          "wins": 0,
-          "podiums": 0,
-          "average_finish": 11,
-          "contacts": 0,
-          "clean_race_percent": 100.0
-        }
-      },
-      "bikes": {
-        "KTM RC250GP 2026": {
           "races": 1,
           "wins": 0,
           "podiums": 0
@@ -87412,6 +87480,443 @@
           "severity": 3.727
         }
       ]
+    },
+    {
+      "source_file": "20261213-163100-Circuit of the Americas v1.2.xml",
+      "event_timestamp": 1797179460,
+      "date": "2026-12-13T16:31:00+00:00",
+      "event_type": "Race",
+      "track": "Circuit of the Americas v.1.2",
+      "track_id": "Circuit of the Americas v1.2",
+      "track_length_m": 5513.223633,
+      "scheduled_laps": 5,
+      "field_size": 2,
+      "contact_events": 1,
+      "riders": [
+        {
+          "race_num": "41",
+          "name": "moe",
+          "bike": "Ducati Motorcorsa Racing",
+          "category": "SBK24 1.0",
+          "guid": "FF0110000100F622BC",
+          "qualifying_position": 2,
+          "qualifying_time": 130.357361,
+          "start_position": 2,
+          "finish_position": 1,
+          "positions_gained": 1,
+          "race_time": 650.593689,
+          "laps_completed": 5,
+          "gap_seconds": 0.0,
+          "gap_percent": 0.0,
+          "penalty": 0.0,
+          "fastest_lap": 126.918488,
+          "fastest_lap_number": 4,
+          "speed": 89.980278,
+          "valid_timed_laps": 5,
+          "average_lap": 130.113,
+          "median_lap": 128.144,
+          "lap_consistency_stdev": 4.443,
+          "contacts": 1,
+          "max_contact_severity": 5.285,
+          "average_contact_severity": 5.285
+        },
+        {
+          "race_num": "29",
+          "name": "tobimayer29 on ig",
+          "bike": "Ducati Aruba.it Racing",
+          "category": "SBK24 1.0",
+          "guid": "FF0110000142FE6435",
+          "qualifying_position": 1,
+          "qualifying_time": 126.427032,
+          "start_position": 1,
+          "finish_position": 2,
+          "positions_gained": -1,
+          "race_time": 650.655334,
+          "laps_completed": 5,
+          "gap_seconds": 0.061646,
+          "gap_percent": 0.0095,
+          "penalty": 0.0,
+          "fastest_lap": 126.662781,
+          "fastest_lap_number": 4,
+          "speed": 85.286293,
+          "valid_timed_laps": 5,
+          "average_lap": 130.126,
+          "median_lap": 127.838,
+          "lap_consistency_stdev": 4.471,
+          "contacts": 1,
+          "max_contact_severity": 5.285,
+          "average_contact_severity": 5.285
+        }
+      ],
+      "contacts": [
+        {
+          "time_ms": 58205,
+          "rider1": "moe",
+          "rider2": "tobimayer29 on ig",
+          "relative_speed": -5.28468,
+          "severity": 5.285
+        }
+      ]
+    },
+    {
+      "source_file": "20261213-165640-Sepang Circuit v2.1.xml",
+      "event_timestamp": 1797181000,
+      "date": "2026-12-13T16:56:40+00:00",
+      "event_type": "Race",
+      "track": "Sepang International Circuit v2.1",
+      "track_id": "Sepang Circuit v2.1",
+      "track_length_m": 5560.571777,
+      "scheduled_laps": 5,
+      "field_size": 5,
+      "contact_events": 4,
+      "riders": [
+        {
+          "race_num": "41",
+          "name": "moe",
+          "bike": "Ducati Motorcorsa Racing",
+          "category": "SBK24 1.0",
+          "guid": "FF0110000100F622BC",
+          "qualifying_position": 3,
+          "qualifying_time": 132.869171,
+          "start_position": 3,
+          "finish_position": 1,
+          "positions_gained": 2,
+          "race_time": 662.339722,
+          "laps_completed": 5,
+          "gap_seconds": 0.0,
+          "gap_percent": 0.0,
+          "penalty": 0.0,
+          "fastest_lap": 122.906494,
+          "fastest_lap_number": 5,
+          "speed": 85.691246,
+          "valid_timed_laps": 5,
+          "average_lap": 132.465,
+          "median_lap": 132.594,
+          "lap_consistency_stdev": 5.227,
+          "contacts": 3,
+          "max_contact_severity": 7.071,
+          "average_contact_severity": 4.771
+        },
+        {
+          "race_num": "7",
+          "name": "sandnes",
+          "bike": "Ducati Team GoEleven",
+          "category": "SBK24 1.0",
+          "guid": "FF01100001713038FC",
+          "qualifying_position": 1,
+          "qualifying_time": 126.380981,
+          "start_position": 1,
+          "finish_position": 2,
+          "positions_gained": -1,
+          "race_time": 663.808655,
+          "laps_completed": 5,
+          "gap_seconds": 1.468933,
+          "gap_percent": 0.2218,
+          "penalty": 0.0,
+          "fastest_lap": 124.693604,
+          "fastest_lap_number": 5,
+          "speed": 85.380104,
+          "valid_timed_laps": 5,
+          "average_lap": 132.759,
+          "median_lap": 135.172,
+          "lap_consistency_stdev": 4.687,
+          "contacts": 4,
+          "max_contact_severity": 7.071,
+          "average_contact_severity": 3.992
+        },
+        {
+          "race_num": "19",
+          "name": "Mkbillion",
+          "bike": "Yamaha GYTR GRT Team",
+          "category": "SBK24 1.0",
+          "guid": "FF0110000137BABCA4",
+          "qualifying_position": 4,
+          "qualifying_time": 138.79686,
+          "start_position": 4,
+          "finish_position": 3,
+          "positions_gained": 1,
+          "race_time": 690.052856,
+          "laps_completed": 5,
+          "gap_seconds": 27.713135,
+          "gap_percent": 4.1841,
+          "penalty": 0.0,
+          "fastest_lap": 126.518921,
+          "fastest_lap_number": 5,
+          "speed": 84.418373,
+          "valid_timed_laps": 5,
+          "average_lap": 138.008,
+          "median_lap": 140.948,
+          "lap_consistency_stdev": 6.353,
+          "contacts": 0,
+          "max_contact_severity": null,
+          "average_contact_severity": null
+        },
+        {
+          "race_num": "29",
+          "name": "tobimayer29 on ig",
+          "bike": "Honda HRC Team",
+          "category": "SBK24 1.0",
+          "guid": "FF0110000142FE6435",
+          "qualifying_position": 2,
+          "qualifying_time": 129.04364,
+          "start_position": 2,
+          "finish_position": 4,
+          "positions_gained": -2,
+          "race_time": 135.278137,
+          "laps_completed": 1,
+          "gap_seconds": null,
+          "gap_percent": -79.5757,
+          "penalty": 0.0,
+          "fastest_lap": 135.26413,
+          "fastest_lap_number": 1,
+          "speed": 71.014,
+          "valid_timed_laps": 1,
+          "average_lap": 135.264,
+          "median_lap": 135.264,
+          "lap_consistency_stdev": null,
+          "contacts": 0,
+          "max_contact_severity": null,
+          "average_contact_severity": null
+        },
+        {
+          "race_num": "2",
+          "name": "mrarcin",
+          "bike": "BMW ROKIT Motorrad Team",
+          "category": "SBK24 1.0",
+          "guid": "FF011000010C91FF05",
+          "qualifying_position": 5,
+          "qualifying_time": null,
+          "start_position": 5,
+          "finish_position": 5,
+          "positions_gained": 0,
+          "race_time": null,
+          "laps_completed": 0,
+          "gap_seconds": null,
+          "gap_percent": null,
+          "penalty": 0.0,
+          "fastest_lap": null,
+          "fastest_lap_number": null,
+          "speed": null,
+          "valid_timed_laps": 0,
+          "average_lap": null,
+          "median_lap": null,
+          "lap_consistency_stdev": null,
+          "contacts": 1,
+          "max_contact_severity": 1.655,
+          "average_contact_severity": 1.655
+        }
+      ],
+      "contacts": [
+        {
+          "time_ms": 40062,
+          "rider1": "sandnes",
+          "rider2": "mrarcin",
+          "relative_speed": -1.654713,
+          "severity": 1.655
+        },
+        {
+          "time_ms": 352332,
+          "rider1": "sandnes",
+          "rider2": "moe",
+          "relative_speed": -4.352015,
+          "severity": 4.352
+        },
+        {
+          "time_ms": 570668,
+          "rider1": "sandnes",
+          "rider2": "moe",
+          "relative_speed": -7.070767,
+          "severity": 7.071
+        },
+        {
+          "time_ms": 599968,
+          "rider1": "sandnes",
+          "rider2": "moe",
+          "relative_speed": -2.889683,
+          "severity": 2.89
+        }
+      ]
+    },
+    {
+      "source_file": "20261213-183736-Circuito de Jerez v2.1.xml",
+      "event_timestamp": 1797187056,
+      "date": "2026-12-13T18:37:36+00:00",
+      "event_type": "Race",
+      "track": "Circuito de Jerez v2.1",
+      "track_id": "Circuito de Jerez v2.1",
+      "track_length_m": 4438.943359,
+      "scheduled_laps": 5,
+      "field_size": 2,
+      "contact_events": 6,
+      "riders": [
+        {
+          "race_num": "12",
+          "name": "AITOR_44 on ig",
+          "bike": "Yamaha PATA Prometeon Team",
+          "category": "SBK24 1.0",
+          "guid": "FF011000012F419D3D",
+          "qualifying_position": 2,
+          "qualifying_time": null,
+          "start_position": 2,
+          "finish_position": 1,
+          "positions_gained": 1,
+          "race_time": 578.054932,
+          "laps_completed": 5,
+          "gap_seconds": 0.0,
+          "gap_percent": 0.0,
+          "penalty": 0.0,
+          "fastest_lap": 102.337555,
+          "fastest_lap_number": 3,
+          "speed": 79.167892,
+          "valid_timed_laps": 5,
+          "average_lap": 115.61,
+          "median_lap": 117.503,
+          "lap_consistency_stdev": 8.677,
+          "contacts": 6,
+          "max_contact_severity": 21.026,
+          "average_contact_severity": 7.171
+        },
+        {
+          "race_num": "44",
+          "name": "maxithm",
+          "bike": "Kawasaki Racing Team",
+          "category": "SBK24 1.0",
+          "guid": "FF0110000136EBC89B",
+          "qualifying_position": 1,
+          "qualifying_time": 103.129181,
+          "start_position": 1,
+          "finish_position": 2,
+          "positions_gained": -1,
+          "race_time": 579.046509,
+          "laps_completed": 5,
+          "gap_seconds": 0.991577,
+          "gap_percent": 0.1715,
+          "penalty": 0.0,
+          "fastest_lap": 102.541306,
+          "fastest_lap_number": 3,
+          "speed": 77.930206,
+          "valid_timed_laps": 5,
+          "average_lap": 115.808,
+          "median_lap": 118.793,
+          "lap_consistency_stdev": 8.571,
+          "contacts": 6,
+          "max_contact_severity": 21.026,
+          "average_contact_severity": 7.171
+        }
+      ],
+      "contacts": [
+        {
+          "time_ms": 11441,
+          "rider1": "maxithm",
+          "rider2": "AITOR_44 on ig",
+          "relative_speed": -3.335827,
+          "severity": 3.336
+        },
+        {
+          "time_ms": 66167,
+          "rider1": "maxithm",
+          "rider2": "AITOR_44 on ig",
+          "relative_speed": -5.059907,
+          "severity": 5.06
+        },
+        {
+          "time_ms": 129079,
+          "rider1": "maxithm",
+          "rider2": "AITOR_44 on ig",
+          "relative_speed": -2.231552,
+          "severity": 2.232
+        },
+        {
+          "time_ms": 188801,
+          "rider1": "maxithm",
+          "rider2": "AITOR_44 on ig",
+          "relative_speed": -21.026289,
+          "severity": 21.026
+        },
+        {
+          "time_ms": 545411,
+          "rider1": "maxithm",
+          "rider2": "AITOR_44 on ig",
+          "relative_speed": -2.986913,
+          "severity": 2.987
+        },
+        {
+          "time_ms": 547961,
+          "rider1": "maxithm",
+          "rider2": "AITOR_44 on ig",
+          "relative_speed": -8.387903,
+          "severity": 8.388
+        }
+      ]
+    },
+    {
+      "source_file": "20261213-185530-Sachsenring v1.0b.xml",
+      "event_timestamp": 1797188130,
+      "date": "2026-12-13T18:55:30+00:00",
+      "event_type": "Race",
+      "track": "Sachsenring v1.0b",
+      "track_id": "Sachsenring v1.0b",
+      "track_length_m": 3806.465332,
+      "scheduled_laps": 5,
+      "field_size": 2,
+      "contact_events": 0,
+      "riders": [
+        {
+          "race_num": "44",
+          "name": "maxithm",
+          "bike": "Kawasaki Racing Team",
+          "category": "SBK24 1.0",
+          "guid": "FF0110000136EBC89B",
+          "qualifying_position": 1,
+          "qualifying_time": 85.895416,
+          "start_position": 1,
+          "finish_position": 1,
+          "positions_gained": 0,
+          "race_time": 390.987885,
+          "laps_completed": 3,
+          "gap_seconds": 0.0,
+          "gap_percent": 0.0,
+          "penalty": 0.0,
+          "fastest_lap": 102.597519,
+          "fastest_lap_number": 2,
+          "speed": 76.560524,
+          "valid_timed_laps": 3,
+          "average_lap": 130.321,
+          "median_lap": 102.833,
+          "lap_consistency_stdev": 39.04,
+          "contacts": 0,
+          "max_contact_severity": null,
+          "average_contact_severity": null
+        },
+        {
+          "race_num": "12",
+          "name": "AITOR_44 on ig",
+          "bike": "Yamaha PATA Prometeon Team",
+          "category": "SBK24 1.0",
+          "guid": "FF011000012F419D3D",
+          "qualifying_position": 2,
+          "qualifying_time": 87.242172,
+          "start_position": 2,
+          "finish_position": 2,
+          "positions_gained": 0,
+          "race_time": 289.199768,
+          "laps_completed": 2,
+          "gap_seconds": 0.0,
+          "gap_percent": -26.0336,
+          "penalty": 0.0,
+          "fastest_lap": 104.77272,
+          "fastest_lap_number": 2,
+          "speed": 76.738991,
+          "valid_timed_laps": 2,
+          "average_lap": 144.587,
+          "median_lap": 144.587,
+          "lap_consistency_stdev": 39.814,
+          "contacts": 0,
+          "max_contact_severity": null,
+          "average_contact_severity": null
+        }
+      ],
+      "contacts": []
     }
   ]
 }
