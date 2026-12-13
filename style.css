@@ -10,28 +10,8 @@
 }
 
 
-:root {
-    --red: #c0181f;
-    --red-light: #df252d;
-    --red-dark: #8f1116;
-
-    --topbar-height: 64px;
-    --sidebar-width: 210px;
-
-    --page-bg: #0b0d11;
-
-    --panel: rgba(17, 20, 27, 0.95);
-    --panel-header: rgba(48, 53, 63, 0.96);
-
-    --border: rgba(255, 255, 255, 0.08);
-
-    --text: #ffffff;
-    --text-soft: #d1d5db;
-    --text-muted: #9299a5;
-
-    --blue: #60a5fa;
-    --green: #34d399;
-}
+:root { --red:#ff0000; --red-light:#ff0000; --red-dark:#ff0000; --topbar-height:0px; --sidebar-width:210px;
+ --page-bg:#0e0e0e; --panel:#191919; --panel-header:#191919; --border:#0e0e0e; --text:#ffffff; --text-soft:#ffffff; --text-muted:#ffffff; --blue:#ffffff; --green:#ffffff; }
 
 
 html {
@@ -70,31 +50,7 @@ a {
    BACKGROUND
    ========================================================== */
 
-body::before {
-    content: "";
 
-    position: fixed;
-
-    top: var(--topbar-height);
-    right: 0;
-    bottom: 0;
-    left: var(--sidebar-width);
-
-    background:
-        linear-gradient(
-            rgba(0, 0, 0, 0.42),
-            rgba(0, 0, 0, 0.62)
-        ),
-        url("./background.png");
-
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-
-    z-index: 0;
-
-    pointer-events: none;
-}
 
 
 /* ==========================================================
@@ -116,17 +72,12 @@ body::before {
     padding: 0 22px;
 
     background:
-        linear-gradient(
-            180deg,
-            var(--red) 0%,
-            var(--red-dark) 100%
-        );
+        #ff0000;
 
     border-bottom:
-        1px solid rgba(255, 255, 255, 0.1);
+        1px solid #191919;
 
-    box-shadow:
-        0 4px 18px rgba(0, 0, 0, 0.5);
+    
 
     z-index: 1000;
 }
@@ -143,8 +94,7 @@ body::before {
 
     letter-spacing: 0.2px;
 
-    text-shadow:
-        0 2px 5px rgba(0, 0, 0, 0.45);
+    
 }
 
 
@@ -169,13 +119,12 @@ body::before {
     padding-top: 18px;
 
     background:
-        rgba(13, 14, 18, 0.98);
+        #191919;
 
     border-right:
         1px solid var(--border);
 
-    box-shadow:
-        5px 0 20px rgba(0, 0, 0, 0.25);
+    
 
     z-index: 900;
 }
@@ -193,7 +142,7 @@ body::before {
 
     padding: 0 21px;
 
-    color: #d0d3d8;
+    color: #ffffff;
 
     border-left:
         3px solid transparent;
@@ -211,7 +160,7 @@ body::before {
 .sidebar a i {
     width: 19px;
 
-    color: #8c939f;
+    color: #ffffff;
 
     text-align: center;
 
@@ -223,12 +172,12 @@ body::before {
     color: white;
 
     background:
-        rgba(255, 255, 255, 0.045);
+        #191919;
 }
 
 
 .sidebar a:hover i {
-    color: #c4c8cf;
+    color: #ffffff;
 }
 
 
@@ -236,7 +185,7 @@ body::before {
     color: white;
 
     background:
-        rgba(192, 24, 31, 0.17);
+        #191919;
 
     border-left-color:
         var(--red-light);
@@ -255,7 +204,7 @@ body::before {
     margin: 14px 18px;
 
     background:
-        rgba(255, 255, 255, 0.08);
+        #191919;
 }
 
 
@@ -312,8 +261,7 @@ body::before {
 
     letter-spacing: -0.6px;
 
-    text-shadow:
-        0 3px 12px rgba(0, 0, 0, 0.7);
+    
 }
 
 
@@ -322,13 +270,12 @@ body::before {
         9px 0 0;
 
     color:
-        #c2c6cc;
+        #ffffff;
 
     font-size:
         14px;
 
-    text-shadow:
-        0 2px 5px rgba(0, 0, 0, 0.7);
+    
 }
 
 
@@ -342,16 +289,16 @@ body::before {
         8px 12px;
 
     border:
-        1px solid rgba(255, 255, 255, 0.11);
+        1px solid #191919;
 
     border-radius:
         3px;
 
     background:
-        rgba(15, 17, 22, 0.85);
+        #191919;
 
     color:
-        #cdd1d7;
+        #ffffff;
 
     font-size:
         12px;
@@ -368,10 +315,9 @@ body::before {
     border-radius: 50%;
 
     background:
-        #39d98a;
+        #191919;
 
-    box-shadow:
-        0 0 8px rgba(57, 217, 138, 0.7);
+    
 }
 
 
@@ -391,8 +337,7 @@ body::before {
     background:
         var(--panel);
 
-    box-shadow:
-        0 12px 35px rgba(0, 0, 0, 0.42);
+    
 }
 
 
@@ -444,7 +389,7 @@ body::before {
 
 .panel-title > span {
     color:
-        #949ba6;
+        #ffffff;
 
     font-size:
         11px;
@@ -492,7 +437,7 @@ body::before {
 
 .player:not(.leaderboard-header):hover {
     background:
-        rgba(255, 255, 255, 0.045);
+        #191919;
 }
 
 
@@ -500,10 +445,10 @@ body::before {
     min-height: 45px;
 
     color:
-        #9299a5;
+        #ffffff;
 
     background:
-        rgba(255, 255, 255, 0.025);
+        #191919;
 
     font-size:
         10px;
@@ -521,7 +466,7 @@ body::before {
 
 .rank {
     color:
-        #888f9a;
+        #ffffff;
 
     font-size:
         14px;
@@ -533,19 +478,19 @@ body::before {
 
 .rank-gold {
     color:
-        #f5c84c;
+        #ffffff;
 }
 
 
 .rank-silver {
     color:
-        #d2d6dc;
+        #ffffff;
 }
 
 
 .rank-bronze {
     color:
-        #d29460;
+        #ffffff;
 }
 
 
@@ -553,7 +498,7 @@ body::before {
     overflow: hidden;
 
     color:
-        #f4f4f5;
+        #ffffff;
 
     font-size:
         16px;
@@ -620,10 +565,10 @@ body::before {
         0 20px;
 
     color:
-        #c8ccd2;
+        #ffffff;
 
     background:
-        rgba(255, 255, 255, 0.025);
+        #191919;
 
     border-bottom:
         1px solid var(--border);
@@ -678,7 +623,7 @@ body::before {
 
 .download-card:hover {
     background:
-        rgba(255, 255, 255, 0.04);
+        #191919;
 }
 
 
@@ -693,16 +638,16 @@ body::before {
     justify-content: center;
 
     border:
-        1px solid rgba(192, 24, 31, 0.3);
+        1px solid #ff0000;
 
     border-radius:
         3px;
 
     color:
-        #e42b33;
+        #ff0000;
 
     background:
-        rgba(192, 24, 31, 0.13);
+        #191919;
 }
 
 
@@ -720,7 +665,7 @@ body::before {
         5px;
 
     color:
-        #f4f4f5;
+        #ffffff;
 
     font-size:
         16px;
@@ -738,7 +683,7 @@ body::before {
 
 .download-description {
     color:
-        #9198a3;
+        #ffffff;
 
     font-size:
         13px;
@@ -763,7 +708,7 @@ body::before {
         10px 15px;
 
     border:
-        1px solid rgba(255, 255, 255, 0.09);
+        1px solid #191919;
 
     border-radius:
         3px;
@@ -772,14 +717,9 @@ body::before {
         white;
 
     background:
-        linear-gradient(
-            180deg,
-            var(--red),
-            var(--red-dark)
-        );
+        #ff0000;
 
-    box-shadow:
-        0 3px 10px rgba(0, 0, 0, 0.3);
+    
 
     font-size:
         12px;
@@ -794,8 +734,7 @@ body::before {
 
 
 .download-button:hover {
-    filter:
-        brightness(1.12);
+    
 
     transform:
         translateY(-1px);
@@ -819,7 +758,7 @@ body::before {
     padding: 25px;
 
     color:
-        #969da8;
+        #ffffff;
 
     text-align:
         center;
@@ -843,19 +782,19 @@ body::before {
 
 .error-message {
     color:
-        #ee989c;
+        #ffffff;
 }
 
 
 .error-message strong {
     color:
-        #f2b2b5;
+        #ffffff;
 }
 
 
 .error-message small {
     color:
-        #8f969f;
+        #ffffff;
 }
 
 
@@ -867,17 +806,11 @@ body::before {
 
     :root {
         --sidebar-width: 62px;
-        --topbar-height: 58px;
+        
     }
 
 
-    body::before {
-        left:
-            var(--sidebar-width);
-
-        top:
-            var(--topbar-height);
-    }
+    
 
 
     .topbar {
@@ -1161,3 +1094,21 @@ body::before {
 
 }
 ```
+
+/* ---------- THEME OVERRIDES ---------- */
+.rank-gold,.rank-silver,.rank-bronze { color:#ff0000; }
+.elo { color:#ffffff; }
+.leaderboard-header,.panel-title { border-bottom:2px solid #ff0000; }
+.sidebar { border-right:1px solid #191919; background:#0e0e0e; }
+.sidebar a:hover, .sidebar a.active { background:#191919; }
+input::placeholder { color:#ffffff; }
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance:none; }
+button:focus-visible, a:focus-visible { outline:2px solid #ff0000; }
+@media (max-width:700px) {
+  .sidebar { position:static; width:auto; display:flex; flex-wrap:wrap; padding:0; border:0; border-bottom:2px solid #ff0000; }
+  .sidebar a { padding:0 12px; min-height:44px; border-left:0; font-size:13px; }
+  .sidebar a span, .download-button span { display:inline; }
+  .sidebar-divider { display:none; }
+  .page { margin-left:0; min-height:0; }
+  .download-button { width:auto; min-width:0; padding:0 10px; }
+}

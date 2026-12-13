@@ -10,9 +10,6 @@
 
     <title>Announcements | GP Bikes Academy Ranked</title>
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
     <link rel="stylesheet" href="./style.css">
 
 
@@ -28,7 +25,7 @@
             padding: 22px;
 
             border-bottom:
-                1px solid rgba(255, 255, 255, 0.08);
+                1px solid #191919;
 
             transition:
                 background 0.15s ease;
@@ -42,7 +39,7 @@
 
         .announcement:hover {
             background:
-                rgba(255, 255, 255, 0.035);
+                #191919;
         }
 
 
@@ -71,7 +68,7 @@
         .announcement-date {
             flex-shrink: 0;
 
-            color: #858c97;
+            color: #ffffff;
 
             font-size: 12px;
         }
@@ -87,14 +84,14 @@
             padding: 5px 9px;
 
             border:
-                1px solid rgba(192, 24, 31, 0.35);
+                1px solid #ff0000;
 
             border-radius: 3px;
 
-            color: #ef4b52;
+            color: #ff0000;
 
             background:
-                rgba(192, 24, 31, 0.12);
+                #191919;
 
             font-size: 10px;
 
@@ -109,7 +106,7 @@
         .announcement-message {
             margin: 0;
 
-            color: #b2b7c0;
+            color: #ffffff;
 
             font-size: 14px;
 
@@ -151,26 +148,10 @@
 <body>
 
 
-<header class="topbar">
-
-    <div class="brand">
-
-        <i class="fa-solid fa-flag-checkered"></i>
-
-        <span>
-            GP Bikes Academy Ranked
-        </span>
-
-    </div>
-
-</header>
-
-
 <nav class="sidebar">
 
     <a href="./index.html">
 
-        <i class="fa-solid fa-trophy"></i>
 
         <span>Ranked</span>
 
@@ -180,7 +161,6 @@
     <a href="./announcements.html"
        class="active">
 
-        <i class="fa-solid fa-bullhorn"></i>
 
         <span>Announcements</span>
 
@@ -189,7 +169,6 @@
 
     <a href="./downloads.html">
 
-        <i class="fa-solid fa-download"></i>
 
         <span>Downloads</span>
 
@@ -203,7 +182,6 @@
        target="_blank"
        rel="noopener noreferrer">
 
-        <i class="fa-brands fa-discord"></i>
 
         <span>
             Join the Discord
@@ -243,7 +221,6 @@
 
                 <div>
 
-                    <i class="fa-solid fa-bullhorn"></i>
 
                     Latest Announcements
 
@@ -257,7 +234,6 @@
 
                 <div class="status-message">
 
-                    <i class="fa-solid fa-spinner fa-spin"></i>
 
                     Loading announcements...
 
@@ -432,7 +408,6 @@ async function loadAnnouncements() {
 
             <div class="status-message error-message">
 
-                <i class="fa-solid fa-triangle-exclamation"></i>
 
                 <strong>
                     Announcements could not be loaded.

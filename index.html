@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>GP Bikes Academy Ranked</title>
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="./style.css">
 
   <style>
@@ -44,21 +42,21 @@
 
     .sort-button i {
       font-size: 9px;
-      color: #737b87;
+      color: #ffffff;
     }
 
     .sort-button.active i {
-      color: #df252d;
+      color: #ff0000;
     }
 
     /* EXTRA STATS */
     .races {
-      color: #d1d5db;
+      color: #ffffff;
       font-weight: bold;
     }
 
     .podiums {
-      color: #f5c84c;
+      color: #ffffff;
       font-weight: bold;
     }
 
@@ -77,7 +75,7 @@
 
       overflow: hidden;
 
-      background: #2d2d2d;
+      background: #191919;
 
       font-weight: bold;
     }
@@ -110,72 +108,72 @@
 
     /* S */
     .safety-s {
-      border-color: #008c2a;
+      border-color: #191919;
     }
 
     .safety-s .safety-grade {
-      color: #008c2a;
-      border-color: #008c2a;
+      color: #ffffff;
+      border-color: #191919;
     }
 
     /* A */
     .safety-a {
-      border-color: #00e52b;
+      border-color: #191919;
     }
 
     .safety-a .safety-grade {
-      color: #00e52b;
-      border-color: #00e52b;
+      color: #ffffff;
+      border-color: #191919;
     }
 
     /* B */
     .safety-b {
-      border-color: #a7e600;
+      border-color: #191919;
     }
 
     .safety-b .safety-grade {
-      color: #a7e600;
-      border-color: #a7e600;
+      color: #ffffff;
+      border-color: #191919;
     }
 
     /* C */
     .safety-c {
-      border-color: #ffd21c;
+      border-color: #191919;
     }
 
     .safety-c .safety-grade {
-      color: #ffd21c;
-      border-color: #ffd21c;
+      color: #ffffff;
+      border-color: #191919;
     }
 
     /* D */
     .safety-d {
-      border-color: #ff851b;
+      border-color: #ff0000;
     }
 
     .safety-d .safety-grade {
-      color: #ff851b;
-      border-color: #ff851b;
+      color: #ff0000;
+      border-color: #ff0000;
     }
 
     /* E */
     .safety-e {
-      border-color: #ef3340;
+      border-color: #ff0000;
     }
 
     .safety-e .safety-grade {
-      color: #ef3340;
-      border-color: #ef3340;
+      color: #ff0000;
+      border-color: #ff0000;
     }
 
     /* No safety data */
     .safety-none {
-      border-color: #666b74;
+      border-color: #191919;
     }
 
     .safety-none .safety-grade {
-      color: #8b929d;
-      border-color: #666b74;
+      color: #ffffff;
+      border-color: #191919;
     }
 
     /* MOBILE */
@@ -209,53 +207,47 @@
       left: 15px;
       top: 50%;
       transform: translateY(-50%);
-      color: #737b87;
+      color: #ffffff;
       pointer-events: none;
     }
     .rider-search input {
       width: 100%;
       height: 44px;
-      padding: 0 16px 0 42px;
-      border: 1px solid #343a44;
+      padding: 0 16px;
+      border: 1px solid #191919;
       border-radius: 7px;
       outline: none;
-      background: #171a20;
-      color: #fff;
+      background: #191919;
+      color: #ffffff;
       font: inherit;
     }
-    .rider-search input:focus { border-color: #df252d; }
+    .rider-search input:focus { border-color: #ff0000; }
 
+
+    .safety-rating { background:#0e0e0e; }
+    .safety-s,.safety-a,.safety-b,.safety-c,.safety-none,
+    .safety-rating .safety-grade { border-color:#ffffff; color:#ffffff; }
+    .safety-d,.safety-e,.safety-d .safety-grade,.safety-e .safety-grade { border-color:#ff0000; color:#ff0000; }
   </style>
 </head>
 
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <i class="fa-solid fa-flag-checkered"></i>
-    <span>GP Bikes Academy Ranked</span>
-  </div>
-</header>
-
 <nav class="sidebar">
 
   <a href="./index.html" class="active">
-    <i class="fa-solid fa-trophy"></i>
     <span>Ranked</span>
   </a>
 
   <a href="./stats.html">
-    <i class="fa-solid fa-chart-line"></i>
     <span>Rider Stats</span>
   </a>
 
   <a href="./announcements.html">
-    <i class="fa-solid fa-bullhorn"></i>
     <span>Announcements</span>
   </a>
 
   <a href="./downloads.html">
-    <i class="fa-solid fa-download"></i>
     <span>Downloads</span>
   </a>
 
@@ -264,7 +256,6 @@
   <a href="https://discord.gg/NGwKCQ96m8"
      target="_blank"
      rel="noopener noreferrer">
-    <i class="fa-brands fa-discord"></i>
     <span>Join the Discord</span>
   </a>
 
@@ -278,18 +269,11 @@
 
       <div>
         <h1>Ranked</h1>
-        <p>GP Bikes Academy competitive standings</p>
-      </div>
-
-      <div class="season-badge">
-        <span class="live-dot"></span>
-        2026 Season
       </div>
 
     </div>
 
     <div class="rider-search">
-      <i class="fa-solid fa-magnifying-glass"></i>
       <input id="rider-search" type="search" placeholder="Search your in-game name..." autocomplete="off">
     </div>
 
@@ -298,7 +282,6 @@
       <div class="panel-title">
 
         <div>
-          <i class="fa-solid fa-ranking-star"></i>
           Leaderboard
         </div>
 
@@ -317,42 +300,36 @@
           <div>
             <button class="sort-button" data-sort="name">
               Player
-              <i class="fa-solid fa-sort"></i>
             </button>
           </div>
 
           <div>
             <button class="sort-button active" data-sort="elo">
               Elo
-              <i class="fa-solid fa-arrow-down"></i>
             </button>
           </div>
 
           <div>
             <button class="sort-button" data-sort="safety">
               Safety
-              <i class="fa-solid fa-sort"></i>
             </button>
           </div>
 
           <div>
             <button class="sort-button" data-sort="wins">
               Wins
-              <i class="fa-solid fa-sort"></i>
             </button>
           </div>
 
           <div>
             <button class="sort-button" data-sort="races">
               Races
-              <i class="fa-solid fa-sort"></i>
             </button>
           </div>
 
           <div>
             <button class="sort-button" data-sort="podiums">
               Podiums
-              <i class="fa-solid fa-sort"></i>
             </button>
           </div>
 
@@ -361,7 +338,6 @@
         <div id="players">
 
           <div class="status-message">
-            <i class="fa-solid fa-spinner fa-spin"></i>
             Loading rankings...
           </div>
 
@@ -484,7 +460,6 @@ async function loadPlayers() {
     container.innerHTML = `
       <div class="status-message error-message">
 
-        <i class="fa-solid fa-triangle-exclamation"></i>
 
         <strong>
           Rankings could not be loaded.
@@ -795,15 +770,13 @@ function updateSortDisplay() {
     .querySelectorAll(".sort-button")
     .forEach(button => {
 
-      const icon =
-        button.querySelector("i");
+      
 
       button.classList.remove(
         "active"
       );
 
-      icon.className =
-        "fa-solid fa-sort";
+      
 
 
       if (
@@ -815,10 +788,7 @@ function updateSortDisplay() {
           "active"
         );
 
-        icon.className =
-          sortDirection === "desc"
-            ? "fa-solid fa-arrow-down"
-            : "fa-solid fa-arrow-up";
+        
       }
 
     });
