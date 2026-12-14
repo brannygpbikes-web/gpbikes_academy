@@ -1422,6 +1422,15 @@
             "track": "",
             "finish": 2,
             "race_id": "da5837a7e28cd41345953a5e7b30292d7cb4897297814733c3dc688a7a7f06e9"
+        },
+        {
+            "date": "2026-12-14T20:55:44",
+            "elo": 1023,
+            "elo_before": 1034,
+            "change": -11,
+            "track": "",
+            "finish": 3,
+            "race_id": "4cdd6ee495b9597cb30ddfd7f29b394d5ce803ad67ca4e9db251e90e0ab163e6"
         }
     ],
     "Bonzo": [
@@ -1543,6 +1552,15 @@
             "track": "",
             "finish": 3,
             "race_id": "da5837a7e28cd41345953a5e7b30292d7cb4897297814733c3dc688a7a7f06e9"
+        },
+        {
+            "date": "2026-12-14T20:55:44",
+            "elo": 935,
+            "elo_before": 923,
+            "change": 12,
+            "track": "",
+            "finish": 1,
+            "race_id": "4cdd6ee495b9597cb30ddfd7f29b394d5ce803ad67ca4e9db251e90e0ab163e6"
         }
     ],
     "Dario Andreoni": [
@@ -16248,6 +16266,17 @@
             "track": "",
             "finish": 3,
             "race_id": "af33efb4ea9410cb4eeb6a3e65ed98dc5f0b51de4ebaa3f93c9b9bdbb15d98f8"
+        }
+    ],
+    "mend": [
+        {
+            "date": "2026-12-14T20:55:44",
+            "elo": 999,
+            "elo_before": 1000,
+            "change": -1,
+            "track": "",
+            "finish": 2,
+            "race_id": "4cdd6ee495b9597cb30ddfd7f29b394d5ce803ad67ca4e9db251e90e0ab163e6"
         }
     ]
 }

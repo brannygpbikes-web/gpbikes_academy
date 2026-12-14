@@ -30,10 +30,10 @@
         "podiums": 3
     },
     "sandnes": {
-        "elo": 1034,
+        "elo": 1023,
         "wins": 2,
-        "races": 10,
-        "podiums": 8
+        "races": 11,
+        "podiums": 9
     },
     "Bonzo": {
         "elo": 1000,
@@ -42,10 +42,10 @@
         "podiums": 1
     },
     "fast46": {
-        "elo": 923,
-        "wins": 1,
-        "races": 12,
-        "podiums": 5
+        "elo": 935,
+        "wins": 2,
+        "races": 13,
+        "podiums": 6
     },
     "Dario Andreoni": {
         "elo": 1088,
@@ -1471,6 +1471,12 @@
     },
     "Mkbillion": {
         "elo": 1001,
+        "wins": 0,
+        "races": 1,
+        "podiums": 1
+    },
+    "mend": {
+        "elo": 999,
         "wins": 0,
         "races": 1,
         "podiums": 1

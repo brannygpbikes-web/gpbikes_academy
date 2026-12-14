@@ -50,17 +50,17 @@
         "grade": "B"
     },
     "fast46": {
-        "safety": 149,
-        "races": 12,
-        "contacts": 12,
+        "safety": 137,
+        "races": 13,
+        "contacts": 16,
         "clean_races": 6,
         "large_lobby_clean_streak": 0,
         "grade": "B"
     },
     "sandnes": {
-        "safety": 111,
-        "races": 10,
-        "contacts": 18,
+        "safety": 102,
+        "races": 11,
+        "contacts": 21,
         "clean_races": 4,
         "large_lobby_clean_streak": 0,
         "grade": "C"
@@ -2072,5 +2072,13 @@
         "clean_races": 1,
         "large_lobby_clean_streak": 0,
         "grade": "B"
+    },
+    "mend": {
+        "safety": 122,
+        "races": 1,
+        "contacts": 1,
+        "clean_races": 0,
+        "large_lobby_clean_streak": 0,
+        "grade": "C"
     }
 }
