@@ -9898,6 +9898,15 @@
             "track": "",
             "finish": 5,
             "race_id": "00462bd483652c5f25e52d1624ad5ec99d6c4786a28e7d2e06ce99b4d592ff95"
+        },
+        {
+            "date": "2026-12-15T19:04:34",
+            "elo": 1031,
+            "elo_before": 1042,
+            "change": -11,
+            "track": "",
+            "finish": 3,
+            "race_id": "35a16f9376fa75fed3651ce0a88afdf26f88decffc0bad12ed1c0f27661fa26a"
         }
     ],
     "MARCO": [
@@ -12002,6 +12011,15 @@
             "track": "",
             "finish": 3,
             "race_id": "d051701800a2661c4b8338d71428580c5ff550d988e0969902f4d3e218edf41b"
+        },
+        {
+            "date": "2026-12-15T19:04:34",
+            "elo": 998,
+            "elo_before": 997,
+            "change": 1,
+            "track": "",
+            "finish": 2,
+            "race_id": "35a16f9376fa75fed3651ce0a88afdf26f88decffc0bad12ed1c0f27661fa26a"
         }
     ],
     "MARCOHOLT58": [
@@ -16322,6 +16340,17 @@
             "track": "",
             "finish": 2,
             "race_id": "4cdd6ee495b9597cb30ddfd7f29b394d5ce803ad67ca4e9db251e90e0ab163e6"
+        }
+    ],
+    "aeziahdivine 90": [
+        {
+            "date": "2026-12-15T19:04:34",
+            "elo": 1010,
+            "elo_before": 1000,
+            "change": 10,
+            "track": "",
+            "finish": 1,
+            "race_id": "35a16f9376fa75fed3651ce0a88afdf26f88decffc0bad12ed1c0f27661fa26a"
         }
     ]
 }
