@@ -9,10 +9,10 @@
     },
     "branny": {
         "safety": 155,
-        "races": 27,
+        "races": 28,
         "contacts": 51,
         "clean_races": 11,
-        "large_lobby_clean_streak": 1,
+        "large_lobby_clean_streak": 0,
         "grade": "B"
     },
     "AhyaAL": {
@@ -674,11 +674,11 @@
         "grade": "C"
     },
     "Prove412": {
-        "safety": 150,
-        "races": 3,
-        "contacts": 0,
+        "safety": 146,
+        "races": 4,
+        "contacts": 2,
         "clean_races": 3,
-        "large_lobby_clean_streak": 1,
+        "large_lobby_clean_streak": 0,
         "grade": "B"
     },
     "Andrea De Santis": {
@@ -714,9 +714,9 @@
         "grade": "B"
     },
     "EgoMan": {
-        "safety": 164,
-        "races": 82,
-        "contacts": 144,
+        "safety": 160,
+        "races": 83,
+        "contacts": 146,
         "clean_races": 33,
         "large_lobby_clean_streak": 0,
         "grade": "B"
@@ -1434,12 +1434,12 @@
         "grade": "B"
     },
     "HAVEL": {
-        "safety": 120,
-        "races": 6,
+        "safety": 130,
+        "races": 7,
         "contacts": 12,
-        "clean_races": 2,
+        "clean_races": 3,
         "large_lobby_clean_streak": 0,
-        "grade": "C"
+        "grade": "B"
     },
     "revil6745": {
         "safety": 124,
@@ -1602,9 +1602,9 @@
         "grade": "B"
     },
     "ola13": {
-        "safety": 160,
-        "races": 10,
-        "contacts": 12,
+        "safety": 156,
+        "races": 11,
+        "contacts": 14,
         "clean_races": 7,
         "large_lobby_clean_streak": 0,
         "grade": "B"
@@ -2088,5 +2088,29 @@
         "clean_races": 0,
         "large_lobby_clean_streak": 0,
         "grade": "C"
+    },
+    "Wes Kleinfeld": {
+        "safety": 125,
+        "races": 1,
+        "contacts": 0,
+        "clean_races": 0,
+        "large_lobby_clean_streak": 0,
+        "grade": "B"
+    },
+    "indi_racing": {
+        "safety": 115,
+        "races": 1,
+        "contacts": 5,
+        "clean_races": 0,
+        "large_lobby_clean_streak": 0,
+        "grade": "C"
+    },
+    "risu39": {
+        "safety": 135,
+        "races": 1,
+        "contacts": 0,
+        "clean_races": 1,
+        "large_lobby_clean_streak": 0,
+        "grade": "B"
     }
 }

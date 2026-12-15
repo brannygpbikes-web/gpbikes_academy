@@ -9282,6 +9282,15 @@
             "track": "",
             "finish": 4,
             "race_id": "c8edea9567a820c73ee08e83e7ed2029b44250dd09fa1cdb03262523799bf88c"
+        },
+        {
+            "date": "2026-12-15T20:35:20",
+            "elo": 1011,
+            "elo_before": 998,
+            "change": 13,
+            "track": "",
+            "finish": 2,
+            "race_id": "c23ed44d0ff6d6f12c31c36f06e0e1586b9d79dca6b59737e069255e317a7819"
         }
     ],
     "Juaki": [
@@ -9988,6 +9997,15 @@
             "track": "",
             "finish": 7,
             "race_id": "c8edea9567a820c73ee08e83e7ed2029b44250dd09fa1cdb03262523799bf88c"
+        },
+        {
+            "date": "2026-12-15T20:35:20",
+            "elo": 985,
+            "elo_before": 990,
+            "change": -5,
+            "track": "",
+            "finish": 4,
+            "race_id": "c23ed44d0ff6d6f12c31c36f06e0e1586b9d79dca6b59737e069255e317a7819"
         }
     ],
     "MARCO": [
@@ -14030,6 +14048,15 @@
             "track": "",
             "finish": 3,
             "race_id": "c8edea9567a820c73ee08e83e7ed2029b44250dd09fa1cdb03262523799bf88c"
+        },
+        {
+            "date": "2026-12-15T20:35:20",
+            "elo": 991,
+            "elo_before": 1006,
+            "change": -15,
+            "track": "",
+            "finish": 5,
+            "race_id": "c23ed44d0ff6d6f12c31c36f06e0e1586b9d79dca6b59737e069255e317a7819"
         }
     ],
     "CristianBoni22": [
@@ -14882,6 +14909,15 @@
             "track": "",
             "finish": 5,
             "race_id": "c8edea9567a820c73ee08e83e7ed2029b44250dd09fa1cdb03262523799bf88c"
+        },
+        {
+            "date": "2026-12-15T20:35:20",
+            "elo": 916,
+            "elo_before": 934,
+            "change": -18,
+            "track": "",
+            "finish": 6,
+            "race_id": "c23ed44d0ff6d6f12c31c36f06e0e1586b9d79dca6b59737e069255e317a7819"
         }
     ],
     "Mikrowelle": [
@@ -16486,6 +16522,28 @@
             "track": "",
             "finish": 1,
             "race_id": "35a16f9376fa75fed3651ce0a88afdf26f88decffc0bad12ed1c0f27661fa26a"
+        }
+    ],
+    "risu39": [
+        {
+            "date": "2026-12-15T20:35:20",
+            "elo": 1021,
+            "elo_before": 1000,
+            "change": 21,
+            "track": "",
+            "finish": 1,
+            "race_id": "c23ed44d0ff6d6f12c31c36f06e0e1586b9d79dca6b59737e069255e317a7819"
+        }
+    ],
+    "indi_racing": [
+        {
+            "date": "2026-12-15T20:35:20",
+            "elo": 1004,
+            "elo_before": 1000,
+            "change": 4,
+            "track": "",
+            "finish": 3,
+            "race_id": "c23ed44d0ff6d6f12c31c36f06e0e1586b9d79dca6b59737e069255e317a7819"
         }
     ]
 }
