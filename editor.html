@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Announcement Editor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e0e0e;color:#ffffff;font-family:Arial,Helvetica,sans-serif}
+main{width:min(720px,100% - 28px);margin:0 auto;padding:30px 0 60px}
+section,article{background:#191919;padding:18px;margin-bottom:14px;border-radius:4px}
+h1{margin:0 0 18px}
+label{display:block;font-size:12px;font-weight:bold;margin-top:12px}
+input,textarea{width:100%;margin-top:6px;padding:10px;background:#0e0e0e;color:#ffffff;border:1px solid #0e0e0e;border-radius:4px;font:inherit}
+input:focus,textarea:focus{outline:2px solid #ff0000}
+textarea{min-height:130px;resize:vertical}
+button{margin:12px 8px 0 0;padding:10px 14px;background:#0e0e0e;color:#ffffff;border:1px solid #ff0000;border-radius:4px;font-weight:bold;cursor:pointer}
+button.main{background:#ff0000}
+button:disabled{cursor:wait;border-color:#ffffff}
+.photos{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.photos div{width:150px}
+.photos img{width:100%;border-radius:4px}
+.photos button{margin-top:4px;padding:5px 9px;font-size:12px}
+#status{min-height:20px;margin:12px 0;font-weight:bold}
+a{color:#ff0000}
+</style>
+</head>
+<body>
+<main>
+<h1>Announcement Editor</h1>
+<section>
+  <label>GitHub access token (only needed to publish, not to download)<input id="token" type="password" autocomplete="off"></label>
+</section>
+<button id="add">New announcement</button>
+<button id="download" class="main">Download files</button>
+<button id="publish">Publish to GitHub</button>
+<div id="status" role="status">Loading announcements...</div>
+<div id="list"></div>
+</main>
+<script>
+const REPO="brannygpbikes-web/brannygpbikes.github.io", BRANCH="main";
+const API="https://api.github.com/repos/"+REPO+"/contents/";
+const RAW="https://raw.githubusercontent.com/"+REPO+"/"+BRANCH+"/";
+const $=id=>document.getElementById(id);
+let data={announcements:[]}, sha=null, dirty=false, loaded=false;
+const status=t=>$("status").textContent=t;
+
+async function api(path,body){
+  const headers={Accept:"application/vnd.github+json"};
+  const token=$("token").value.trim();
+  if(token)headers.Authorization="Bearer "+token;
+  const r=await fetch(API+path+(body?"":"?ref="+BRANCH),{method:body?"PUT":"GET",headers,cache:"no-store",body:body&&JSON.stringify({...body,branch:BRANCH})});
+  if(!r.ok){
+    if(r.status===401||r.status===403||(r.status===404&&body))throw Error("GitHub refused the token. Check that it has Contents read and write access to this repository.");
+    if(r.status===409)throw Error("The announcements changed on GitHub since you opened this page. Copy your text, reload and try again.");
+    throw Error("GitHub error "+r.status);
+  }
+  return r.json();
+}
+const encode=text=>{let s="";new TextEncoder().encode(text).forEach(b=>s+=String.fromCharCode(b));return btoa(s)};
+const decode=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+
+function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+function field(item,key,label,tag="input"){
+  const input=el(tag,{value:item[key]||""});
+  input.oninput=()=>{item[key]=input.value;dirty=true};
+  return el("label",{},label,input);
+}
+/* Shrinks large photos so the site stays fast */
+async function shrink(file){
+  const img=await createImageBitmap(file);
+  const scale=Math.min(1,1600/Math.max(img.width,img.height));
+  const c=el("canvas",{width:Math.round(img.width*scale),height:Math.round(img.height*scale)});
+  const x=c.getContext("2d");x.fillStyle="#ffffff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",0.85);
+}
+function render(){
+  $("list").replaceChildren(...data.announcements.map((item,i)=>{
+    item.images=item.images||[];
+    const photos=el("div",{className:"photos"},...item.images.map((src,n)=>el("div",{},
+      el("img",{src:src.startsWith("data:")?src:RAW+src,alt:""}),
+      el("button",{textContent:"Remove",onclick:()=>{item.images.splice(n,1);dirty=true;render()}}))));
+    const picker=el("input",{type:"file",accept:"image/*",multiple:true});
+    picker.onchange=async()=>{
+      try{for(const f of picker.files)item.images.push(await shrink(f));dirty=true;render()}
+      catch(e){status("That photo could not be read. Try a JPG or PNG.")}
+    };
+    return el("article",{},field(item,"title","Title"),field(item,"date","Date"),field(item,"message","Message","textarea"),el("label",{},"Add photos",picker),photos,
+      el("button",{textContent:"Move up",onclick:()=>{if(!i)return;data.announcements.splice(i-1,0,data.announcements.splice(i,1)[0]);dirty=true;render()}}),
+      el("button",{textContent:"Delete",onclick:e=>{
+        if(e.target.textContent==="Delete"){e.target.textContent="Click again to delete";return}
+        data.announcements.splice(i,1);dirty=true;render()}}));
+  }));
+}
+$("add").onclick=()=>{
+  if(!loaded)return;
+  data.announcements.unshift({title:"",date:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),message:"",images:[]});
+  dirty=true;render();
+};
+function save(href,name){el("a",{href,download:name}).click()}
+$("download").onclick=()=>{
+  if(!loaded)return;
+  let photos=0;
+  data.announcements.forEach((item,i)=>(item.images||[]).forEach((src,n)=>{
+    if(!src.startsWith("data:"))return;
+    const name=Date.now()+"-"+i+"-"+n+".jpg";
+    save(src,name);item.images[n]=name;photos++;
+  }));
+  save(URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),"announcements.json");
+  dirty=false;render();
+  status(photos?"Downloaded. Upload announcements.json to your repo, and the photos to the same place in your repo.":"Downloaded. Upload announcements.json to your repo.");
+};
+$("publish").onclick=async()=>{
+  if(!loaded)return;
+  if(!$("token").value.trim())return status("Paste your GitHub token first.");
+  if(data.announcements.some(a=>!(a.title||"").trim()))return status("Every announcement needs a title.");
+  $("publish").disabled=true;$("add").disabled=true;$("list").inert=true;
+  try{
+    for(const item of data.announcements){
+      for(let n=0;n<(item.images||[]).length;n++){
+        if(!item.images[n].startsWith("data:"))continue;
+        status("Uploading photo...");
+        const path="images/announcements/"+Date.now()+"-"+n+".jpg";
+        await api(path,{message:"Add announcement photo",content:item.images[n].split(",")[1]});
+        item.images[n]=path;
+      }
+    }
+    status("Publishing...");
+    const res=await api("announcements.json",{message:"Update announcements",content:encode(JSON.stringify(data,null,2)),sha});
+    sha=res.content.sha;dirty=false;render();
+    status("Published. The site can take a few minutes to update.");
+  }catch(e){status(e.message)}
+  $("publish").disabled=false;$("add").disabled=false;$("list").inert=false;
+};
+window.addEventListener("beforeunload",e=>{if(dirty)e.preventDefault()});
+(async()=>{
+  try{
+    const file=await api("announcements.json");
+    data=JSON.parse(decode(file.content));data.announcements=data.announcements||[];
+    sha=file.sha;loaded=true;render();status("");
+  }catch(e){status("Announcements could not be loaded. Reload to try again. "+e.message)}
+})();
+</script>
+</body>
+</html>

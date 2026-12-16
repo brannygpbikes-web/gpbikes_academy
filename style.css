@@ -1117,3 +1117,14 @@ body::before { content:""; position:fixed; top:0; right:0; bottom:0; left:var(--
   background:linear-gradient(rgba(14,14,14,.42),rgba(14,14,14,.62)), url("./background.png") center / cover no-repeat;
   z-index:0; pointer-events:none; }
 @media (max-width:700px) { body::before { left:0; } }
+
+/* ---------- TOP MENU ---------- */
+:root { --sidebar-width:0px; }
+.page { margin-left:0; }
+body::before { left:0; }
+.masthead { position:relative; z-index:2; background:#0e0e0e; border-bottom:1px solid #191919; }
+.masthead-inner { width:min(1150px, calc(100% - 32px)); margin:0 auto; padding:16px 0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px 28px; }
+.brand { color:#ffffff; font-size:24px; font-weight:bold; text-transform:uppercase; text-decoration:none; letter-spacing:.5px; }
+.menu { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.menu a { padding:10px 14px; color:#ffffff; font-weight:bold; text-decoration:none; border-radius:4px; }
+.menu a:hover, .menu a:focus-visible, .menu a.active { background:#191919; outline:none; }
