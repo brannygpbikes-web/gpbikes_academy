@@ -83,8 +83,8 @@
     .download-item .download-card { border-bottom: 0; padding-bottom: 8px; }
     .download-item .setup-toggle { border-top: 0; background: #0e0e0e; }
     /* Drop down arrow drawn in CSS */
-    .setup-toggle .setup-arrow { width: 9px; height: 9px; margin-right: 4px; border: solid #ffffff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-    .setup-toggle.open .setup-arrow { border-color: #ff0000; }
+    .setup-toggle .setup-arrow { display:inline-block; flex:0 0 9px; width:9px; height:9px; margin-right:4px; border:solid #ddd; border-width:0 2px 2px 0; transform:rotate(45deg); transition:transform .18s ease; }
+    .setup-toggle.open .setup-arrow { transform:rotate(225deg); border-color:#ddd; }
   </style>
 
 </head>
