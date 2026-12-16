@@ -6,65 +6,158 @@
   <title>GP Bikes Academy</title>
   <link rel="stylesheet" href="./style.css">
   <style>
-    .hero { padding:56px 0 34px; }
-    .hero h1 { margin:0 0 22px; font-size:clamp(34px, 6vw, 56px); line-height:1.05; text-transform:uppercase; }
-    .discord-button { display:inline-block; padding:13px 22px; background:#ff0000; color:#ffffff; font-weight:bold; text-decoration:none; border-radius:4px; }
-    .tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; }
-    .tile { display:block; padding:24px 22px; background:#0e0e0e; border:1px solid #191919; border-radius:4px; color:#ffffff; text-decoration:none; }
-    .tile:hover, .tile:focus-visible { border-color:#ff0000; outline:none; }
-    .tile h2 { margin:0 0 8px; font-size:20px; }
-    .tile p { margin:0; font-size:14px; }
+    body::before { left:0; }
+    .site { position:relative; z-index:1; min-height:100vh; }
+
+    /* TOP MENU */
+    .masthead { background:#0e0e0e; border-bottom:1px solid #191919; }
+    .masthead-inner { width:min(1150px, calc(100% - 32px)); margin:0 auto; padding:16px 0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px 28px; }
+    .brand { color:#ffffff; font-size:24px; font-weight:bold; text-transform:uppercase; text-decoration:none; letter-spacing:.5px; }
+    .menu { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+    .menu a { padding:10px 14px; color:#ffffff; font-weight:bold; text-decoration:none; border-radius:4px; }
+    .menu a:hover, .menu a:focus-visible { background:#191919; outline:none; }
+    .menu a.discord { background:#ff0000; }
+
+    /* NEWS */
+    .front { width:min(1150px, calc(100% - 32px)); margin:0 auto; padding:34px 0 70px; }
+    .section-label { margin:0 0 16px; font-size:13px; font-weight:bold; text-transform:uppercase; letter-spacing:1.5px; }
+    .story { display:flex; flex-direction:column; background:#0e0e0e; border:1px solid #191919; border-radius:4px; color:#ffffff; text-decoration:none; overflow:hidden; }
+    .story:hover, .story:focus-visible { border-color:#ff0000; outline:none; }
+    .story img { display:block; width:100%; aspect-ratio:16 / 9; object-fit:cover; }
+    .story-text { padding:16px 18px 20px; }
+    .story-type { margin:0 0 8px; color:#ff0000; font-size:12px; font-weight:bold; text-transform:uppercase; letter-spacing:1px; }
+    .story h2 { margin:0 0 10px; font-size:20px; line-height:1.2; }
+    .story p { margin:0; font-size:14px; line-height:1.5; }
+    .story .excerpt { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; white-space:pre-line; }
+    .story .date { margin-top:12px; font-size:12px; }
+    .lead { margin-bottom:16px; }
+    .lead h2 { font-size:clamp(26px, 4vw, 38px); }
+    .lead .excerpt { -webkit-line-clamp:5; font-size:16px; }
+    @media (min-width:800px) { .lead.has-image { flex-direction:row; } .lead.has-image img { width:58%; aspect-ratio:auto; min-height:300px; } .lead.has-image .story-text { flex:1; align-self:center; padding:26px; } }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:16px; }
+    .more { display:inline-block; margin-top:24px; padding:12px 18px; border:1px solid #ff0000; border-radius:4px; color:#ffffff; font-weight:bold; text-decoration:none; }
+    .more:hover { background:#ff0000; }
+    .note { padding:30px 0; }
+
+    /* ARTICLE */
+    .article { max-width:760px; margin:0 auto; background:#0e0e0e; padding:28px; border-radius:4px; }
+    .article h1 { margin:0 0 12px; font-size:clamp(28px, 5vw, 42px); line-height:1.1; }
+    .article .meta { margin:0 0 22px; font-size:13px; }
+    .article .body { margin:0 0 22px; line-height:1.65; white-space:pre-line; }
+    .article img { display:block; max-width:100%; height:auto; margin-bottom:16px; border-radius:4px; }
+    .back { display:inline-block; margin-bottom:18px; padding:8px 14px; border:1px solid #ff0000; border-radius:4px; color:#ffffff; font-weight:bold; text-decoration:none; }
   </style>
 </head>
 
 <body>
+<div class="site">
 
-<nav class="sidebar">
-
-  <a href="./index.html" class="active">
-    <span>Home</span>
-  </a>
-
-  <a href="./ranked.html">
-    <span>Ranked</span>
-  </a>
-
-  <a href="./weekly.html">
-    <span>Weekly Championship</span>
-  </a>
-
-  <a href="./announcements.html">
-    <span>Announcements</span>
-  </a>
-
-  <a href="./downloads.html">
-    <span>Downloads</span>
-  </a>
-
-  <div class="sidebar-divider"></div>
-
-  <a href="https://discord.gg/NGwKCQ96m8"
-     target="_blank"
-     rel="noopener noreferrer">
-    <span>Join the Discord</span>
-  </a>
-
-</nav>
-
-<main class="page">
-  <div class="page-content">
-    <div class="hero">
-      <h1>GP Bikes Academy</h1>
-      <a class="discord-button" href="https://discord.gg/NGwKCQ96m8" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="./index.html">GP Bikes Academy</a>
+      <nav class="menu">
+        <a href="./ranked.html">Ranked</a>
+        <a href="./weekly.html">Weekly Championship</a>
+        <a href="./announcements.html">Announcements</a>
+        <a href="./downloads.html">Downloads</a>
+        <a class="discord" href="https://discord.gg/NGwKCQ96m8" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="tiles">
-      <a class="tile" href="./ranked.html"><h2>Ranked</h2><p>Elo, safety ratings and rider stats</p></a>
-      <a class="tile" href="./weekly.html"><h2>Weekly Championship</h2><p>The latest weekly race standings</p></a>
-      <a class="tile" href="./announcements.html"><h2>Announcements</h2><p>News from the academy</p></a>
-      <a class="tile" href="./downloads.html"><h2>Downloads</h2><p>Bikes and setups</p></a>
+  <main class="front">
+    <div id="news">
+      <p class="note">Loading news...</p>
     </div>
-  </div>
-</main>
+  </main>
+
+</div>
+
+<script>
+const ANNOUNCEMENTS_URL =
+  "https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/announcements.json";
+
+const news = document.getElementById("news");
+let stories = null;
+
+function make(tag, className, text) {
+  const e = document.createElement(tag);
+  if (className) e.className = className;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function storyLink(item, className) {
+  const a = make("a", "story " + className);
+  a.href = "#story=" + encodeURIComponent(item.title || "");
+  const image = (item.images || [])[0];
+  if (image) {
+    const img = make("img");
+    img.src = image;
+    img.alt = "";
+    img.loading = "lazy";
+    a.append(img);
+    a.classList.add("has-image");
+  }
+  const text = make("div", "story-text");
+  if (item.type) text.append(make("p", "story-type", item.type));
+  text.append(make("h2", "", item.title || ""));
+  text.append(make("p", "excerpt", item.message || ""));
+  if (item.date) text.append(make("p", "date", item.date));
+  a.append(text);
+  return a;
+}
+
+function showFront() {
+  if (!stories.length) { news.replaceChildren(make("p", "note", "No announcements yet.")); return; }
+  const rest = make("div", "grid");
+  rest.append(...stories.slice(1, 7).map(s => storyLink(s, "")));
+  const out = [make("h2", "section-label", "Latest news"), storyLink(stories[0], "lead")];
+  if (stories.length > 1) out.push(rest);
+  const more = make("a", "more", "All announcements");
+  more.href = "./announcements.html";
+  out.push(more);
+  news.replaceChildren(...out);
+}
+
+function showStory(title) {
+  const item = stories.find(s => (s.title || "") === title);
+  const back = make("a", "back", "Back to news");
+  back.href = "#";
+  if (!item) { news.replaceChildren(back, make("p", "note", "That story could not be found.")); return; }
+  const article = make("article", "article");
+  if (item.type) article.append(make("p", "story-type", item.type));
+  article.append(make("h1", "", item.title || ""));
+  if (item.date) article.append(make("p", "meta", item.date));
+  article.append(make("p", "body", item.message || ""));
+  for (const src of item.images || []) {
+    const img = make("img");
+    img.src = src;
+    img.alt = "";
+    article.append(img);
+  }
+  news.replaceChildren(back, article);
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  if (!stories) return;
+  const m = location.hash.match(/^#story=(.*)$/);
+  if (!m) { showFront(); return; }
+  try { showStory(decodeURIComponent(m[1])); } catch (e) { showFront(); }
+}
+
+(async () => {
+  try {
+    const res = await fetch(ANNOUNCEMENTS_URL + "?v=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    stories = (await res.json()).announcements || [];
+    route();
+  } catch (e) {
+    news.replaceChildren(make("p", "note", "News could not be loaded."));
+  }
+})();
+window.addEventListener("hashchange", route);
+</script>
 </body>
 </html>

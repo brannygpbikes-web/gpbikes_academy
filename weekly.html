@@ -6,13 +6,15 @@
   <title>Weekly Championship - GP Bikes Academy</title>
   <link rel="stylesheet" href="./style.css">
   <style>
-    .standings { display:grid; grid-auto-flow:column; grid-template-rows:repeat(var(--rows, 18), auto); grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px 24px; }
-    .standing { display:flex; align-items:stretch; min-height:44px; background:#0e0e0e; border-radius:4px; overflow:hidden; }
-    .standing-pos { display:flex; align-items:center; justify-content:center; width:56px; flex-shrink:0; background:#191919; font-weight:bold; }
-    .standing.top .standing-pos { background:#ff0000; }
-    .standing-name { flex:1; min-width:0; display:flex; align-items:center; padding:0 14px; font-weight:bold; text-transform:uppercase; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    .standing-pts { display:flex; align-items:center; padding:0 14px; font-weight:bold; white-space:nowrap; }
-    @media (max-width:900px) { .standings { grid-auto-flow:row; grid-template-rows:none; grid-template-columns:1fr; } }
+    @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&display=swap");
+    .standings { font-family:'Oswald', sans-serif; display:grid; grid-auto-flow:column; grid-template-rows:repeat(var(--rows, 18), 36px); grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px 36px; }
+    .standing { display:flex; align-items:stretch; height:36px; box-shadow:0 2px 6px rgba(0, 0, 0, 0.45); }
+    .standing-pos { display:flex; align-items:center; justify-content:center; width:44px; min-width:44px; background-color:#3d3d40; color:#f4f3f6; font-size:1.35rem; font-weight:400; letter-spacing:0.5px; line-height:1; }
+    .standing-info { flex:1; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 14px; background:linear-gradient(90deg, #e7e5ea 0%, #dcd9e0 72%, #d2cfd8 100%); }
+    .standing-name { font-size:1.15rem; font-weight:600; text-transform:uppercase; letter-spacing:0.4px; color:#121214; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .standing-pts { font-size:1.1rem; font-weight:700; letter-spacing:0.5px; color:#18181b; white-space:nowrap; }
+    .standings .status-message { grid-column:1 / -1; font-family:Arial, Helvetica, sans-serif; }
+    @media (max-width:900px) { .standings { grid-auto-flow:row; grid-template-rows:none; grid-auto-rows:36px; grid-template-columns:1fr; gap:8px; } }
   </style>
 </head>
 
@@ -73,15 +75,13 @@
         const list = (await res.json()).standings || [];
         if (!list.length) { box.textContent = "No standings yet."; return; }
         box.style.setProperty("--rows", Math.ceil(list.length / 2));
-        box.replaceChildren(...list.map((r, i) => {
+        box.replaceChildren(...list.map(r => {
           const row = document.createElement("div");
-          row.className = "standing" + (parseInt(r.pos, 10) <= 3 ? " top" : "");
-          for (const [cls, text] of [["standing-pos", r.pos], ["standing-name", r.name], ["standing-pts", r.pts + " PTS"]]) {
-            const cell = document.createElement("div");
-            cell.className = cls;
-            cell.textContent = text;
-            row.appendChild(cell);
-          }
+          row.className = "standing";
+          const make = (cls, text) => { const d = document.createElement("div"); d.className = cls; d.textContent = text; return d; };
+          const info = make("standing-info", "");
+          info.append(make("standing-name", r.name), make("standing-pts", r.pts + " PTS"));
+          row.append(make("standing-pos", r.pos), info);
           return row;
         }));
       } catch (e) {
