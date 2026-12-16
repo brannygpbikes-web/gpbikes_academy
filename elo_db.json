@@ -18,10 +18,10 @@
         "podiums": 24
     },
     "Rk_44": {
-        "elo": 856,
+        "elo": 852,
         "wins": 1,
-        "races": 46,
-        "podiums": 12
+        "races": 47,
+        "podiums": 13
     },
     "Billy Jones": {
         "elo": 1019,
@@ -342,10 +342,10 @@
         "podiums": 0
     },
     "Gonzalo Molina": {
-        "elo": 1185,
-        "wins": 7,
-        "races": 14,
-        "podiums": 12
+        "elo": 1189,
+        "wins": 8,
+        "races": 15,
+        "podiums": 13
     },
     "Lou": {
         "elo": 986,
@@ -1495,6 +1495,12 @@
     },
     "indi_racing": {
         "elo": 1004,
+        "wins": 0,
+        "races": 1,
+        "podiums": 1
+    },
+    "Henrik83": {
+        "elo": 1000,
         "wins": 0,
         "races": 1,
         "podiums": 1

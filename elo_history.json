@@ -1355,6 +1355,15 @@
             "track": "",
             "finish": 2,
             "race_id": "85614f96f4cdf702eb75261a21ab060a603895d18ec9db57aa7c8a0b99431666"
+        },
+        {
+            "date": "2026-12-16T17:53:59",
+            "elo": 852,
+            "elo_before": 856,
+            "change": -4,
+            "track": "",
+            "finish": 3,
+            "race_id": "37b9a6728add16d58163e238b580051d1f48da102d9dd0e80594da00001f546c"
         }
     ],
     "Billy Jones": [
@@ -7385,6 +7394,15 @@
             "track": "",
             "finish": 2,
             "race_id": "a859725d1cf18c2ad2bcf1feeab65b10f3b0205958e58d8bd3b2cd586a62a2b1"
+        },
+        {
+            "date": "2026-12-16T17:53:59",
+            "elo": 1189,
+            "elo_before": 1185,
+            "change": 4,
+            "track": "",
+            "finish": 1,
+            "race_id": "37b9a6728add16d58163e238b580051d1f48da102d9dd0e80594da00001f546c"
         }
     ],
     "Lou": [
@@ -16805,6 +16823,17 @@
             "track": "",
             "finish": 3,
             "race_id": "c23ed44d0ff6d6f12c31c36f06e0e1586b9d79dca6b59737e069255e317a7819"
+        }
+    ],
+    "Henrik83": [
+        {
+            "date": "2026-12-16T17:53:59",
+            "elo": 1000,
+            "elo_before": 1000,
+            "change": 0,
+            "track": "",
+            "finish": 2,
+            "race_id": "37b9a6728add16d58163e238b580051d1f48da102d9dd0e80594da00001f546c"
         }
     ]
 }
