@@ -73,5 +73,23 @@ loadChampionship();
     border-radius: 3px !important;
   }
 </style>
+
+<style id="championship-standings-edge-radius">
+  /* Championship rows: rounded only at the two outside ends. */
+  #standings .standing {
+    border-radius: 3px !important;
+    overflow: hidden;
+  }
+  #standings .standing-pos {
+    border-radius: 3px 0 0 3px !important;
+  }
+  #standings .standing-info {
+    border-radius: 0 3px 3px 0 !important;
+  }
+  #standings .standing-name,
+  #standings .standing-pts {
+    border-radius: 0 !important;
+  }
+</style>
 </body>
 </html>
