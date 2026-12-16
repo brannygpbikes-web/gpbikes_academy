@@ -264,7 +264,8 @@
     .rider-link:hover .see-stats, .rider-link:focus-visible .see-stats { opacity:1; }
     .rider-link:hover .rider-name { text-decoration:underline; }
     @media (hover:none) { .see-stats { display:none; } .rider-name { text-decoration:underline; } }
-    .back-button { border:1px solid #ff0000; border-radius:3px; padding:7px 12px; background:#0e0e0e; color:#ffffff; font:inherit; font-size:12px; font-weight:bold; cursor:pointer; }
+    .back-button { display:inline-flex; align-items:center; justify-content:center; padding:4px 8px; border:0; background:none; color:#ffffff; font:inherit; font-size:20px; line-height:1; cursor:pointer; }
+    .back-button:hover { opacity:0.8; }
   </style>
 </head>
 
@@ -368,7 +369,7 @@
 
     <section id="rider-view" class="panel" hidden>
       <div class="panel-title">
-        <button type="button" id="back" class="back-button">Back to leaderboard</button>
+        <button type="button" id="back" class="back-button" aria-label="Back to leaderboard">&#8592;</button>
         <span id="panel-status"></span>
       </div>
       <div id="loading" class="status-message"></div>
@@ -887,7 +888,7 @@ function show(g){
  let e=find(elo,r.name),s=find(safety,r.name),ev=typeof e==="object"?e.elo:e,sv=typeof s==="object"?(s.safety??s.rating??s.score):s;
  let races=(data.races||[]).map(z=>{let rr=(z.riders||[]).find(y=>y.guid===g);return rr?{...rr,track:z.track,date:z.date}:null}).filter(Boolean).sort((a,b)=>new Date(b.date)-new Date(a.date));
  let tracks=Object.entries(r.tracks||{}).sort((a,b)=>b[1].races-a[1].races),bikes=Object.entries(r.bikes||{}).sort((a,b)=>b[1].races-a[1].races);
- profile.innerHTML=`<div class="rider-heading"><div><h2>${esc(r.name)}</h2><div class="muted">GP Bikes Academy rider profile</div></div></div>
+ profile.innerHTML=`<div class="rider-heading"><div><h2>${esc(r.name)}</h2></div></div>
  <div class="stat-cards"><div class="stat-card"><strong>${ev??"—"}</strong><span>Elo</span></div><div class="stat-card"><strong>${safetyBadge(sv,typeof s==="object"?s?.grade:null)}</strong><span>Safety</span></div><div class="stat-card"><strong>${r.races}</strong><span>Races</span></div><div class="stat-card"><strong>${r.wins}</strong><span>Wins</span></div><div class="stat-card"><strong>${r.podiums}</strong><span>Podiums</span></div><div class="stat-card"><strong>${n(r.win_rate)}%</strong><span>Win rate</span></div></div>
  <div class="subpanel"><div class="subpanel-title">Elo History</div><div id="chart" class="chartbox"></div></div>
  <div class="subpanel"><div class="subpanel-title">Performance</div><div class="stats-grid">${mini("Podium rate",n(r.podium_rate)+"%")}${mini("Average finish",n(r.average_finish,2))}${mini("Average start",n(r.average_start,2))}${mini("Avg positions gained",n(r.average_positions_gained,2))}</div></div>
@@ -919,34 +920,5 @@ function draw(name,current){
   <a class="youtube" href="https://www.youtube.com/@Branny32" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ffffff" alt="YouTube"></a>
 </footer>
 
-
-
-
-<style id="site-corner-consistency">
-  html body *, html body *::before, html body *::after {
-    border-radius: 3px !important;
-  }
-  html body input[type="search"], html body .rider-search input,
-  html body .round-entry, html body .round-list {
-    border-radius: 3px !important;
-  }
-</style>
-
-<style id="standings-outer-corners-only">
-  /* Keep each leaderboard row square internally; round only its two outside ends. */
-  .leaderboard .player {
-    border-radius: 3px !important;
-    overflow: hidden;
-  }
-  .leaderboard .player > div {
-    border-radius: 0 !important;
-  }
-  .leaderboard .player > div:first-child {
-    border-radius: 3px 0 0 3px !important;
-  }
-  .leaderboard .player > div:last-child {
-    border-radius: 0 3px 3px 0 !important;
-  }
-</style>
 </body>
 </html>
