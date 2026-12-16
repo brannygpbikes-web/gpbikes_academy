@@ -9,21 +9,19 @@
 *{box-sizing:border-box}
 body{margin:0;background:#0e0e0e;color:#ffffff;font-family:Arial,Helvetica,sans-serif}
 main{width:min(760px,100% - 28px);margin:0 auto;padding:30px 0 60px}
-section,article{background:#191919;padding:18px;margin-bottom:14px;border-radius:4px}
-article article{background:#0e0e0e;margin:10px 0 0}
+section,article{background:#191919;padding:18px;margin-bottom:14px;border-radius:3px;margin:10px 0 0}
 h1{margin:0 0 18px} h3{margin:22px 0 10px}
 label{display:block;font-size:12px;font-weight:bold;margin-top:12px}
-input,textarea{width:100%;margin-top:6px;padding:10px;background:#0e0e0e;color:#ffffff;border:1px solid #0e0e0e;border-radius:4px;font:inherit}
+input,textarea{width:100%;margin-top:6px;padding:10px;background:#0e0e0e;color:#ffffff;border:1px solid #0e0e0e;border-radius:3px;font:inherit}
 article article input,article article textarea{background:#191919;border-color:#191919}
 input:focus,textarea:focus{outline:2px solid #ff0000}
 textarea{min-height:110px;resize:vertical}
-button{margin:12px 8px 0 0;padding:10px 14px;background:#0e0e0e;color:#ffffff;border:1px solid #ff0000;border-radius:4px;font-weight:bold;cursor:pointer}
+button{margin:12px 8px 0 0;padding:10px 14px;background:#0e0e0e;color:#ffffff;border:1px solid #ff0000;border-radius:3px;font-weight:bold;cursor:pointer}
 button.main,.tabs button.on{background:#ff0000}
 .tabs{display:flex;flex-wrap:wrap;margin-bottom:6px}
 button:disabled{cursor:wait;border-color:#ffffff}
 .photos{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.photos div{width:150px} .photos img{width:100%;border-radius:4px}
-.photos button{margin-top:4px;padding:5px 9px;font-size:12px}
+.photos div{width:150px} .photos img{width:100%;border-radius:3px;padding:5px 9px;font-size:12px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.row{grid-template-columns:1fr}}
 #status{min-height:20px;margin:10px 0;font-weight:bold}
@@ -222,5 +220,9 @@ window.addEventListener("beforeunload",e=>{if(Object.values(files).some(f=>f.dir
   <a class="youtube" href="https://www.youtube.com/@Branny32" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ffffff" alt="YouTube"></a>
 </footer>
 
+
+<style>
+  *, *::before, *::after { border-radius:3px !important; }
+</style>
 </body>
 </html>

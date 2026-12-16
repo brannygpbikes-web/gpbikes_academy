@@ -9,7 +9,7 @@
     .site { position:relative; z-index:1; min-height:100vh; }
     .front { width:min(1150px, calc(100% - 32px)); margin:0 auto; padding:34px 0 70px; }
     .section-label { margin:0 0 16px; font-size:13px; font-weight:bold; text-transform:uppercase; letter-spacing:1.5px; }
-    .story { display:flex; flex-direction:column; background:#0e0e0e; border-radius:4px; color:#ffffff; text-decoration:none; overflow:hidden; }
+    .story { display:flex; flex-direction:column; background:#0e0e0e; border-radius:3px; color:#ffffff; text-decoration:none; overflow:hidden; }
     .story:hover, .story:focus-visible { background:#191919; outline:none; }
     .story img { display:block; width:100%; aspect-ratio:16 / 9; object-fit:cover; }
     .story-text { padding:16px 18px 20px; }
@@ -22,13 +22,13 @@
     .lead .excerpt { -webkit-line-clamp:5; font-size:16px; }
     @media (min-width:800px) { .lead.has-image { flex-direction:row; } .lead.has-image img { width:58%; aspect-ratio:auto; min-height:300px; } .lead.has-image .story-text { flex:1; align-self:center; padding:26px; } }
     .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:16px; }
-    .more { display:inline-block; margin-top:24px; padding:12px 18px; background:#0e0e0e; border-radius:4px; color:#ffffff; font-weight:bold; text-decoration:none; }
+    .more { display:inline-block; margin-top:24px; padding:12px 18px; background:#0e0e0e; border-radius:3px; color:#ffffff; font-weight:bold; text-decoration:none; }
     .more:hover, .more:focus-visible { background:#191919; outline:none; }
     .note { padding:30px 0; }
     /* Championship and ranked information sits after the news feed. */
     .info { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin:42px 0 0; padding-top:24px; border-top:1px solid #242424; }
     .info[hidden] { display:none; }
-    .info-card { min-width:0; padding:18px 20px; background:#0e0e0e; border-radius:4px; }
+    .info-card { min-width:0; padding:18px 20px; background:#0e0e0e; border-radius:3px; }
     .info-card h2 { margin:0 0 12px; font-size:13px; text-transform:uppercase; letter-spacing:1.2px; color:#bbb; }
     .info-card .info-main { margin:0 0 8px; font-size:20px; font-weight:bold; line-height:1.3; }
     .info-card p { margin:0 0 5px; font-size:14px; line-height:1.5; color:#ddd; }
@@ -37,13 +37,13 @@
     .info-card a { color:#fff; text-decoration:none; transition:text-decoration-color .15s ease; }
     .info-card a:hover, .info-card a:focus-visible { text-decoration:underline; text-decoration-color:#aaa; text-underline-offset:3px; }
     .article-wrap { max-width:780px; margin:0 auto; }
-    .article { padding:34px 36px 38px; background:#0e0e0e; border-radius:4px; }
+    .article { padding:34px 36px 38px; background:#0e0e0e; border-radius:3px; }
     .article h1 { margin:0 0 10px; font-size:clamp(28px, 4.5vw, 40px); line-height:1.15; }
     .article .meta { margin:0 0 26px; padding-bottom:22px; border-bottom:1px solid #191919; font-size:14px; }
     .article .body { margin:0 0 26px; font-size:17px; line-height:1.75; white-space:pre-line; }
-    .article img { display:block; width:100%; height:auto; margin:0 0 18px; border-radius:4px; }
+    .article img { display:block; width:100%; height:auto; margin:0 0 18px; border-radius:3px; }
     .article > :last-child { margin-bottom:0; }
-    .back { display:inline-block; margin-bottom:16px; padding:10px 16px; background:#0e0e0e; border-radius:4px; color:#ffffff; font-weight:bold; text-decoration:none; }
+    .back { display:inline-block; margin-bottom:16px; padding:10px 16px; background:#0e0e0e; border-radius:3px; color:#ffffff; font-weight:bold; text-decoration:none; }
     .back:hover, .back:focus-visible { background:#191919; outline:none; }
     @media (max-width:600px) { .article { padding:24px 20px 28px; } .article .body { font-size:16px; } .info { grid-template-columns:1fr; } }
   </style>
@@ -124,5 +124,9 @@ loadInfo();window.addEventListener("hashchange",route);
   <a class="youtube" href="https://www.youtube.com/@Branny32" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ffffff" alt="YouTube"></a>
 </footer>
 
+
+<style>
+  *, *::before, *::after { border-radius:3px !important; }
+</style>
 </body>
 </html>
