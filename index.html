@@ -31,23 +31,23 @@
     /* NEXT ROUND AND TODAY'S RANKED */
     .info { display:grid; grid-template-columns:minmax(0, 1fr); gap:14px; margin-bottom:30px; }
     .info[hidden] { display:none; }
-    .info-card { padding:20px 22px; background:#0e0e0e; border-radius:4px; border-left:3px solid #c0181f; }
+    .info-card { padding:20px 22px; background:#0e0e0e; border-radius:4px; }
     .info-card h2 { margin:0 0 12px; font-size:12px; text-transform:uppercase; letter-spacing:1.25px; color:#d0d0d0; }
     .info-card .info-main { margin:0 0 7px; font-size:clamp(18px, 2vw, 22px); font-weight:bold; line-height:1.3; }
     .info-card p { margin:0 0 5px; font-size:14px; line-height:1.55; color:#e2e2e2; }
     .info-card ul { margin:8px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0 22px; }
-    .info-card li { padding:8px 0; border-top:1px solid #242424; font-size:14px; line-height:1.4; }
+    .info-card li { padding:8px 0; font-size:14px; line-height:1.4; }
     #ranked-info { margin-top:34px; margin-bottom:0; }
 
     /* ARTICLE */
     .article-wrap { max-width:900px; margin:0 auto; }
-    .article { padding:clamp(24px, 4vw, 42px) clamp(22px, 5vw, 52px) 44px; background:#101010; border-radius:4px; border-top:3px solid #c0181f; box-shadow:0 14px 40px rgba(0,0,0,.18); }
+    .article { padding:clamp(24px, 4vw, 42px) clamp(22px, 5vw, 52px) 44px; background:#0e0e0e; border-radius:4px; }
     .article h1 { margin:0 0 14px; font-size:clamp(26px, 3.6vw, 36px); line-height:1.18; letter-spacing:-.35px; }
-    .article .meta { margin:0 0 25px; padding-bottom:17px; border-bottom:1px solid #292929; color:#bdbdbd; font-size:13px; }
+    .article .meta { margin:0 0 22px; color:#bdbdbd; font-size:13px; }
     .article .body { margin:0 0 28px; color:#e5e5e5; font-size:16px; line-height:1.8; white-space:pre-line; }
     .article img { display:block; width:100%; max-height:620px; object-fit:contain; background:#080808; margin:24px 0; border-radius:3px; }
     .article > :last-child { margin-bottom:0; }
-    .back { display:inline-flex; align-items:center; margin-bottom:14px; padding:9px 13px; background:#101010; border-left:2px solid #c0181f; border-radius:2px; color:#ffffff; font-size:13px; font-weight:bold; text-decoration:none; }
+    .back { display:inline-flex; align-items:center; margin-bottom:14px; padding:9px 13px; background:#101010; border-radius:2px; color:#ffffff; font-size:13px; font-weight:bold; text-decoration:none; }
     .back:hover, .back:focus-visible { background:#1b1b1b; outline:none; }
     @media (max-width:600px) { .article { padding:24px 19px 28px; } .article .body { font-size:15px; line-height:1.7; } .info-card { padding:17px 18px; } }
   </style>
