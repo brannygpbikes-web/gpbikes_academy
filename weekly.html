@@ -9,6 +9,17 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&display=swap">
   <link rel="stylesheet" href="./style.css?v=3">
   <style>
+    .championship-info { margin:0 0 30px; }
+    .championship-info h2 { margin:22px 0 10px; font-size:18px; }
+    .round-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+    .round-entry { padding:12px 14px; background:#0e0e0e; }
+    .round-date { margin:0 0 5px; color:#bbb; font-size:12px; text-transform:uppercase; }
+    .round-track { margin:0 0 4px; font-size:17px; font-weight:700; }
+    .round-meta { margin:0; color:#ccc; font-size:13px; line-height:1.5; }
+    .resource-list { display:flex; flex-wrap:wrap; gap:8px 18px; margin:0; padding:0; list-style:none; }
+    .resource-list a { color:#ddd; text-decoration:underline; text-underline-offset:3px; }
+    .resource-list a:hover { color:#fff; }
+    .championship-empty { color:#aaa; font-size:13px; }
     .standings { font-family:'Oswald', sans-serif; display:grid; grid-auto-flow:column; grid-template-rows:repeat(var(--rows, 18), 36px); grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px 36px; }
     .standing { display:flex; align-items:stretch; height:36px; box-shadow:0 2px 6px rgba(0, 0, 0, 0.45); }
     .standing-pos { display:flex; align-items:center; justify-content:center; width:44px; min-width:44px; background-color:#3d3d40; color:#f4f3f6; font-size:1.35rem; font-weight:400; letter-spacing:0.5px; line-height:1; }
@@ -43,12 +54,49 @@
       </div>
     </div>
 
+    <section class="championship-info" id="championship-info">
+      <h2>Upcoming rounds</h2><p class="championship-empty">Loading race calendar...</p>
+    </section>
+    <h2 style="margin:28px 0 12px;font-size:18px">Championship standings</h2>
     <div id="standings" class="standings">
       <div class="status-message">Loading standings...</div>
     </div>
 
     <script>
-    const WEEKLY_URL = "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/refs/heads/main/weekly.json";
+    const DATA_BASE = "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/";
+    const WEEKLY_URL = DATA_BASE + "weekly.json";
+
+    function safeLink(value){try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:""}catch(e){return ""}}
+    async function loadChampionship(){
+      const box=document.getElementById("championship-info");
+      try{
+        const res=await fetch(DATA_BASE+"next_round.json?v="+Date.now(),{cache:"no-store"});
+        if(!res.ok)throw new Error("load");
+        const data=await res.json();
+        const today=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"});
+        const rounds=(Array.isArray(data.rounds)?data.rounds:(data.date?[data]:[])).filter(r=>r.date&&r.track&&r.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+        const heading=box.querySelector("h2");box.replaceChildren(heading);
+        if(!rounds.length)box.append(Object.assign(document.createElement("p"),{className:"championship-empty",textContent:"No upcoming race dates have been published."}));
+        else{
+          const list=document.createElement("div");list.className="round-list";
+          rounds.forEach((r,i)=>{
+            const card=document.createElement("article");card.className="round-entry";
+            const date=document.createElement("p");date.className="round-date";date.textContent="Round "+(i+1)+" · "+new Date(r.date+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+            const track=document.createElement("p");track.className="round-track";track.textContent=r.track;
+            const meta=document.createElement("p");meta.className="round-meta";meta.textContent=(r.time?r.time+" UK time":"Time TBC")+(r.bike?" · "+r.bike:"")+(r.note?" · "+r.note:"");
+            card.append(date,track,meta);list.append(card);
+          });box.append(list);
+        }
+        function resources(title,items){
+          const h=document.createElement("h2");h.textContent=title;box.append(h);
+          const ul=document.createElement("ul");ul.className="resource-list";
+          (items||[]).forEach(item=>{if(!item.name)return;const li=document.createElement("li");const href=safeLink(item.link);if(href){const a=document.createElement("a");a.href=href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=item.name;li.append(a)}else li.textContent=item.name;ul.append(li)});
+          if(!ul.children.length){const p=document.createElement("p");p.className="championship-empty";p.textContent="No list published yet.";box.append(p)}else box.append(ul);
+        }
+        resources("Bikes",data.bikes);resources("Tracks",data.tracks);
+      }catch(e){box.innerHTML="<h2>Upcoming rounds</h2><p class=\"championship-empty\">Race calendar could not be loaded.</p>"}
+    }
+    loadChampionship();
 
     (async () => {
       const box = document.getElementById("standings");
