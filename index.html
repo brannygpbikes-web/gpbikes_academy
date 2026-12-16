@@ -28,14 +28,27 @@
     .more:hover, .more:focus-visible { background:#191919; outline:none; }
     .note { padding:30px 0; }
 
+    /* NEXT ROUND AND TODAY'S RANKED */
+    .info { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin-bottom:30px; }
+    .info[hidden] { display:none; }
+    .info-card { padding:20px 22px; background:#0e0e0e; border-radius:4px; }
+    .info-card h2 { margin:0 0 14px; font-size:13px; text-transform:uppercase; letter-spacing:1.5px; }
+    .info-card .info-main { margin:0 0 8px; font-size:22px; font-weight:bold; line-height:1.25; }
+    .info-card p { margin:0 0 4px; font-size:15px; line-height:1.5; }
+    .info-card ul { margin:0; padding:0; list-style:none; }
+    .info-card li { padding:7px 0; border-top:1px solid #191919; font-size:15px; }
+
     /* ARTICLE */
-    .article { max-width:760px; margin:0 auto; background:#0e0e0e; padding:28px; border-radius:4px; }
-    .article h1 { margin:0 0 12px; font-size:clamp(28px, 5vw, 42px); line-height:1.1; }
-    .article .meta { margin:0 0 22px; font-size:13px; }
-    .article .body { margin:0 0 22px; line-height:1.65; white-space:pre-line; }
-    .article img { display:block; max-width:100%; height:auto; margin-bottom:16px; border-radius:4px; }
-    .back { display:inline-block; margin-bottom:18px; padding:10px 16px; background:#0e0e0e; border-radius:4px; color:#ffffff; font-weight:bold; text-decoration:none; }
+    .article-wrap { max-width:780px; margin:0 auto; }
+    .article { padding:34px 36px 38px; background:#0e0e0e; border-radius:4px; }
+    .article h1 { margin:0 0 10px; font-size:clamp(28px, 4.5vw, 40px); line-height:1.15; }
+    .article .meta { margin:0 0 26px; padding-bottom:22px; border-bottom:1px solid #191919; font-size:14px; }
+    .article .body { margin:0 0 26px; font-size:17px; line-height:1.75; white-space:pre-line; }
+    .article img { display:block; width:100%; height:auto; margin:0 0 18px; border-radius:4px; }
+    .article > :last-child { margin-bottom:0; }
+    .back { display:inline-block; margin-bottom:16px; padding:10px 16px; background:#0e0e0e; border-radius:4px; color:#ffffff; font-weight:bold; text-decoration:none; }
     .back:hover, .back:focus-visible { background:#191919; outline:none; }
+    @media (max-width:600px) { .article { padding:24px 20px 28px; } .article .body { font-size:16px; } }
   </style>
 </head>
 
@@ -56,6 +69,7 @@
   </header>
 
   <main class="front">
+    <div id="info" class="info" hidden></div>
     <div id="news">
       <p class="note">Loading news...</p>
     </div>
@@ -117,18 +131,63 @@ function showStory(title) {
   const article = make("article", "article");
   article.append(make("h1", "", item.title || ""));
   if (item.date) article.append(make("p", "meta", item.date));
-  article.append(make("p", "body", item.message || ""));
+  article.append(make("p", "body", (item.message || "").trim()));
   for (const src of item.images || []) {
     const img = make("img");
     img.src = src;
     img.alt = "";
     article.append(img);
   }
-  news.replaceChildren(back, article);
+  const wrap = make("div", "article-wrap");
+  wrap.append(back, article);
+  news.replaceChildren(wrap);
   window.scrollTo(0, 0);
 }
 
+const DATA_BASE = ANNOUNCEMENTS_URL.replace("announcements.json", "");
+const info = document.getElementById("info");
+
+async function loadJSON(name) {
+  try {
+    const res = await fetch(DATA_BASE + name + "?v=" + Date.now(), { cache: "no-store" });
+    return res.ok ? await res.json() : null;
+  } catch (e) { return null; }
+}
+
+function infoCard(title, ...content) {
+  const card = make("div", "info-card");
+  card.append(make("h2", "", title), ...content);
+  return card;
+}
+
+async function loadInfo() {
+  const [round, ranked] = await Promise.all([loadJSON("next_round.json"), loadJSON("ranked_today.json")]);
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+  const cards = [];
+
+  if (round && round.date && round.track && round.date >= today) {
+    const when = new Date(round.date + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+    const lines = [make("p", "info-main", round.track)];
+    if (round.bike) lines.push(make("p", "", round.bike));
+    lines.push(make("p", "", when + (round.time ? " at " + round.time + " UK time" : "")));
+    if (round.note) lines.push(make("p", "", round.note));
+    cards.push(infoCard("Next championship round", ...lines));
+  }
+
+  if (ranked && ranked.date === today && (ranked.tracks || []).length) {
+    const list = make("ul");
+    ranked.tracks.forEach(t => list.append(make("li", "", t)));
+    cards.push(infoCard("Ranked today", make("p", "info-main", ranked.bike || ""), list));
+  }
+
+  if (cards.length) { info.replaceChildren(...cards); infoReady = true; applyInfo(); }
+}
+
+let infoReady = false;
+function applyInfo() { info.hidden = !infoReady || /^#story=/.test(location.hash); }
+
 function route() {
+  applyInfo();
   if (!stories) return;
   const m = location.hash.match(/^#story=(.*)$/);
   if (!m) { showFront(); return; }
@@ -145,6 +204,7 @@ function route() {
     news.replaceChildren(make("p", "note", "News could not be loaded."));
   }
 })();
+loadInfo();
 window.addEventListener("hashchange", route);
 </script>
 </body>

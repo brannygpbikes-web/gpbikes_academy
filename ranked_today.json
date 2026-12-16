@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-16",
+  "bike": "WSSP 24 V0.6",
+  "tracks": [
+    "Pertamina Mandalika International Circuit v1.2",
+    "Misano World Circuit Marco Simoncelli v1.0",
+    "Automotodrom Brno v1.0a",
+    "Twin Ring Motegi - GP Layout"
+  ],
+  "library": {
+    "tracks": [
+      "Phillip Island Circuit v1.0",
+      "Automotodrom Brno v1.0a",
+      "Circuit de Catalunya - 2021 v1.0b",
+      "Circuito de Jerez v2.1",
+      "Lusail International Circuit - Night v1.0",
+      "Misano World Circuit Marco Simoncelli v1.0",
+      "Motorland Aragon 1.0b",
+      "Mugello Circuit v2.2",
+      "Sepang International Circuit v2.1",
+      "Silverstone Circuit v1.0",
+      "TT Circuit Assen v1.0",
+      "Twin Ring Motegi - GP Layout",
+      "Autodromo do Algarve v2.0",
+      "Le Mans Circuit Bugatti v1.1",
+      "Sachsenring v1.0b",
+      "Pertamina Mandalika International Circuit v1.2",
+      "Circuit of the Americas v.1.2",
+      "Red Bull Ring 2.0 Beta3"
+    ],
+    "bikes": [
+      "SBK24 1.0",
+      "Moto3 2026 V0.3",
+      "WSSP 24 V0.6",
+      "Moto2 26 v0.1a",
+      "RS660 CUP",
+      "OEM Superbikes"
+    ]
+  }
+}
