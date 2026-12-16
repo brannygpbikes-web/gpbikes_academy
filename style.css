@@ -1123,8 +1123,10 @@ body::before { content:""; position:fixed; top:0; right:0; bottom:0; left:var(--
 .page { margin-left:0; }
 body::before { left:0; }
 .masthead { position:relative; z-index:2; background:#0e0e0e; border-bottom:1px solid #191919; }
-.masthead-inner { width:min(1150px, calc(100% - 32px)); margin:0 auto; padding:16px 0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px 28px; }
-.brand { color:#ffffff; font-size:24px; font-weight:bold; text-transform:uppercase; text-decoration:none; letter-spacing:.5px; }
+.masthead-inner { width:min(1150px, calc(100% - 32px)); margin:0 auto; padding:24px 0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px 28px; }
+.brand { color:#ffffff; font-size:30px; font-weight:bold; text-transform:uppercase; text-decoration:none; letter-spacing:.5px; }
 .menu { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
-.menu a { padding:10px 14px; color:#ffffff; font-weight:bold; text-decoration:none; border-radius:4px; }
+.menu a { padding:14px 16px; font-size:17px; color:#ffffff; font-weight:bold; text-decoration:none; border-radius:4px; }
 .menu a:hover, .menu a:focus-visible, .menu a.active { background:#191919; outline:none; }
+
+@media (max-width:700px) { .masthead-inner { padding:16px 0; } .brand { font-size:26px; } .menu a { padding:10px 14px; font-size:16px; } }
