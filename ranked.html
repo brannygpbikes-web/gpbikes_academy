@@ -71,7 +71,7 @@
       height: 34px;
 
       border: 3px solid;
-      border-radius:3px;
+      border-radius: 18px 3px 3px 18px;
 
       overflow: hidden;
 
@@ -215,7 +215,7 @@
       height: 44px;
       padding: 0 16px;
       border: 1px solid #191919;
-      border-radius:3px;
+      border-radius: 7px;
       outline: none;
       background: #0e0e0e;
       color: #ffffff;
@@ -230,10 +230,10 @@
     .rider-heading{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
     .rider-heading h2{margin:0;font-size:27px}.muted{color:#ffffff}
     .stat-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}
-    .stat-card{background:#0e0e0e;border:1px solid #191919;border-radius:3px;padding:15px;text-align:center}
+    .stat-card{background:#0e0e0e;border:1px solid #191919;border-radius:7px;padding:15px;text-align:center}
     .stat-card strong{display:block;font-size:23px}.stat-card span{display:block;margin-top:5px;color:#ffffff;font-size:11px;text-transform:uppercase}
     .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-    .mini-stat{background:#0e0e0e;border:1px solid #191919;border-radius:3px;padding:12px}.mini-stat span{display:block;color:#ffffff;font-size:11px;text-transform:uppercase;margin-bottom:5px}
+    .mini-stat{background:#0e0e0e;border:1px solid #191919;border-radius:6px;padding:12px}.mini-stat span{display:block;color:#ffffff;font-size:11px;text-transform:uppercase;margin-bottom:5px}
     .stats-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
     .stats-table{width:100%;border-collapse:collapse}.stats-table th,.stats-table td{padding:10px 8px;border-bottom:1px solid #191919;text-align:left;font-size:13px}.stats-table th{color:#ffffff;font-size:11px;text-transform:uppercase}
     .subpanel{margin-top:18px}.subpanel-title{font-weight:bold;margin-bottom:13px}.subpanel-title i{color:#ff0000;margin-right:7px}
@@ -264,8 +264,9 @@
     .rider-link:hover .see-stats, .rider-link:focus-visible .see-stats { opacity:1; }
     .rider-link:hover .rider-name { text-decoration:underline; }
     @media (hover:none) { .see-stats { display:none; } .rider-name { text-decoration:underline; } }
-    .back-button { display:inline-flex; align-items:center; justify-content:center; padding:4px 8px; border:0; background:none; color:#ffffff; font:inherit; font-size:20px; line-height:1; cursor:pointer; }
-    .back-button:hover { opacity:0.8; }
+    .back-button { display:inline-flex; align-items:center; justify-content:center; padding:4px; border:0; border-radius:4px; background:none; color:#ffffff; cursor:pointer; }
+    .back-button:hover { opacity:0.75; }
+    .back-button svg { display:block; width:20px; height:20px; }
   </style>
 </head>
 
@@ -369,7 +370,12 @@
 
     <section id="rider-view" class="panel" hidden>
       <div class="panel-title">
-        <button type="button" id="back" class="back-button" aria-label="Back to leaderboard">&#8592;</button>
+        <button type="button" id="back" class="back-button" aria-label="Back to leaderboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+          </svg>
+        </button>
         <span id="panel-status"></span>
       </div>
       <div id="loading" class="status-message"></div>
