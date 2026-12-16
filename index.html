@@ -34,8 +34,8 @@
     .info-card p { margin:0 0 5px; font-size:14px; line-height:1.5; color:#ddd; }
     .info-card ul { margin:0; padding:0; list-style:none; }
     .info-card li { padding:7px 0; border-top:1px solid #191919; font-size:14px; line-height:1.45; }
-    .info-card a { color:#fff; text-decoration:underline; text-decoration-color:#777; text-underline-offset:3px; }
-    .info-card a:hover { text-decoration-color:#fff; }
+    .info-card a { color:#fff; text-decoration:none; transition:text-decoration-color .15s ease; }
+    .info-card a:hover, .info-card a:focus-visible { text-decoration:underline; text-decoration-color:#aaa; text-underline-offset:3px; }
     .article-wrap { max-width:780px; margin:0 auto; }
     .article { padding:34px 36px 38px; background:#0e0e0e; border-radius:4px; }
     .article h1 { margin:0 0 10px; font-size:clamp(28px, 4.5vw, 40px); line-height:1.15; }
@@ -121,7 +121,7 @@ loadInfo();window.addEventListener("hashchange",route);
 </style>
 <footer class="social-footer" aria-label="Social media">
   <a href="https://www.tiktok.com/@gpbikesacademy" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok"></a>
-  <a class="youtube" href="https://www.youtube.com/@Branny32" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ff0033" alt="YouTube"></a>
+  <a class="youtube" href="https://www.youtube.com/@Branny32" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ffffff" alt="YouTube"></a>
 </footer>
 
 </body>
