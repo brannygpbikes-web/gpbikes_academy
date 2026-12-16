@@ -381,10 +381,10 @@
 
 <script>
 const ELO_URL =
-  "https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/elo_db.json";
+  "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/refs/heads/main/elo_db.json";
 
 const SAFETY_URL =
-  "https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/safety_db.json";
+  "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/refs/heads/main/safety_db.json";
 
 let playerData = [];
 let sortBy = "elo";
@@ -851,7 +851,7 @@ const $=id=>document.getElementById(id);
 const profile=$("profile"),loading=$("loading"),view=$("rider-view");
 const board=document.querySelector(".leaderboard").closest(".panel"),searchBox=document.querySelector(".rider-search");
 let ready=null;
-const BASE="https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/";
+const BASE="https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/refs/heads/main/";
 let data=null,elo={},safety={},history={};
 const esc=v=>{const d=document.createElement("div");d.textContent=String(v??"");return d.innerHTML};
 const n=(v,d=1)=>v==null?"—":Number(v).toFixed(d).replace(/\.0$/,"");
