@@ -1,18 +1,22 @@
 {
   "date": "2026-12-20",
   "time": "19:00",
-  "track": "[Oulton park V1.0] (https://gpb-mods.com/oulton-park-v1-0/)",
-  "bike": "[BSB23 1.1] (https://gpb-mods.com/bsb-23/)",
+  "track": "Oulton park V1.0",
+  "bike": "BSB23 1.1",
   "note": "",
   "rounds": [
     {
       "date": "2026-12-20",
       "time": "19:00",
-      "track": "[Oulton park V1.0] (https://gpb-mods.com/oulton-park-v1-0/)",
-      "bike": "[BSB23 1.1] (https://gpb-mods.com/bsb-23/)",
-      "note": ""
+      "track": "Oulton park V1.0",
+      "bike": "BSB23 1.1",
+      "note": "",
+      "trackLink": "https://gpb-mods.com/oulton-park-v1-0/",
+      "bikeLink": "https://gpb-mods.com/bsb-23/"
     }
   ],
   "bikes": [],
-  "tracks": []
+  "tracks": [],
+  "trackLink": "https://gpb-mods.com/oulton-park-v1-0/",
+  "bikeLink": "https://gpb-mods.com/bsb-23/"
 }
