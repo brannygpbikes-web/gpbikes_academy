@@ -112,10 +112,10 @@ function renderAnnouncements(){
 function renderRound(){
   const d=files.round.data;
   if(!Array.isArray(d.rounds))d.rounds=[];
-  const out=[btn("Add race date",()=>{d.rounds.push({date:"",time:"",track:"",trackLink:"",bike:"",bikeLink:"",note:""});files.round.dirty=true;render()} ,"main")];
+  const out=[btn("Add race date",()=>{d.rounds.push({roundLabel:"",date:"",time:"",track:"",trackLink:"",bike:"",bikeLink:"",note:""});files.round.dirty=true;render()} ,"main")];
   if(!d.rounds.length)out.push(el("p",{textContent:"No race dates added yet."}));
   d.rounds.forEach((r,i)=>{
-    const card=el("article",{},el("h3",{textContent:"Round "+(i+1)}),el("div",{className:"row"},field(r,"date","Date",{type:"date"}),field(r,"time","Start time (UK)",{type:"time"})),
+    const card=el("article",{},el("h3",{textContent:"Race entry"}),field(r,"roundLabel","Round label (optional, e.g. Round 4)"),el("div",{className:"row"},field(r,"date","Date",{type:"date"}),field(r,"time","Start time (UK)",{type:"time"})),
       el("div",{className:"row"},field(r,"track","Track name",{list:"tracks"}),field(r,"trackLink","Track hyperlink (URL)")),
       el("div",{className:"row"},field(r,"bike","Bike name",{list:"bikes"}),field(r,"bikeLink","Bike hyperlink (URL)")),
       field(r,"note","Note (optional)",{tag:"textarea"}),
@@ -166,7 +166,7 @@ async function publish(){
   const f=files[tab];
   if(!$("token").value.trim())return status("Paste your GitHub token first.");
   if(tab==="announcements"&&f.data.announcements.some(a=>!(a.title||"").trim()))return status("Every announcement needs a title.");
-  if(tab==="round"){const d=f.data;if((d.rounds||[]).some(r=>(r.date||r.track||r.bike)&&!(r.date&&r.track)))return status("Every race date needs at least a date and a track.");const upcoming=(d.rounds||[]).filter(r=>r.date&&r.track).sort((a,b)=>a.date.localeCompare(b.date))[0];if(upcoming)Object.assign(d,{date:upcoming.date,time:upcoming.time||"",track:upcoming.track,bike:upcoming.bike||"",trackLink:upcoming.trackLink||"",bikeLink:upcoming.bikeLink||"",note:upcoming.note||""});else Object.assign(d,{date:"",time:"",track:"",bike:"",trackLink:"",bikeLink:"",note:""})}
+  if(tab==="round"){const d=f.data;if((d.rounds||[]).some(r=>(r.date||r.track||r.bike)&&!(r.date&&r.track)))return status("Every race date needs at least a date and a track.");const upcoming=(d.rounds||[]).filter(r=>r.date&&r.track).sort((a,b)=>a.date.localeCompare(b.date))[0];if(upcoming)Object.assign(d,{roundLabel:upcoming.roundLabel||"",date:upcoming.date,time:upcoming.time||"",track:upcoming.track,bike:upcoming.bike||"",trackLink:upcoming.trackLink||"",bikeLink:upcoming.bikeLink||"",note:upcoming.note||""});else Object.assign(d,{date:"",time:"",track:"",bike:"",trackLink:"",bikeLink:"",note:""})}
   busy=true;$("view").inert=true;
   try{
     if(tab==="announcements")for(const item of f.data.announcements)for(let n=0;n<(item.images||[]).length;n++){
@@ -194,9 +194,9 @@ window.addEventListener("beforeunload",e=>{if(Object.values(files).some(f=>f.dir
     }
     files.announcements.data.announcements=files.announcements.data.announcements||[];
     const rd=files.round.data;
-    if(!Array.isArray(rd.rounds))rd.rounds=(rd.date||rd.track||rd.bike)?[{date:rd.date||"",time:rd.time||"",track:rd.track||"",bike:rd.bike||"",note:rd.note||""}]:[];
+    if(!Array.isArray(rd.rounds))rd.rounds=(rd.date||rd.track||rd.bike)?[{roundLabel:rd.roundLabel||"",date:rd.date||"",time:rd.time||"",track:rd.track||"",bike:rd.bike||"",note:rd.note||""}]:[];
     const splitMarkdown=(r,key,linkKey)=>{const m=String(r[key]||"").match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/i);if(m){r[key]=m[1];if(!r[linkKey])r[linkKey]=m[2]}};
-    rd.rounds.forEach(r=>{splitMarkdown(r,"track","trackLink");splitMarkdown(r,"bike","bikeLink");r.trackLink=r.trackLink||"";r.bikeLink=r.bikeLink||""});
+    rd.rounds.forEach(r=>{r.roundLabel=r.roundLabel||"";splitMarkdown(r,"track","trackLink");splitMarkdown(r,"bike","bikeLink");r.trackLink=r.trackLink||"";r.bikeLink=r.bikeLink||""});
     try{
       const r=await fetch(RAW+"ranked_today.json?t="+Date.now(),{cache:"no-store"});
       const lib=r.ok?(await r.json()).library||{}:{};
