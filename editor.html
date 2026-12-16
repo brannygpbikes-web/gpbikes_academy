@@ -209,5 +209,18 @@ window.addEventListener("beforeunload",e=>{if(Object.values(files).some(f=>f.dir
   }catch(e){status("Could not load the files. Reload to try again. "+e.message)}
 })();
 </script>
+
+<style>
+.social-footer{display:flex;justify-content:center;align-items:center;gap:22px;padding:28px 16px 30px;margin-top:36px;background:transparent}
+.social-footer a{display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;opacity:.78;transition:opacity .18s ease,transform .18s ease}
+.social-footer a:hover{opacity:1;transform:translateY(-2px)}
+.social-footer img{display:block;width:25px;height:25px;object-fit:contain}
+.social-footer .youtube img{width:29px;height:22px}
+</style>
+<footer class="social-footer" aria-label="Social media">
+  <a href="https://www.tiktok.com/@gpbikesacademy" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok"></a>
+  <a class="youtube" href="https://www.youtube.com/@Branny32" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ff0033" alt="YouTube"></a>
+</footer>
+
 </body>
 </html>

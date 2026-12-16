@@ -66,7 +66,7 @@
   </section>
 </div></main>
 <script>
-const BASE="https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/";
+const BASE="https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/";
 let data=null,elo={},safety={},history={};
 const esc=v=>{const d=document.createElement("div");d.textContent=String(v??"");return d.innerHTML};
 const n=(v,d=1)=>v==null?"—":Number(v).toFixed(d).replace(/\.0$/,"");
@@ -103,4 +103,17 @@ function draw(name,current){
  if(h.length<2){box.innerHTML=`<div class="chart-empty">Current Elo: ${current??"—"}<br>Elo history will appear here as future races are recorded.</div>`;return}
  let c=document.createElement("canvas");c.id="elo-canvas";box.innerHTML="";box.appendChild(c);let d=window.devicePixelRatio||1,w=box.clientWidth,H=box.clientHeight;c.width=w*d;c.height=H*d;let x=c.getContext("2d");x.scale(d,d);let vs=h.map(z=>Number(z.elo)),mn=Math.min(...vs),mx=Math.max(...vs),pd=Math.max(10,(mx-mn)*.2);mn-=pd;mx+=pd;let L=48,R=15,T=15,B=35,W=w-L-R,HH=H-T-B;x.font="11px Arial";x.fillStyle="#ffffff";x.strokeStyle="#191919";for(let i=0;i<5;i++){let y=T+HH*i/4,v=mx-(mx-mn)*i/4;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.fillText(Math.round(v),5,y+4)}let pts=h.map((z,i)=>({x:L+W*i/(h.length-1),y:T+(mx-Number(z.elo))/(mx-mn)*HH}));x.strokeStyle="#ff0000";x.lineWidth=3;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y));x.stroke();x.fillStyle="#ffffff";pts.forEach(p=>{x.beginPath();x.arc(p.x,p.y,4,0,Math.PI*2);x.fill()})
 }
-</script></body></html>
+</script>
+<style>
+.social-footer{display:flex;justify-content:center;align-items:center;gap:22px;padding:28px 16px 30px;margin-top:36px;background:transparent}
+.social-footer a{display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;opacity:.78;transition:opacity .18s ease,transform .18s ease}
+.social-footer a:hover{opacity:1;transform:translateY(-2px)}
+.social-footer img{display:block;width:25px;height:25px;object-fit:contain}
+.social-footer .youtube img{width:29px;height:22px}
+</style>
+<footer class="social-footer" aria-label="Social media">
+  <a href="https://www.tiktok.com/@gpbikesacademy" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok"></a>
+  <a class="youtube" href="https://www.youtube.com/@Branny32" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ff0033" alt="YouTube"></a>
+</footer>
+
+</body></html>

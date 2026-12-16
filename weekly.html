@@ -48,5 +48,18 @@ async function loadChampionship(){const box=document.getElementById("championshi
 loadChampionship();
 (async()=>{const box=document.getElementById("standings");try{const res=await fetch(DATA_BASE+"weekly.json?v="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("load");const list=(await res.json()).standings||[];if(!list.length){box.textContent="No standings yet.";return}box.style.setProperty("--rows",Math.ceil(list.length/2));box.replaceChildren(...list.map(r=>{const row=document.createElement("div");row.className="standing";const make=(cls,text)=>{const d=document.createElement("div");d.className=cls;d.textContent=text;return d};const info=make("standing-info","");info.append(make("standing-name",r.name),make("standing-pts",r.pts+" PTS"));row.append(make("standing-pos",r.pos),info);return row}))}catch(e){box.textContent="Standings could not be loaded."}})();
 </script>
+
+<style>
+.social-footer{display:flex;justify-content:center;align-items:center;gap:22px;padding:28px 16px 30px;margin-top:36px;background:transparent}
+.social-footer a{display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;opacity:.78;transition:opacity .18s ease,transform .18s ease}
+.social-footer a:hover{opacity:1;transform:translateY(-2px)}
+.social-footer img{display:block;width:25px;height:25px;object-fit:contain}
+.social-footer .youtube img{width:29px;height:22px}
+</style>
+<footer class="social-footer" aria-label="Social media">
+  <a href="https://www.tiktok.com/@gpbikesacademy" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok"></a>
+  <a class="youtube" href="https://www.youtube.com/@Branny32" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ff0033" alt="YouTube"></a>
+</footer>
+
 </body>
 </html>

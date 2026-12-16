@@ -83,8 +83,8 @@
     .download-item .download-card { border-bottom: 0; padding-bottom: 8px; }
     .download-item .setup-toggle { border-top: 0; background: #0e0e0e; }
     /* Drop down arrow drawn in CSS */
-    .setup-toggle .setup-arrow { display:inline-block; flex:0 0 9px; width:9px; height:9px; margin-right:4px; border:solid #ddd; border-width:0 2px 2px 0; transform:rotate(45deg); transition:transform .18s ease; }
-    .setup-toggle.open .setup-arrow { transform:rotate(225deg); border-color:#ddd; }
+    .setup-toggle .setup-arrow { width: 9px; height: 9px; margin-right: 4px; border: solid #ffffff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .setup-toggle.open .setup-arrow { border-color: #ff0000; }
   </style>
 
 </head>
@@ -138,7 +138,7 @@
 
 <script>
 const DOWNLOADS_URL =
-  "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/downloads.json";
+  "https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/downloads.json";
 
 async function loadDownloads() {
   const container = document.getElementById("downloads");
@@ -338,6 +338,19 @@ function safeURL(value) {
 
 loadDownloads();
 </script>
+
+
+<style>
+.social-footer{display:flex;justify-content:center;align-items:center;gap:22px;padding:28px 16px 30px;margin-top:36px;background:transparent}
+.social-footer a{display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;opacity:.78;transition:opacity .18s ease,transform .18s ease}
+.social-footer a:hover{opacity:1;transform:translateY(-2px)}
+.social-footer img{display:block;width:25px;height:25px;object-fit:contain}
+.social-footer .youtube img{width:29px;height:22px}
+</style>
+<footer class="social-footer" aria-label="Social media">
+  <a href="https://www.tiktok.com/@gpbikesacademy" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok"></a>
+  <a class="youtube" href="https://www.youtube.com/@Branny32" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ff0033" alt="YouTube"></a>
+</footer>
 
 </body>
 </html>
