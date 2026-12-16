@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Championship - GP Bikes Academy</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .standings { display:grid; grid-auto-flow:column; grid-template-rows:repeat(var(--rows, 18), auto); grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px 24px; }
+    .standing { display:flex; align-items:stretch; min-height:44px; background:#0e0e0e; border-radius:4px; overflow:hidden; }
+    .standing-pos { display:flex; align-items:center; justify-content:center; width:56px; flex-shrink:0; background:#191919; font-weight:bold; }
+    .standing.top .standing-pos { background:#ff0000; }
+    .standing-name { flex:1; min-width:0; display:flex; align-items:center; padding:0 14px; font-weight:bold; text-transform:uppercase; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .standing-pts { display:flex; align-items:center; padding:0 14px; font-weight:bold; white-space:nowrap; }
+    @media (max-width:900px) { .standings { grid-auto-flow:row; grid-template-rows:none; grid-template-columns:1fr; } }
+  </style>
+</head>
+
+<body>
+
+<nav class="sidebar">
+
+  <a href="./index.html">
+    <span>Home</span>
+  </a>
+
+  <a href="./ranked.html">
+    <span>Ranked</span>
+  </a>
+
+  <a href="./weekly.html" class="active">
+    <span>Weekly Championship</span>
+  </a>
+
+  <a href="./announcements.html">
+    <span>Announcements</span>
+  </a>
+
+  <a href="./downloads.html">
+    <span>Downloads</span>
+  </a>
+
+  <div class="sidebar-divider"></div>
+
+  <a href="https://discord.gg/NGwKCQ96m8"
+     target="_blank"
+     rel="noopener noreferrer">
+    <span>Join the Discord</span>
+  </a>
+
+</nav>
+
+<main class="page">
+  <div class="page-content">
+    <div class="page-title">
+      <div>
+        <h1>Weekly Championship</h1>
+      </div>
+    </div>
+
+    <div id="standings" class="standings">
+      <div class="status-message">Loading standings...</div>
+    </div>
+
+    <script>
+    const WEEKLY_URL = "https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/weekly.json";
+
+    (async () => {
+      const box = document.getElementById("standings");
+      try {
+        const res = await fetch(WEEKLY_URL + "?v=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const list = (await res.json()).standings || [];
+        if (!list.length) { box.textContent = "No standings yet."; return; }
+        box.style.setProperty("--rows", Math.ceil(list.length / 2));
+        box.replaceChildren(...list.map((r, i) => {
+          const row = document.createElement("div");
+          row.className = "standing" + (parseInt(r.pos, 10) <= 3 ? " top" : "");
+          for (const [cls, text] of [["standing-pos", r.pos], ["standing-name", r.name], ["standing-pts", r.pts + " PTS"]]) {
+            const cell = document.createElement("div");
+            cell.className = cls;
+            cell.textContent = text;
+            row.appendChild(cell);
+          }
+          return row;
+        }));
+      } catch (e) {
+        box.textContent = "Standings could not be loaded.";
+      }
+    })();
+    </script>
+  </div>
+</main>
+</body>
+</html>

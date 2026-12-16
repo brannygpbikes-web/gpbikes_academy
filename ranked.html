@@ -1,123 +1,929 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GP Bikes Academy Ranked | Leaderboard</title>
-    
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>GP Bikes Academy Ranked</title>
+  <link rel="stylesheet" href="./style.css">
+
+  <style>
+    /* LEADERBOARD COLUMNS */
+    .player {
+      grid-template-columns:
+        60px
+        minmax(170px, 1fr)
+        95px
+        145px
+        80px
+        80px
+        90px;
+    }
+
+    /* SORT BUTTONS */
+    .sort-button {
+      border: 0;
+      padding: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sort-button:hover,
+    .sort-button.active {
+      color: #ffffff;
+    }
+
+    .sort-button i {
+      font-size: 9px;
+      color: #ffffff;
+    }
+
+    .sort-button.active i {
+      color: #ff0000;
+    }
+
+    /* EXTRA STATS */
+    .races {
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .podiums {
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    /* ==============================
+       SAFETY RATING
+       ============================== */
+
+    .safety-rating {
+      display: inline-flex;
+      align-items: stretch;
+
+      height: 34px;
+
+      border: 3px solid;
+      border-radius: 18px 3px 3px 18px;
+
+      overflow: hidden;
+
+      background: #2d2d2d;
+
+      font-weight: bold;
+    }
+
+    .safety-grade {
+      width: 40px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 18px;
+
+      border-right: 3px solid;
+    }
+
+    .safety-score {
+      min-width: 55px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 0 9px;
+
+      color: #ffffff;
+
+      font-size: 14px;
+    }
+
+    /* S */
+    .safety-s {
+      border-color: #008c2a;
+    }
+
+    .safety-s .safety-grade {
+      color: #008c2a;
+      border-color: #008c2a;
+    }
+
+    /* A */
+    .safety-a {
+      border-color: #00e52b;
+    }
+
+    .safety-a .safety-grade {
+      color: #00e52b;
+      border-color: #00e52b;
+    }
+
+    /* B */
+    .safety-b {
+      border-color: #a7e600;
+    }
+
+    .safety-b .safety-grade {
+      color: #a7e600;
+      border-color: #a7e600;
+    }
+
+    /* C */
+    .safety-c {
+      border-color: #ffd21c;
+    }
+
+    .safety-c .safety-grade {
+      color: #ffd21c;
+      border-color: #ffd21c;
+    }
+
+    /* D */
+    .safety-d {
+      border-color: #ff851b;
+    }
+
+    .safety-d .safety-grade {
+      color: #ff851b;
+      border-color: #ff851b;
+    }
+
+    /* E */
+    .safety-e {
+      border-color: #ef3340;
+    }
+
+    .safety-e .safety-grade {
+      color: #ef3340;
+      border-color: #ef3340;
+    }
+
+    /* No safety data */
+    .safety-none {
+      border-color: #666b74;
+    }
+
+    .safety-none .safety-grade {
+      color: #8b929d;
+      border-color: #666b74;
+    }
+
+    /* MOBILE */
+    @media (max-width: 800px) {
+      .leaderboard {
+        overflow-x: auto;
+      }
+
+      .player {
+        width: 780px;
+
+        grid-template-columns:
+          50px
+          170px
+          80px
+          135px
+          70px
+          70px
+          80px;
+      }
+    }
+
+    /* RIDER SEARCH */
+    .rider-search {
+      position: relative;
+      margin: 0 0 18px;
+      max-width: 520px;
+    }
+    .rider-search i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #ffffff;
+      pointer-events: none;
+    }
+    .rider-search input {
+      width: 100%;
+      height: 44px;
+      padding: 0 16px;
+      border: 1px solid #191919;
+      border-radius: 7px;
+      outline: none;
+      background: #0e0e0e;
+      color: #ffffff;
+      font: inherit;
+    }
+    .rider-search input:focus { border-color: #ff0000; }
+
+
+
+    /* RIDER STATS */
+    .stats-hidden{display:none}
+    .rider-heading{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+    .rider-heading h2{margin:0;font-size:27px}.muted{color:#ffffff}
+    .stat-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}
+    .stat-card{background:#0e0e0e;border:1px solid #191919;border-radius:7px;padding:15px;text-align:center}
+    .stat-card strong{display:block;font-size:23px}.stat-card span{display:block;margin-top:5px;color:#ffffff;font-size:11px;text-transform:uppercase}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .mini-stat{background:#0e0e0e;border:1px solid #191919;border-radius:6px;padding:12px}.mini-stat span{display:block;color:#ffffff;font-size:11px;text-transform:uppercase;margin-bottom:5px}
+    .stats-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+    .stats-table{width:100%;border-collapse:collapse}.stats-table th,.stats-table td{padding:10px 8px;border-bottom:1px solid #191919;text-align:left;font-size:13px}.stats-table th{color:#ffffff;font-size:11px;text-transform:uppercase}
+    .subpanel{margin-top:18px}.subpanel-title{font-weight:bold;margin-bottom:13px}.subpanel-title i{color:#ff0000;margin-right:7px}
+    .race-row{display:grid;grid-template-columns:100px 1.5fr 1.2fr 65px 65px 70px;gap:8px;padding:10px 7px;border-bottom:1px solid #191919;font-size:13px;align-items:center}.race-row.header{color:#ffffff;font-size:11px;text-transform:uppercase;font-weight:bold}
+    .chartbox{height:260px;position:relative}.chart-empty{height:100%;display:flex;align-items:center;justify-content:center;color:#ffffff;text-align:center}
+    #elo-canvas{width:100%;height:100%}
+    @media(max-width:900px){.stat-cards{grid-template-columns:repeat(3,1fr)}.stats-grid{grid-template-columns:repeat(2,1fr)}.stats-columns{grid-template-columns:1fr}}
+    @media(max-width:700px){.stat-cards{grid-template-columns:repeat(2,1fr)}.race-row{grid-template-columns:90px 1fr 65px}.race-row>*:nth-child(3),.race-row>*:nth-child(5),.race-row>*:nth-child(6){display:none}}
+
+    /* Rider stats panel spacing fix */
+    #profile { padding: 22px 24px 26px; }
+    #loading { padding: 24px; }
+    .rider-heading { margin-bottom: 4px; }
+    .subpanel { padding-top: 4px; }
+    .stats-columns .subpanel { min-width: 0; }
+    .stats-table th:first-child,
+    .stats-table td:first-child { padding-left: 4px; }
+    .stats-table th:last-child,
+    .stats-table td:last-child { padding-right: 4px; }
+    @media(max-width:700px) {
+      #profile { padding: 16px 14px 20px; }
+    }
+    /* Safety score - colour coded by grade */
+    .stat-card, .mini-stat { background:#0e0e0e; border-color:#191919; }
+    .rider-link { display:flex; align-items:center; gap:10px; max-width:100%; padding:0; border:0; background:none; color:inherit; font:inherit; cursor:pointer; text-align:left; }
+    .rider-name { overflow:hidden; text-overflow:ellipsis; }
+    .see-stats { flex-shrink:0; color:#ff0000; font-size:11px; opacity:0; }
+    .rider-link:hover .see-stats, .rider-link:focus-visible .see-stats { opacity:1; }
+    .rider-link:hover .rider-name { text-decoration:underline; }
+    @media (hover:none) { .see-stats { display:none; } .rider-name { text-decoration:underline; } }
+    .back-button { border:1px solid #ff0000; border-radius:4px; padding:7px 12px; background:#0e0e0e; color:#ffffff; font:inherit; font-size:12px; font-weight:bold; cursor:pointer; }
+  </style>
 </head>
+
 <body>
 
-  <header class="topbar">
-    <div class="brand">GP Bikes Academy Ranked</div>
-  </header>
 
-  <nav class="sidebar">
-    <a href="index.html"><i class="fas fa-house"></i><span class="label">Home</span></a>
-    <a href="ranked.html" class="active"><i class="fas fa-trophy"></i><span class="label">Ranked</span></a>
-    <a href="https://discord.gg/YOUR-INVITE-CODE" target="_blank" rel="noopener noreferrer">
-      <i class="fab fa-discord"></i><span class="label">Discord</span>
-    </a>
-  </nav>
+<nav class="sidebar">
 
-  <main class="page">
+  <a href="./index.html">
+    <span>Home</span>
+  </a>
+
+  <a href="./ranked.html" class="active">
+    <span>Ranked</span>
+  </a>
+
+  <a href="./weekly.html">
+    <span>Weekly Championship</span>
+  </a>
+
+  <a href="./announcements.html">
+    <span>Announcements</span>
+  </a>
+
+  <a href="./downloads.html">
+    <span>Downloads</span>
+  </a>
+
+  <div class="sidebar-divider"></div>
+
+  <a href="https://discord.gg/NGwKCQ96m8"
+     target="_blank"
+     rel="noopener noreferrer">
+    <span>Join the Discord</span>
+  </a>
+
+</nav>
+
+<main class="page">
+
+  <div class="page-content">
+
     <div class="page-title">
-      <h2>Ranked Leaderboard</h2>
-      <p>Current official standings and Elo ratings.</p>
-    </div>
 
-    <div class="container">
-      <div class="leaderboard">
-        <!-- Table Headings -->
-        <div class="player headers">
-            <div>N°</div>
-            <div>Player</div>
-            <div>Elo</div>
-            <div>Wins</div>
-        </div>
-
-        <!-- Players populated by Script -->
-        <div id="players">
-            <!-- Fallback Static Data -->
-            <div class="player">
-                <div class="rank">1</div>
-                <div class="name">branny</div>
-                <div class="elo">1021</div>
-                <div class="wins">2</div>
-            </div>
-            <div class="player">
-                <div class="rank">2</div>
-                <div class="name">Scorlog</div>
-                <div class="elo">1001</div>
-                <div class="wins">—</div>
-            </div>
-            <div class="player">
-                <div class="rank">3</div>
-                <div class="name">Shai3ackHurts</div>
-                <div class="elo">995</div>
-                <div class="wins">1</div>
-            </div>
-            <div class="player">
-                <div class="rank">4</div>
-                <div class="name">MIRICI</div>
-                <div class="elo">983</div>
-                <div class="wins">0</div>
-            </div>
-        </div>
+      <div>
+        <h1>Ranked</h1>
       </div>
+
     </div>
-  </main>
 
-  <script>
-    async function loadPlayers() {
-        const container = document.getElementById("players");
+    <div class="rider-search">
+      <input id="rider-search" type="search" placeholder="Search your in-game name..." autocomplete="off">
+    </div>
 
-        try {
-            const response = await fetch("elo_db.json");
-            if (!response.ok) throw new Error("Could not load elo_db.json");
+    <section class="panel">
 
-            const data = await response.json();
+      <div class="panel-title">
 
-            const players = Object.entries(data).map(([name, stats]) => ({
-                name: name,
-                elo: stats.elo ?? 0,
-                wins: stats.wins
-            }));
+        <div>
+          Leaderboard
+        </div>
 
-            players.sort((a, b) => b.elo - a.elo);
-            container.innerHTML = "";
+      </div>
 
-            players.forEach((player, index) => {
-                const row = document.createElement("div");
-                row.className = "player";
+      <div class="leaderboard">
 
-                const wins = player.wins !== undefined ? player.wins : "—";
+        <div class="player leaderboard-header">
 
-                row.innerHTML = `
-                    <div class="rank">${index + 1}</div>
-                    <div class="name">${escapeHTML(player.name)}</div>
-                    <div class="elo">${player.elo}</div>
-                    <div class="wins">${wins}</div>
-                `;
-                container.appendChild(row);
-            });
+          <div>Rank</div>
 
-        } catch (error) {
-            console.warn("Using static fallback HTML:", error.message);
+          <div>
+            <button class="sort-button" data-sort="name">
+              Player
+            </button>
+          </div>
+
+          <div>
+            <button class="sort-button active" data-sort="elo">
+              Elo
+            </button>
+          </div>
+
+          <div>
+            <button class="sort-button" data-sort="safety">
+              Safety
+            </button>
+          </div>
+
+          <div>
+            <button class="sort-button" data-sort="wins">
+              Wins
+            </button>
+          </div>
+
+          <div>
+            <button class="sort-button" data-sort="races">
+              Races
+            </button>
+          </div>
+
+          <div>
+            <button class="sort-button" data-sort="podiums">
+              Podiums
+            </button>
+          </div>
+
+        </div>
+
+        <div id="players">
+
+          <div class="status-message">
+            Loading rankings...
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section id="rider-view" class="panel" hidden>
+      <div class="panel-title">
+        <button type="button" id="back" class="back-button">Back to leaderboard</button>
+        <span id="panel-status"></span>
+      </div>
+      <div id="loading" class="status-message"></div>
+      <div id="profile" class="stats-hidden"></div>
+    </section>
+
+  </div>
+
+</main>
+
+<script>
+const ELO_URL =
+  "https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/elo_db.json";
+
+const SAFETY_URL =
+  "https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/safety_db.json";
+
+let playerData = [];
+let sortBy = "elo";
+let sortDirection = "desc";
+
+
+/* Grades come directly from safety_db.json, not website thresholds. */
+function getSafetyGrade(safetyStats) {
+  const grade = String(safetyStats?.grade ?? "").trim().toUpperCase();
+  return /^[SABCDE]$/.test(grade) ? grade : null;
+}
+
+
+/* LOAD DATABASES */
+
+async function loadPlayers() {
+  const container =
+    document.getElementById("players");
+
+  try {
+    const cacheBuster =
+      "?v=" + Date.now();
+
+    const [eloResponse, safetyResponse] =
+      await Promise.all([
+        fetch(ELO_URL + cacheBuster, {
+          cache: "no-store"
+        }),
+
+        fetch(SAFETY_URL + cacheBuster, {
+          cache: "no-store"
+        })
+      ]);
+
+    if (!eloResponse.ok) {
+      throw new Error(
+        "Elo database HTTP " +
+        eloResponse.status
+      );
+    }
+
+    if (!safetyResponse.ok) {
+      throw new Error(
+        "Safety database HTTP " +
+        safetyResponse.status
+      );
+    }
+
+    const eloData =
+      await eloResponse.json();
+
+    const safetyData =
+      await safetyResponse.json();
+
+
+    playerData =
+      Object.entries(eloData).map(
+        ([name, stats]) => {
+
+          const safetyKey = Object.keys(safetyData).find(
+            key => key.toLowerCase() === name.toLowerCase()
+          );
+          const safetyStats = safetyKey ? safetyData[safetyKey] : null;
+
+          const hasSafety =
+            safetyStats !== null && typeof safetyStats === "object"
+            && safetyStats.safety !== undefined;
+
+          return {
+            name: name,
+
+            elo:
+              Number(stats.elo) || 0,
+
+            wins:
+              Number(stats.wins) || 0,
+
+            races:
+              Number(stats.races) || 0,
+
+            podiums:
+              Number(stats.podiums) || 0,
+
+            safety:
+              hasSafety && Number.isFinite(Number(safetyStats.safety))
+                ? Number(safetyStats.safety)
+                : null,
+            safetyGrade: hasSafety ? getSafetyGrade(safetyStats) : null
+          };
         }
+      );
+
+    sortAndRender();
+
+  } catch (error) {
+    console.error(
+      "Leaderboard error:",
+      error
+    );
+
+    container.innerHTML = `
+      <div class="status-message error-message">
+
+
+        <strong>
+          Rankings could not be loaded.
+        </strong>
+
+        <small>
+          ${escapeHTML(error.message)}
+        </small>
+
+      </div>
+    `;
+  }
+}
+
+
+/* SORT */
+
+function sortAndRender() {
+
+  playerData.sort((a, b) => {
+
+    if (sortBy === "name") {
+
+      const result =
+        a.name.localeCompare(
+          b.name,
+          undefined,
+          {
+            sensitivity: "base"
+          }
+        );
+
+      return sortDirection === "asc"
+        ? result
+        : -result;
     }
 
-    function escapeHTML(text) {
-        const div = document.createElement("div");
-        div.textContent = text;
-        return div.innerHTML;
+
+    /*
+      Players with no safety rating
+      always go below rated players
+      when sorting Safety.
+    */
+
+    if (sortBy === "safety") {
+
+      if (
+        a.safety === null &&
+        b.safety !== null
+      ) {
+        return 1;
+      }
+
+      if (
+        b.safety === null &&
+        a.safety !== null
+      ) {
+        return -1;
+      }
+
+      if (
+        a.safety === null &&
+        b.safety === null
+      ) {
+        return b.elo - a.elo;
+      }
     }
 
-    loadPlayers();
-  </script>
+
+    const aValue =
+      Number(a[sortBy]) || 0;
+
+    const bValue =
+      Number(b[sortBy]) || 0;
+
+
+    if (aValue === bValue) {
+
+      if (
+        sortBy !== "elo" &&
+        a.elo !== b.elo
+      ) {
+        return b.elo - a.elo;
+      }
+
+      return a.name.localeCompare(
+        b.name
+      );
+    }
+
+
+    return sortDirection === "desc"
+      ? bValue - aValue
+      : aValue - bValue;
+  });
+
+
+  renderPlayers();
+  updateSortDisplay();
+}
+
+
+/* RENDER */
+
+function renderPlayers() {
+
+  const container =
+    document.getElementById("players");
+
+  container.innerHTML = "";
+
+
+  if (playerData.length === 0) {
+
+    container.innerHTML = `
+      <div class="status-message">
+        No ranked players yet.
+      </div>
+    `;
+
+    return;
+  }
+
+
+  const query =
+    (document.getElementById("rider-search")?.value || "")
+      .trim()
+      .toLowerCase();
+
+  const visiblePlayers =
+    query
+      ? playerData.filter(player =>
+          player.name.toLowerCase().includes(query)
+        )
+      : playerData;
+
+  if (visiblePlayers.length === 0) {
+    container.innerHTML = `
+      <div class="status-message">
+        No matching rider found.
+      </div>
+    `;
+    return;
+  }
+
+  visiblePlayers.forEach(
+    (player) => {
+
+      const index = playerData.indexOf(player);
+
+      const row =
+        document.createElement("div");
+
+      row.className =
+        "player";
+
+
+      let rankClass = "";
+
+      if (index === 0) {
+        rankClass = "rank-gold";
+      }
+
+      if (index === 1) {
+        rankClass = "rank-silver";
+      }
+
+      if (index === 2) {
+        rankClass = "rank-bronze";
+      }
+
+
+      let safetyHTML;
+
+
+      if (player.safety === null) {
+
+        safetyHTML = `
+          <div class="safety-rating safety-none">
+
+            <div class="safety-grade">
+              —
+            </div>
+
+            <div class="safety-score">
+              N/A
+            </div>
+
+          </div>
+        `;
+
+      } else {
+
+        const grade = player.safetyGrade;
+
+        safetyHTML = `
+          <div class="safety-rating safety-${grade ? grade.toLowerCase() : "none"}">
+
+            <div class="safety-grade">
+              ${grade ?? "—"}
+            </div>
+
+            <div class="safety-score">
+              ${player.safety}
+            </div>
+
+          </div>
+        `;
+      }
+
+
+      row.innerHTML = `
+
+        <div class="rank ${rankClass}">
+          ${index + 1}
+        </div>
+
+        <div class="player-name">
+          <button type="button" class="rider-link">
+            <span class="rider-name">${escapeHTML(player.name)}</span>
+            <span class="see-stats">See stats</span>
+          </button>
+        </div>
+
+        <div class="elo">
+          ${player.elo}
+        </div>
+
+        <div>
+          ${safetyHTML}
+        </div>
+
+        <div class="wins">
+          ${player.wins}
+        </div>
+
+        <div class="races">
+          ${player.races}
+        </div>
+
+        <div class="podiums">
+          ${player.podiums}
+        </div>
+
+      `;
+
+
+      row.querySelector(".rider-link").addEventListener("click", () => {
+        location.hash = "rider=" + encodeURIComponent(player.name);
+      });
+
+      container.appendChild(row);
+    }
+  );
+}
+
+
+/* SORT BUTTONS */
+
+document
+  .querySelectorAll(".sort-button")
+  .forEach(button => {
+
+    button.addEventListener(
+      "click",
+      () => {
+
+        const selected =
+          button.dataset.sort;
+
+
+        if (selected === sortBy) {
+
+          sortDirection =
+            sortDirection === "desc"
+              ? "asc"
+              : "desc";
+
+        } else {
+
+          sortBy =
+            selected;
+
+          sortDirection =
+            selected === "name"
+              ? "asc"
+              : "desc";
+        }
+
+
+        sortAndRender();
+      }
+    );
+
+  });
+
+
+/* SORT DISPLAY */
+
+function updateSortDisplay() {
+
+  document
+    .querySelectorAll(".sort-button")
+    .forEach(button => {
+
+      
+
+      button.classList.remove(
+        "active"
+      );
+
+      
+
+
+      if (
+        button.dataset.sort ===
+        sortBy
+      ) {
+
+        button.classList.add(
+          "active"
+        );
+
+        
+      }
+
+    });
+}
+
+
+/* SAFE PLAYER NAMES */
+
+function escapeHTML(value) {
+
+  const div =
+    document.createElement("div");
+
+  div.textContent =
+    String(value ?? "");
+
+  return div.innerHTML;
+}
+
+
+/* RIDER SEARCH */
+
+document
+  .getElementById("rider-search")
+  .addEventListener("input", renderPlayers);
+
+
+/* START */
+
+loadPlayers();
+</script>
+
+<script>
+/* RIDER STATS */
+(()=>{
+const $=id=>document.getElementById(id);
+const profile=$("profile"),loading=$("loading"),view=$("rider-view");
+const board=document.querySelector(".leaderboard").closest(".panel"),searchBox=document.querySelector(".rider-search");
+let ready=null;
+const BASE="https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/";
+let data=null,elo={},safety={},history={};
+const esc=v=>{const d=document.createElement("div");d.textContent=String(v??"");return d.innerHTML};
+const n=(v,d=1)=>v==null?"—":Number(v).toFixed(d).replace(/\.0$/,"");
+const pos=v=>v==null?"—":v+({1:"st",2:"nd",3:"rd"}[v]||"th");
+const lap=v=>{if(v==null)return"—";let m=Math.floor(v/60),s=v-m*60;return m?m+":"+s.toFixed(3).padStart(6,"0"):s.toFixed(3)+"s"};
+function safetyBadge(v, suppliedGrade){
+  if(v==null)return "—";
+  const g=String(suppliedGrade??"").trim().toUpperCase();
+  return `${esc(v)}${/^[SABCDE]$/.test(g)?" "+g:""}`;
+}
+function find(obj,name){if(!obj)return null;if(obj[name]!=null)return obj[name];const k=Object.keys(obj).find(k=>k.toLowerCase()===name.toLowerCase());return k?obj[k]:null}
+async function j(name,opt=false){try{const r=await fetch(BASE+name+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error(name);return await r.json()}catch(e){if(opt)return{};throw e}}
+const load=()=>ready||(ready=Promise.all([j("race_analytics.json"),j("elo_db.json",true),j("safety_db.json",true),j("elo_history.json",true)]).then(a=>{[data,elo,safety,history]=a}).catch(e=>{ready=null;throw e}));
+const current=()=>{const m=location.hash.match(/^#rider=(.+)$/);try{return m?decodeURIComponent(m[1]):null}catch(e){return null}};
+async function route(){
+  const name=current();
+  view.hidden=!name;board.hidden=searchBox.hidden=!!name;
+  if(!name)return;
+  window.scrollTo(0,0);
+  profile.classList.add("stats-hidden");loading.classList.remove("stats-hidden");
+  loading.textContent="Loading stats...";$("panel-status").textContent="";
+  try{await load()}catch(e){loading.textContent="race_analytics.json could not be loaded.";return}
+  if(current()!==name)return;
+  const rider=data.riders.find(x=>x.name.toLowerCase()===name.toLowerCase());
+  if(!rider){loading.textContent="No race stats recorded for "+name+" yet.";return}
+  show(rider.guid);
+}
+$("back").addEventListener("click",()=>{location.hash=""});
+window.addEventListener("hashchange",route);
+route();
+function show(g){
+ let r=data.riders.find(x=>x.guid===g);if(!r)return;
+ let e=find(elo,r.name),s=find(safety,r.name),ev=typeof e==="object"?e.elo:e,sv=typeof s==="object"?(s.safety??s.rating??s.score):s;
+ let races=(data.races||[]).map(z=>{let rr=(z.riders||[]).find(y=>y.guid===g);return rr?{...rr,track:z.track,date:z.date}:null}).filter(Boolean).sort((a,b)=>new Date(b.date)-new Date(a.date));
+ let tracks=Object.entries(r.tracks||{}).sort((a,b)=>b[1].races-a[1].races),bikes=Object.entries(r.bikes||{}).sort((a,b)=>b[1].races-a[1].races);
+ profile.innerHTML=`<div class="rider-heading"><div><h2>${esc(r.name)}</h2><div class="muted">GP Bikes Academy rider profile</div></div></div>
+ <div class="stat-cards"><div class="stat-card"><strong>${ev??"—"}</strong><span>Elo</span></div><div class="stat-card"><strong>${safetyBadge(sv,typeof s==="object"?s?.grade:null)}</strong><span>Safety</span></div><div class="stat-card"><strong>${r.races}</strong><span>Races</span></div><div class="stat-card"><strong>${r.wins}</strong><span>Wins</span></div><div class="stat-card"><strong>${r.podiums}</strong><span>Podiums</span></div><div class="stat-card"><strong>${n(r.win_rate)}%</strong><span>Win rate</span></div></div>
+ <div class="subpanel"><div class="subpanel-title">Elo History</div><div id="chart" class="chartbox"></div></div>
+ <div class="subpanel"><div class="subpanel-title">Performance</div><div class="stats-grid">${mini("Podium rate",n(r.podium_rate)+"%")}${mini("Average finish",n(r.average_finish,2))}${mini("Average start",n(r.average_start,2))}${mini("Avg positions gained",n(r.average_positions_gained,2))}</div></div>
+ <div class="subpanel"><div class="subpanel-title">Safety & Contacts</div><div class="stats-grid">${mini("Total contacts",r.contacts)}${mini("Contacts / race",n(r.contacts_per_race,2))}${mini("Clean races",r.clean_races)}${mini("Clean race %",n(r.clean_race_percent)+"%")}${mini("Worst severity",n(r.worst_contact_severity,2))}</div></div>
+ <div class="stats-columns"><div class="subpanel"><div class="subpanel-title">Track Performance</div><table class="stats-table"><tr><th>Track</th><th>Races</th><th>Wins</th><th>Avg</th></tr>${tracks.map(([k,x])=>`<tr><td>${esc(k)}</td><td>${x.races}</td><td>${x.wins}</td><td>${n(x.average_finish,2)}</td></tr>`).join("")}</table></div>
+ <div class="subpanel"><div class="subpanel-title">Bike Performance</div><table class="stats-table"><tr><th>Bike</th><th>Races</th><th>Wins</th><th>Podiums</th></tr>${bikes.map(([k,x])=>`<tr><td>${esc(k)}</td><td>${x.races}</td><td>${x.wins}</td><td>${x.podiums}</td></tr>`).join("")}</table></div></div>
+ <div class="subpanel"><div class="subpanel-title">Race History</div><div class="race-row header"><div>Date</div><div>Track</div><div>Bike</div><div>Start</div><div>Finish</div><div>Contacts</div></div>${races.map(x=>`<div class="race-row"><div>${new Date(x.date).toLocaleDateString("en-GB")}</div><div>${esc(x.track)}</div><div>${esc(x.bike)}</div><div>${pos(x.start_position)}</div><div>${pos(x.finish_position)}</div><div>${x.contacts??0}</div></div>`).join("")}</div>`;
+ loading.classList.add("stats-hidden");profile.classList.remove("stats-hidden");document.getElementById("panel-status").textContent=r.races+" races recorded";draw(r.name,ev)
+}
+function mini(a,b){return `<div class="mini-stat"><span>${a}</span><strong>${b}</strong></div>`}
+function draw(name,current){
+ let h=find(history,name)||[];if(!Array.isArray(h))h=[];if(!h.length&&current!=null)h=[{label:"Current",elo:Number(current)}];let box=document.getElementById("chart");
+ if(h.length<2){box.innerHTML=`<div class="chart-empty">Current Elo: ${current??"—"}<br>Elo history will appear here as future races are recorded.</div>`;return}
+ let c=document.createElement("canvas");c.id="elo-canvas";box.innerHTML="";box.appendChild(c);let d=window.devicePixelRatio||1,w=box.clientWidth,H=box.clientHeight;c.width=w*d;c.height=H*d;let x=c.getContext("2d");x.scale(d,d);let vs=h.map(z=>Number(z.elo)),mn=Math.min(...vs),mx=Math.max(...vs),pd=Math.max(10,(mx-mn)*.2);mn-=pd;mx+=pd;let L=48,R=15,T=15,B=35,W=w-L-R,HH=H-T-B;x.font="11px Arial";x.fillStyle="#ffffff";x.strokeStyle="#191919";for(let i=0;i<5;i++){let y=T+HH*i/4,v=mx-(mx-mn)*i/4;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.fillText(Math.round(v),5,y+4)}let pts=h.map((z,i)=>({x:L+W*i/(h.length-1),y:T+(mx-Number(z.elo))/(mx-mn)*HH}));x.strokeStyle="#ff0000";x.lineWidth=3;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y));x.stroke();x.fillStyle="#ffffff";pts.forEach(p=>{x.beginPath();x.arc(p.x,p.y,4,0,Math.PI*2);x.fill()})
+}
+})();
+</script>
 
 </body>
 </html>
