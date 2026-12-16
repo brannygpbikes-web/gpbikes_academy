@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="./style.css?v=3">
   <style>
     .site { position:relative; z-index:1; min-height:100vh; }
-
     /* NEWS */
     .front { width:min(1150px, calc(100% - 32px)); margin:0 auto; padding:34px 0 70px; }
     .section-label { margin:0 0 16px; font-size:13px; font-weight:bold; text-transform:uppercase; letter-spacing:1.5px; }
@@ -29,14 +28,16 @@
     .note { padding:30px 0; }
 
     /* NEXT ROUND AND TODAY'S RANKED */
-    .info { display:block; margin-top:30px; }
+    .info { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin-bottom:30px; align-items:start; }
     .info[hidden] { display:none; }
-    .info-card { padding:14px 0; background:transparent; border-radius:0; }
-    .info-card h2 { margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:#bbb; }
-    .info-card .info-main { margin:0 0 4px; font-size:17px; font-weight:bold; line-height:1.3; }
-    .info-card p { margin:0 0 3px; font-size:13px; line-height:1.45; color:#ddd; }
-    .info-card ul { margin:0; padding:0; list-style:none; }
-    .info-card li { display:inline-block; margin:0 22px 5px 0; padding:0; border:0; font-size:13px; }
+    .info-card { min-width:0; padding:20px 22px; background:#0e0e0e; border-radius:4px; }
+    .info-card h2 { margin:0 0 14px; font-size:13px; text-transform:uppercase; letter-spacing:1.5px; }
+    .info-card .info-main { margin:0 0 8px; font-size:22px; font-weight:bold; line-height:1.25; }
+    .info-card p { margin:0 0 4px; font-size:15px; line-height:1.5; }
+    /* Keep the track list vertical regardless of site-wide list styles. */
+    .info-card ul { display:flex; flex-direction:column; align-items:stretch; gap:0; width:100%; margin:0; padding:0; list-style:none; }
+    .info-card li { display:block; width:100%; min-width:0; padding:9px 0; border-top:1px solid #191919; font-size:14px; line-height:1.4; overflow-wrap:anywhere; }
+    .info-card li:first-child { border-top:0; }
 
     /* ARTICLE */
     .article-wrap { max-width:780px; margin:0 auto; }
@@ -48,13 +49,11 @@
     .article > :last-child { margin-bottom:0; }
     .back { display:inline-block; margin-bottom:16px; padding:10px 16px; background:#0e0e0e; border-radius:4px; color:#ffffff; font-weight:bold; text-decoration:none; }
     .back:hover, .back:focus-visible { background:#191919; outline:none; }
-    @media (max-width:600px) { .article { padding:24px 20px 28px; } .article .body { font-size:16px; } }
+    @media (max-width:600px) { .article { padding:24px 20px 28px; } .article .body { font-size:16px; } .info { grid-template-columns:minmax(0, 1fr); } .info-card { padding:18px; } }
   </style>
 </head>
-
 <body>
 <div class="site">
-
   <header class="masthead">
     <div class="masthead-inner">
       <a class="brand" href="./index.html">GP Bikes Academy</a>
@@ -67,30 +66,25 @@
       </nav>
     </div>
   </header>
-
   <main class="front">
+    <div id="info" class="info" hidden></div>
     <div id="news">
       <p class="note">Loading news...</p>
     </div>
-    <div id="info" class="info" hidden></div>
   </main>
-
 </div>
-
 <script>
 const ANNOUNCEMENTS_URL =
-  "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/announcements.json";
+  "https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/announcements.json";
 
 const news = document.getElementById("news");
 let stories = null;
-
 function make(tag, className, text) {
   const e = document.createElement(tag);
   if (className) e.className = className;
   if (text !== undefined) e.textContent = text;
   return e;
 }
-
 function storyLink(item, className) {
   const a = make("a", "story " + className);
   a.href = "#story=" + encodeURIComponent(item.title || "");
@@ -110,7 +104,6 @@ function storyLink(item, className) {
   a.append(text);
   return a;
 }
-
 function showFront() {
   if (!stories.length) { news.replaceChildren(make("p", "note", "No announcements yet.")); return; }
   const rest = make("div", "grid");
@@ -122,7 +115,6 @@ function showFront() {
   out.push(more);
   news.replaceChildren(...out);
 }
-
 function showStory(title) {
   const item = stories.find(s => (s.title || "") === title);
   const back = make("a", "back", "Back to news");
@@ -143,7 +135,6 @@ function showStory(title) {
   news.replaceChildren(wrap);
   window.scrollTo(0, 0);
 }
-
 const DATA_BASE = ANNOUNCEMENTS_URL.replace("announcements.json", "");
 const info = document.getElementById("info");
 
@@ -159,30 +150,29 @@ function infoCard(title, ...content) {
   card.append(make("h2", "", title), ...content);
   return card;
 }
-
 async function loadInfo() {
-  const [roundData, ranked] = await Promise.all([loadJSON("next_round.json"), loadJSON("ranked_today.json")]);
+  const [round, ranked] = await Promise.all([loadJSON("next_round.json"), loadJSON("ranked_today.json")]);
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
-  const rounds = Array.isArray(roundData?.rounds) ? roundData.rounds : (roundData?.date ? [roundData] : []);
-  const next = rounds.filter(r => r.date && r.track && r.date >= today).sort((a,b)=>a.date.localeCompare(b.date))[0];
   const cards = [];
-  if (next) {
-    const date = new Date(next.date + "T12:00:00").toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" });
-    const line = make("p", "", "Round: " + date + (next.time ? " · " + next.time + " UK" : "") + " · " + next.track + (next.bike ? " · " + next.bike : ""));
-    const link = make("a", "", "Weekly championship details"); link.href="./weekly.html"; link.style.fontSize="12px"; link.style.color="#ddd";
-    cards.push(infoCard("Next round", line, link));
+  if (round && round.date && round.track && round.date >= today) {
+    const when = new Date(round.date + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+    const lines = [make("p", "info-main", round.track)];
+    if (round.bike) lines.push(make("p", "", round.bike));
+    lines.push(make("p", "", when + (round.time ? " at " + round.time + " UK time" : "")));
+    if (round.note) lines.push(make("p", "", round.note));
+    cards.push(infoCard("Next championship round", ...lines));
   }
   if (ranked && ranked.date === today && (ranked.tracks || []).length) {
     const list = make("ul");
     ranked.tracks.forEach(t => list.append(make("li", "", t)));
     cards.push(infoCard("Ranked today", make("p", "info-main", ranked.bike || ""), list));
   }
+
   if (cards.length) { info.replaceChildren(...cards); infoReady = true; applyInfo(); }
 }
 
 let infoReady = false;
 function applyInfo() { info.hidden = !infoReady || /^#story=/.test(location.hash); }
-
 function route() {
   applyInfo();
   if (!stories) return;
@@ -190,7 +180,6 @@ function route() {
   if (!m) { showFront(); return; }
   try { showStory(decodeURIComponent(m[1])); } catch (e) { showFront(); }
 }
-
 (async () => {
   try {
     const res = await fetch(ANNOUNCEMENTS_URL + "?v=" + Date.now(), { cache: "no-store" });
