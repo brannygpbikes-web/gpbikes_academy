@@ -117,7 +117,15 @@ function draw(name,current){
 </footer>
 
 
-<style>
-  *, *::before, *::after { border-radius:3px !important; }
+
+
+<style id="site-corner-consistency">
+  html body *, html body *::before, html body *::after {
+    border-radius: 3px !important;
+  }
+  html body input[type="search"], html body .rider-search input,
+  html body .round-entry, html body .round-list {
+    border-radius: 3px !important;
+  }
 </style>
 </body></html>

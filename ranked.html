@@ -920,8 +920,33 @@ function draw(name,current){
 </footer>
 
 
-<style>
-  *, *::before, *::after { border-radius:3px !important; }
+
+
+<style id="site-corner-consistency">
+  html body *, html body *::before, html body *::after {
+    border-radius: 3px !important;
+  }
+  html body input[type="search"], html body .rider-search input,
+  html body .round-entry, html body .round-list {
+    border-radius: 3px !important;
+  }
+</style>
+
+<style id="standings-outer-corners-only">
+  /* Keep each leaderboard row square internally; round only its two outside ends. */
+  .leaderboard .player {
+    border-radius: 3px !important;
+    overflow: hidden;
+  }
+  .leaderboard .player > div {
+    border-radius: 0 !important;
+  }
+  .leaderboard .player > div:first-child {
+    border-radius: 3px 0 0 3px !important;
+  }
+  .leaderboard .player > div:last-child {
+    border-radius: 0 3px 3px 0 !important;
+  }
 </style>
 </body>
 </html>
