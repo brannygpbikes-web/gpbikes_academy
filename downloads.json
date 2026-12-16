@@ -1,166 +1,171 @@
 {
-    "categories": [
+  "categories": [
+    {
+      "name": "Tracks",
+      "icon": "fa-solid fa-road",
+      "downloads": [
         {
-            "name": "Tracks",
-            "icon": "fa-solid fa-road",
-            "downloads": [
-                {
-                    "name": "Sprint Race Tracks",
-                    "description": "All the tracks that will be used in the Academy sprint races.",
-                    "link": "https://mega.nz/folder/sjoUALjJ#dMYr3rDkYb-PgO_uPuADMw"
-                }
-            ]
+          "name": "Sprint Race Tracks",
+          "description": "All the tracks that will be used in the Academy sprint races.",
+          "link": "https://mega.nz/folder/sjoUALjJ#dMYr3rDkYb-PgO_uPuADMw"
+        }
+      ]
+    },
+    {
+      "name": "Bikes",
+      "icon": "fa-solid fa-motorcycle",
+      "downloads": [
+        {
+          "name": "Moto3 - 2026",
+          "description": "GP Bikes bike download.",
+          "link": "https://gpb-mods.com/moto-3-2026-v0-1/",
+          "setups": [
+            {
+              "name": "Honda NSF250RW",
+              "link": "https://mega.nz/file/JqZFXALZ#tGnHW7C-aCXk7PIeYmHGg_LSlA_kolq7dNwpW9nDnTI"
+            },
+            {
+              "name": "Honda NSF250RW - alternative",
+              "link": "https://mega.nz/file/16BWEC5S#K2JEAH7wszjBUq7vombMKK7YUHhtLDOHH51Os9NOBzc"
+            }
+          ]
         },
         {
-            "name": "Bikes",
-            "icon": "fa-solid fa-motorcycle",
-            "downloads": [
-                {
-                    "name": "Moto3 - 2026",
-                    "description": "GP Bikes bike download.",
-                    "link": "https://gpb-mods.com/moto-3-2026-v0-1/",
-                    "setups": [
-                        {
-                            "name": "Honda NSF250RW",
-                            "link": "https://mega.nz/file/JqZFXALZ#tGnHW7C-aCXk7PIeYmHGg_LSlA_kolq7dNwpW9nDnTI"
-                        },
-                        {
-                            "name": "Honda NSF250RW - alternative",
-                            "link": "https://mega.nz/file/16BWEC5S#K2JEAH7wszjBUq7vombMKK7YUHhtLDOHH51Os9NOBzc"
-                        }
-                    ]
-                },
-                {
-                    "name": "WSBK 24",
-                    "description": "GP Bikes bike download.",
-                    "link": "https://gpb-mods.com/sbk-24/",
-                    "setups": [
-                        {
-                            "name": "Honda HRC Team",
-                            "link": "https://mega.nz/file/oqB3jZZR#VH00vq1xSMInaKgnWARzirP7urKc58dxJBpcO8BxIbY"
-                        },
-                        {
-                            "name": "Ducati Aruba.it Racing",
-                            "link": "https://mega.nz/file/VuIUAJrZ#RKNnqo6uMs-wDofDrmvQMTqEaXoDsVNI1T377qZO0OY"
-                        },
-                        {
-                            "name": "Ducati Motocorsa Racing",
-                            "link": "https://mega.nz/file/cj5TxYCY#yqyR67ViixucCwRHdDspDubA4MzIUH2B7NUggAZec3E"
-                        },
-                        {
-                            "name": "BMW ROKIT Motorrad Team",
-                            "link": "https://mega.nz/file/trRTyABB#ZxHNHPXegmnQyoxmTV7K-d5NQjGUAezjLpnSQ3PW7wk"
-                        },
-                        {
-                            "name": "Kawasaki Racing Team",
-                            "link": "https://mega.nz/file/h3hGAJoQ#WlUdKJ1xpWsNC4paNaQcI8u5TbPYcTV-MW1RyY13oM4"
-                        },
-                        {
-                            "name": "PATA Prometeon Yamaha",
-                            "link": "https://mega.nz/file/BrRlGJBS#5sZHk_GeGBzTxnKBywYOLNLp0W5RxDAvSn-SyEFPo_k"
-                        }
-                    ]
-                },
-                {
-                    "name": "Moto2 - 2026",
-                    "description": "GP Bikes bike download.",
-                    "link": "https://gpb-mods.com/moto2-2026/",
-                    "setups": [
-                        {
-                            "name": "BOSCOSCURO",
-                            "link": "https://mega.nz/file/wrAhnCBT#hJ0KVHAjxAxlbk-AoUxMZ7Cbd6FgZb-9kk0xfoZlT9Y"
-                        }
-                    ]
-                },
-                {
-                    "name": "WSSP 24",
-                    "description": "GP Bikes bike download.",
-                    "link": "https://gpb-mods.com/wssp-2024-v0-1/",
-                    "setups": [
-                        {
-                            "name": "Yamaha R6",
-                            "link": "https://mega.nz/file/wyRSEKIb#YqHNAE4U627fUXLbdsghKKuqE5ltTZ48LAWem2QQFto"
-                        },
-                        {
-                            "name": "MV Agusta F800RR",
-                            "link": "https://mega.nz/file/cvohAD5B#neLUhiw_6YXvvyqB9hVGTdkpt11e_haH5Baif4oiYbY"
-                        }
-                    ]
-                },
-                {
-                    "name": "GP500",
-                    "description": "GP Bikes bike download.",
-                    "link": "https://gpb-mods.com/gp500-v1-5/",
-                    "setups": [
-                        {
-                            "name": "Honda NSR 02",
-                            "link": "https://mega.nz/file/c75USBzK#VSFzBeS2PImjPzMe1jDjO33WbOfl4uWt1RUDxDWUVlg"
-                        },
-                        {
-                            "name": "Honda NSR 92",
-                            "link": "https://mega.nz/file/kiBCyawb#FrHB5sBioV04dIAF8XPUq_WZGjZeZ-RgHrkfvfLZCZk"
-                        }
-                    ]
-                },
-                {
-                    "name": "Yamaha YZF R1M 2021",
-                    "description": "GP Bikes bike download.",
-                    "link": "https://gpb-mods.com/racing-modified-1000cc-yamaha-yzf-r1m-2021/",
-                    "setups": [
-                        {
-                            "name": "Yamaha YZF-R1M 2021",
-                            "link": "https://mega.nz/file/0uhGkSiD#p07Ws_7kkEV5yVnln0oLOIo6JGY6i1F6p6xOSOeFbEk"
-                        }
-                    ]
-                },
-                {
-                    "name": "MotoGP Historical",
-                    "description": "GP Bikes bike download.",
-                    "link": "https://gpb-mods.com/motogp-historical-mod-v1-0/",
-                    "setups": [
-                        {
-                            "name": "Yamaha YZR-M1 2006",
-                            "link": "https://mega.nz/file/Nz5lET5C#5Nw6E3LGoEoL06205ai9x0A6D5hQVrnT3Q7IsMsKnrs"
-                        },
-                        {
-                            "name": "Ducati GP06 2006",
-                            "link": "https://mega.nz/file/YiwzyTxT#k6EDMt5XqF-TjBoB7Zfl0YN3E1iqjjZBY97_nGkGhRM"
-                        }
-                    ]
-                },
-                {
-                    "name": "OEM Superbikes",
-                    "description": "GP Bikes bike download.",
-                    "link": "https://gpb-mods.com/oem-superbikes/",
-                    "setups": [
-                        {
-                            "name": "Ducati PanigaleV4R 2026",
-                            "link": "https://mega.nz/file/Jup2UQoA#k4qY6xEeIGsU5N-svRDCDG8kJp9uo9L8JbVUIOwSX38"
-                        },
-                        {
-                            "name": "Yamaha YZFR1M 2025",
-                            "link": "https://mega.nz/file/x7YXGZyZ#zDXDJuWVR1sYQ3z4WKxi_edG5Trqm2DttOu9J0ApU2c"
-                        }
-                    ]
-                },
-                {
-                    "name": "Superbikes V0.4",
-                    "description": "GP Bikes bike download.",
-                    "link": "https://gpb-mods.com/superbikes-v0-1/",
-                    "setups": [
-                        {
-                            "name": "Suzuki GSXR 1000 2007",
-                            "link": "https://mega.nz/file/8rYjCZwK#wAYmvsuduvytCD4SPvn0SffThEO6GCszH8c0cZZvUC0"
-                        }
-                    ]
-                },
-                {
-                    "name": "Aprilia RS660 Trofeo",
-                    "description": "GP Bikes bike download.",
-                    "link": "https://gpb-mods.com/aprilia-rs660-trofeo/",
-                    "setups": []
-                }
-            ]
+          "name": "WSBK 24",
+          "description": "GP Bikes bike download.",
+          "link": "https://gpb-mods.com/sbk-24/",
+          "setups": [
+            {
+              "name": "Honda HRC Team",
+              "link": "https://mega.nz/file/oqB3jZZR#VH00vq1xSMInaKgnWARzirP7urKc58dxJBpcO8BxIbY"
+            },
+            {
+              "name": "Ducati Aruba.it Racing",
+              "link": "https://mega.nz/file/VuIUAJrZ#RKNnqo6uMs-wDofDrmvQMTqEaXoDsVNI1T377qZO0OY"
+            },
+            {
+              "name": "Ducati Motocorsa Racing",
+              "link": "https://mega.nz/file/cj5TxYCY#yqyR67ViixucCwRHdDspDubA4MzIUH2B7NUggAZec3E"
+            },
+            {
+              "name": "BMW ROKIT Motorrad Team",
+              "link": "https://mega.nz/file/trRTyABB#ZxHNHPXegmnQyoxmTV7K-d5NQjGUAezjLpnSQ3PW7wk"
+            },
+            {
+              "name": "Kawasaki Racing Team",
+              "link": "https://mega.nz/file/h3hGAJoQ#WlUdKJ1xpWsNC4paNaQcI8u5TbPYcTV-MW1RyY13oM4"
+            },
+            {
+              "name": "PATA Prometeon Yamaha",
+              "link": "https://mega.nz/file/BrRlGJBS#5sZHk_GeGBzTxnKBywYOLNLp0W5RxDAvSn-SyEFPo_k"
+            }
+          ]
+        },
+        {
+          "name": "Moto2 - 2026",
+          "description": "GP Bikes bike download.",
+          "link": "https://gpb-mods.com/moto2-2026/",
+          "setups": [
+            {
+              "name": "BOSCOSCURO",
+              "link": "https://mega.nz/file/wrAhnCBT#hJ0KVHAjxAxlbk-AoUxMZ7Cbd6FgZb-9kk0xfoZlT9Y"
+            }
+          ]
+        },
+        {
+          "name": "WSSP 24",
+          "description": "GP Bikes bike download.",
+          "link": "https://gpb-mods.com/wssp-2024-v0-1/",
+          "setups": [
+            {
+              "name": "Yamaha R6",
+              "link": "https://mega.nz/file/wyRSEKIb#YqHNAE4U627fUXLbdsghKKuqE5ltTZ48LAWem2QQFto"
+            },
+            {
+              "name": "MV Agusta F800RR",
+              "link": "https://mega.nz/file/cvohAD5B#neLUhiw_6YXvvyqB9hVGTdkpt11e_haH5Baif4oiYbY"
+            }
+          ]
+        },
+        {
+          "name": "GP500",
+          "description": "GP Bikes bike download.",
+          "link": "https://gpb-mods.com/gp500-v1-5/",
+          "setups": [
+            {
+              "name": "Honda NSR 02",
+              "link": "https://mega.nz/file/c75USBzK#VSFzBeS2PImjPzMe1jDjO33WbOfl4uWt1RUDxDWUVlg"
+            },
+            {
+              "name": "Honda NSR 92",
+              "link": "https://mega.nz/file/kiBCyawb#FrHB5sBioV04dIAF8XPUq_WZGjZeZ-RgHrkfvfLZCZk"
+            }
+          ]
+        },
+        {
+          "name": "Yamaha YZF R1M 2021",
+          "description": "GP Bikes bike download.",
+          "link": "https://gpb-mods.com/racing-modified-1000cc-yamaha-yzf-r1m-2021/",
+          "setups": [
+            {
+              "name": "Yamaha YZF-R1M 2021",
+              "link": "https://mega.nz/file/0uhGkSiD#p07Ws_7kkEV5yVnln0oLOIo6JGY6i1F6p6xOSOeFbEk"
+            }
+          ]
+        },
+        {
+          "name": "MotoGP Historical",
+          "description": "GP Bikes bike download.",
+          "link": "https://gpb-mods.com/motogp-historical-mod-v1-0/",
+          "setups": [
+            {
+              "name": "Yamaha YZR-M1 2006",
+              "link": "https://mega.nz/file/Nz5lET5C#5Nw6E3LGoEoL06205ai9x0A6D5hQVrnT3Q7IsMsKnrs"
+            },
+            {
+              "name": "Ducati GP06 2006",
+              "link": "https://mega.nz/file/YiwzyTxT#k6EDMt5XqF-TjBoB7Zfl0YN3E1iqjjZBY97_nGkGhRM"
+            }
+          ]
+        },
+        {
+          "name": "OEM Superbikes",
+          "description": "GP Bikes bike download.",
+          "link": "https://gpb-mods.com/oem-superbikes/",
+          "setups": [
+            {
+              "name": "Ducati PanigaleV4R 2026",
+              "link": "https://mega.nz/file/Jup2UQoA#k4qY6xEeIGsU5N-svRDCDG8kJp9uo9L8JbVUIOwSX38"
+            },
+            {
+              "name": "Yamaha YZFR1M 2025",
+              "link": "https://mega.nz/file/x7YXGZyZ#zDXDJuWVR1sYQ3z4WKxi_edG5Trqm2DttOu9J0ApU2c"
+            }
+          ]
+        },
+        {
+          "name": "Superbikes V0.4",
+          "description": "GP Bikes bike download.",
+          "link": "https://gpb-mods.com/superbikes-v0-1/",
+          "setups": [
+            {
+              "name": "Suzuki GSXR 1000 2007",
+              "link": "https://mega.nz/file/8rYjCZwK#wAYmvsuduvytCD4SPvn0SffThEO6GCszH8c0cZZvUC0"
+            }
+          ]
+        },
+        {
+          "name": "Aprilia RS660 Trofeo",
+          "description": "GP Bikes bike download.",
+          "link": "https://gpb-mods.com/aprilia-rs660-trofeo/",
+          "setups": [
+            {
+              "name": "Aprilia RS660 Trofeo",
+              "link": "https://mega.nz/file/0uQzVLQI#fYielXZE5G1yXI6i5cpFnSRImA_lKqxTI92o3A22b8Q"
+            }
+          ]
         }
-    ]
+      ]
+    }
+  ]
 }
