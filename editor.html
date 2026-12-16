@@ -1,69 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex">
-<title>GP Bikes Academy — Site Editor</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Site Editor</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0e0e0e;color:#eee;font:14px Arial,Helvetica,sans-serif}main{width:min(820px,calc(100% - 28px));margin:0 auto;padding:28px 0 60px}h1{font-size:25px;margin:0 0 5px}h2{font-size:16px;margin:22px 0 8px}h3{font-size:14px;margin:18px 0 8px}.sub{color:#aaa;font-size:13px;line-height:1.5;margin:0 0 20px}.token-box,.panel,.entry{background:#171717;padding:15px;margin:12px 0;border-radius:3px}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 10px}.tabs button{background:#171717;border:1px solid #393939;color:#eee;padding:9px 13px;border-radius:3px;font-weight:700;cursor:pointer}.tabs button.on{background:#333;border-color:#777}label{display:block;font-size:12px;font-weight:700;color:#bbb;margin:10px 0}input,textarea{display:block;width:100%;margin-top:5px;padding:9px 10px;background:#0e0e0e;color:#eee;border:1px solid #363636;border-radius:3px;font:14px Arial,Helvetica,sans-serif}input:focus,textarea:focus{outline:1px solid #aaa}textarea{min-height:100px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}button.action{padding:8px 11px;background:#101010;color:#eee;border:1px solid #444;border-radius:3px;cursor:pointer;font-weight:700}button.action:hover{background:#292929}button.primary{background:#e00000;border-color:#e00000}button.primary:hover{background:#c00}button:disabled{opacity:.55;cursor:wait}.hint{font-size:12px;color:#aaa;line-height:1.5;margin:4px 0 12px}.entry{background:#101010;margin:10px 0;padding:12px}.entry-head{font-weight:700;color:#ddd;margin-bottom:8px}.status{min-height:20px;margin:10px 0;color:#ddd;font-size:13px}.photos{display:flex;flex-wrap:wrap;gap:10px}.photos figure{margin:0;width:130px}.photos img{width:100%;height:auto}.photos button{font-size:11px}.footer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;padding-top:12px;border-top:1px solid #303030}.muted{color:#aaa}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+*{box-sizing:border-box}
+body{margin:0;background:#0e0e0e;color:#ffffff;font-family:Arial,Helvetica,sans-serif}
+main{width:min(760px,100% - 28px);margin:0 auto;padding:30px 0 60px}
+section,article{background:#191919;padding:18px;margin-bottom:14px;border-radius:4px}
+article article{background:#0e0e0e;margin:10px 0 0}
+h1{margin:0 0 18px} h3{margin:22px 0 10px}
+label{display:block;font-size:12px;font-weight:bold;margin-top:12px}
+input,textarea{width:100%;margin-top:6px;padding:10px;background:#0e0e0e;color:#ffffff;border:1px solid #0e0e0e;border-radius:4px;font:inherit}
+article article input,article article textarea{background:#191919;border-color:#191919}
+input:focus,textarea:focus{outline:2px solid #ff0000}
+textarea{min-height:110px;resize:vertical}
+button{margin:12px 8px 0 0;padding:10px 14px;background:#0e0e0e;color:#ffffff;border:1px solid #ff0000;border-radius:4px;font-weight:bold;cursor:pointer}
+button.main,.tabs button.on{background:#ff0000}
+.tabs{display:flex;flex-wrap:wrap;margin-bottom:6px}
+button:disabled{cursor:wait;border-color:#ffffff}
+.photos{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.photos div{width:150px} .photos img{width:100%;border-radius:4px}
+.photos button{margin-top:4px;padding:5px 9px;font-size:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+#status{min-height:20px;margin:10px 0;font-weight:bold}
+hidden,[hidden]{display:none!important}
 </style>
 </head>
-<body><main>
-<h1>GP Bikes Academy editor</h1><p class="sub">Edit the championship calendar, downloads and announcements. Changes are only published when you press Publish.</p>
-<div class="token-box"><label>GitHub token<input id="token" type="password" autocomplete="off" placeholder="Paste your GitHub token here"></label><p class="hint">The token stays in this browser page and is not saved into the website files.</p></div>
-<div class="tabs" id="tabs"><button data-tab="announcements" class="on">Announcements</button><button data-tab="round">Championship</button><button data-tab="downloads">Downloads</button></div>
-<div class="status" id="status" role="status">Loading website data…</div><div id="view"></div>
-<datalist id="tracks"></datalist><datalist id="bikes"></datalist>
+<body>
+<main>
+<h1>Site Editor</h1>
+<section>
+  <label>GitHub access token (only needed to publish, not to download)<input id="token" type="password" autocomplete="off"></label>
+</section>
+<div class="tabs" id="tabs">
+  <button data-tab="announcements" class="on">Announcements</button>
+  <button data-tab="round">Next round</button>
+  <button data-tab="downloads">Downloads</button>
+</div>
+<div id="status" role="status">Loading...</div>
+<div id="view"></div>
+<datalist id="tracks"></datalist>
+<datalist id="bikes"></datalist>
 </main>
 <script>
-const REPO="brannygpbikes-web/gpbikes_academy",BRANCH="main",API="https://api.github.com/repos/"+REPO+"/contents/",RAW="https://raw.githubusercontent.com/"+REPO+"/main/";
-const $=id=>document.getElementById(id),status=t=>$("status").textContent=t;
-const files={announcements:{path:"announcements.json",data:{announcements:[]},sha:null,dirty:false},round:{path:"next_round.json",data:{rounds:[],bikes:[],tracks:[]},sha:null,dirty:false},downloads:{path:"downloads.json",data:{categories:[]},sha:null,dirty:false}};
-let tab="announcements",busy=false;
-const enc=t=>{const bytes=new TextEncoder().encode(t);let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)};
-const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")),c=>c.charCodeAt(0)));
-function el(tag,props={},...children){const e=Object.assign(document.createElement(tag),props);for(const c of children.flat())if(c!==null&&c!==undefined)e.append(c);return e}
-function button(text,fn,primary=false){return el("button",{className:"action"+(primary?" primary":""),textContent:text,onclick:fn})}
-function field(obj,key,label,type="text",list=""){const input=el("input",{type,value:obj[key]||""});if(list)input.setAttribute("list",list);input.oninput=()=>{obj[key]=input.value;files[tab].dirty=true};return el("label",{},label,input)}
-function area(obj,key,label){const input=el("textarea",{value:obj[key]||""});input.oninput=()=>{obj[key]=input.value;files[tab].dirty=true};return el("label",{},label,input)}
-function mark(){files[tab].dirty=true}
-function move(list,i,dir){const j=i+dir;if(j<0||j>=list.length)return;list.splice(j,0,list.splice(i,1)[0]);mark();render()}
-function remove(list,i,label){if(!confirm("Remove this "+label+"?"))return;list.splice(i,1);mark();render()}
-async function api(path,body){const headers={Accept:"application/vnd.github+json"},token=$("token").value.trim();if(token)headers.Authorization="Bearer "+token;const r=await fetch(API+path+(body?"":"?ref="+BRANCH+"&t="+Date.now()),{method:body?"PUT":"GET",headers,cache:"no-store",body:body&&JSON.stringify({...body,branch:BRANCH})});if(r.status===404&&!body)return null;if(!r.ok){if([401,403,404].includes(r.status))throw Error("GitHub rejected the token. Check repository access and Contents read/write permission.");if([409,422].includes(r.status))throw Error("The file changed on GitHub. Reload the editor and try again.");throw Error("GitHub error "+r.status)}return r.json()}
-function ensureData(){const d=files.round.data;d.rounds=Array.isArray(d.rounds)?d.rounds:[];d.bikes=Array.isArray(d.bikes)?d.bikes:[];d.tracks=Array.isArray(d.tracks)?d.tracks:[];if(!d.rounds.length&&d.date&&d.track)d.rounds.push({date:d.date,time:d.time||"",track:d.track,bike:d.bike||"",note:d.note||""})}
-function renderAnnouncements(){const d=files.announcements.data,out=[button("Add announcement",()=>{d.announcements.unshift({title:"",date:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),message:"",images:[]});mark();render()},true)];d.announcements.forEach((item,i)=>{item.images=item.images||[];const card=el("div",{className:"entry"});card.append(el("div",{className:"entry-head",textContent:"Announcement "+(i+1)}),field(item,"title","Title"),field(item,"date","Date"),area(item,"message","Message"));const picker=el("input",{type:"file",accept:"image/*",multiple:true});picker.onchange=async()=>{try{for(const f of picker.files){const img=await createImageBitmap(f),scale=Math.min(1,1600/Math.max(img.width,img.height)),c=el("canvas",{width:Math.round(img.width*scale),height:Math.round(img.height*scale)});c.getContext("2d").drawImage(img,0,0,c.width,c.height);item.images.push(c.toDataURL("image/jpeg",.85))}mark();render()}catch(e){status("Could not read that image. Try JPG or PNG.")}};card.append(el("label",{},"Add images",picker));const photos=el("div",{className:"photos"});item.images.forEach((src,n)=>{const img=el("img",{src:src.startsWith("data:")?src:RAW+src,alt:""});photos.append(el("figure",{},img,button("Remove image",()=>{item.images.splice(n,1);mark();render()}))) });card.append(photos,el("div",{className:"actions"},button("Move up",()=>move(d.announcements,i,-1)),button("Move down",()=>move(d.announcements,i,1)),button("Delete",()=>remove(d.announcements,i,"announcement"))));out.push(card)});return out}
-function renderChampionship(){ensureData();const d=files.round.data,out=[el("p",{className:"hint",textContent:"Add each week's race date. The homepage shows only the next upcoming round; the Weekly Championship page shows the full future calendar and the linked bike and track lists."}),button("Add race date",()=>{d.rounds.push({date:"",time:"19:00",track:"",bike:"",note:""});mark();render()},true),el("h2",{textContent:"Weekly race calendar"})];d.rounds.forEach((r,i)=>{const card=el("div",{className:"entry"});card.append(el("div",{className:"entry-head",textContent:"Round "+(i+1)}),el("div",{className:"grid"},field(r,"date","Race date","date"),field(r,"time","Start time (UK)","time"),field(r,"track","Track","text","tracks"),field(r,"bike","Bike","text","bikes")),field(r,"note","Note (optional)"),el("div",{className:"actions"},button("Move up",()=>move(d.rounds,i,-1)),button("Move down",()=>move(d.rounds,i,1)),button("Remove round",()=>remove(d.rounds,i,"round"))));out.push(card)});if(!d.rounds.length)out.push(el("p",{className:"hint",textContent:"No race dates added yet."}));
-function listEditor(title,list,label){out.push(el("h2",{textContent:title}),el("p",{className:"hint",textContent:"Add a name and an optional link. Names with links will be clickable on the Weekly Championship page."}));list.forEach((item,i)=>{const card=el("div",{className:"entry"},el("div",{className:"grid"},field(item,"name",label+" name"),field(item,"link","Link (optional)","url")),el("div",{className:"actions"},button("Move up",()=>move(list,i,-1)),button("Move down",()=>move(list,i,1)),button("Remove",()=>remove(list,i,label.toLowerCase()))));out.push(card)});out.push(button("Add "+label.toLowerCase(),()=>{list.push({name:"",link:""});mark();render()},true))}
-listEditor("Bikes",d.bikes,"Bike");listEditor("Tracks",d.tracks,"Track");return out}
+const REPO="brannygpbikes-web/gpbikes_academy", BRANCH="main";
+const API="https://api.github.com/repos/"+REPO+"/contents/";
+const RAW="https://raw.githubusercontent.com/"+REPO+"/"+BRANCH+"/";
+const $=id=>document.getElementById(id);
+const status=t=>$("status").textContent=t;
+const files={
+  announcements:{path:"announcements.json",data:{announcements:[]},sha:null,dirty:false},
+  round:{path:"next_round.json",data:{rounds:[],bikes:[],tracks:[]},sha:null,dirty:false},
+  downloads:{path:"downloads.json",data:{categories:[]},sha:null,dirty:false}
+};
+let tab="announcements", loaded=false, busy=false;
+
+async function api(path,body){
+  const headers={Accept:"application/vnd.github+json"};
+  const token=$("token").value.trim();
+  if(token)headers.Authorization="Bearer "+token;
+  const r=await fetch(API+path+(body?"":"?ref="+BRANCH+"&t="+Date.now()),{method:body?"PUT":"GET",headers,cache:"no-store",body:body&&JSON.stringify({...body,branch:BRANCH})});
+  if(r.status===404&&!body)return null;
+  if(!r.ok){
+    if(r.status===401||r.status===403||r.status===404)throw Error("GitHub refused the token. Check that it has Contents read and write access to this repository.");
+    if(r.status===409||r.status===422)throw Error("That file changed on GitHub since you opened this page. Copy your text, reload and try again.");
+    throw Error("GitHub error "+r.status);
+  }
+  return r.json();
+}
+const encode=t=>{let s="";new TextEncoder().encode(t).forEach(b=>s+=String.fromCharCode(b));return btoa(s)};
+const decode=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+const btn=(text,fn,cls)=>el("button",{textContent:text,onclick:fn,className:cls||""});
+function field(obj,key,label,opts={}){
+  const input=el(opts.tag||"input",{value:obj[key]||""});
+  if(!opts.tag)input.type=opts.type||"text";
+  if(opts.list)input.setAttribute("list",opts.list);
+  input.oninput=()=>{obj[key]=input.value;files[tab].dirty=true};
+  return el("label",{},label,input);
+}
+function twice(text,fn){return btn(text,e=>{if(e.target.dataset.sure!=="1"){e.target.dataset.sure="1";e.target.textContent="Click again to confirm";return}fn()})}
+function move(list,i,d){const j=i+d;if(j<0||j>=list.length)return;list.splice(j,0,list.splice(i,1)[0]);files[tab].dirty=true;render()}
+
+async function shrink(file){
+  const img=await createImageBitmap(file), scale=Math.min(1,1600/Math.max(img.width,img.height));
+  const c=el("canvas",{width:Math.round(img.width*scale),height:Math.round(img.height*scale)}), x=c.getContext("2d");
+  x.fillStyle="#ffffff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",0.85);
+}
+function save(href,name){el("a",{href,download:name}).click()}
+
+/* ---------- tabs ---------- */
+function renderAnnouncements(){
+  const d=files.announcements.data, out=[btn("New announcement",()=>{
+    d.announcements.unshift({title:"",date:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),message:"",images:[]});
+    files.announcements.dirty=true;render()},"main")];
+  d.announcements.forEach((item,i)=>{
+    item.images=item.images||[];
+    const photos=el("div",{className:"photos"},...item.images.map((src,n)=>el("div",{},
+      el("img",{src:src.startsWith("data:")?src:RAW+src,alt:""}),
+      btn("Remove",()=>{item.images.splice(n,1);files.announcements.dirty=true;render()}))));
+    const picker=el("input",{type:"file",accept:"image/*",multiple:true});
+    picker.onchange=async()=>{try{for(const f of picker.files)item.images.push(await shrink(f));files.announcements.dirty=true;render()}catch(e){status("That photo could not be read. Try a JPG or PNG.")}};
+    out.push(el("article",{},field(item,"title","Title"),field(item,"date","Date"),field(item,"message","Message",{tag:"textarea"}),
+      el("label",{},"Add photos",picker),photos,btn("Move up",()=>move(d.announcements,i,-1)),twice("Delete",()=>{d.announcements.splice(i,1);files.announcements.dirty=true;render()})));
+  });
+  return out;
+}
+function renderRound(){
+  const d=files.round.data;
+  if(!Array.isArray(d.rounds))d.rounds=[];
+  const out=[btn("Add race date",()=>{d.rounds.push({date:"",time:"",track:"",trackLink:"",bike:"",bikeLink:"",note:""});files.round.dirty=true;render()} ,"main")];
+  if(!d.rounds.length)out.push(el("p",{textContent:"No race dates added yet."}));
+  d.rounds.forEach((r,i)=>{
+    const card=el("article",{},el("h3",{textContent:"Round "+(i+1)}),el("div",{className:"row"},field(r,"date","Date",{type:"date"}),field(r,"time","Start time (UK)",{type:"time"})),
+      el("div",{className:"row"},field(r,"track","Track name",{list:"tracks"}),field(r,"trackLink","Track hyperlink (URL)")),
+      el("div",{className:"row"},field(r,"bike","Bike name",{list:"bikes"}),field(r,"bikeLink","Bike hyperlink (URL)")),
+      field(r,"note","Note (optional)",{tag:"textarea"}),
+      btn("Move up",()=>move(d.rounds,i,-1)),btn("Move down",()=>move(d.rounds,i,1)),twice("Delete round",()=>{d.rounds.splice(i,1);files.round.dirty=true;render()}));
+    out.push(card);
+  });
+  return out;
+}
 function renderDownloads(){
   const out=[];
   (files.downloads.data.categories||[]).forEach(cat=>{
     cat.downloads=cat.downloads||[];
-    out.push(el("h2",{textContent:cat.name}));
+    out.push(el("h3",{textContent:cat.name}));
     cat.downloads.forEach((item,i)=>{
-      const card=el("div",{className:"entry"});
-      card.append(field(item,"name","Name"),field(item,"description","Description"),field(item,"link","Download link","url"));
+      const card=el("article",{},field(item,"name","Name"),field(item,"description","Description"),field(item,"link","Download link"));
       if(item.setups){
         card.append(el("h3",{textContent:"Setups"}));
-        item.setups.forEach((setup,n)=>{
-          const setupCard=el("div",{className:"entry"});
-          setupCard.append(field(setup,"name","Setup name"),field(setup,"link","Setup link","url"),el("div",{className:"actions"},button("Move up",()=>move(item.setups,n,-1)),button("Move down",()=>move(item.setups,n,1)),button("Remove setup",()=>remove(item.setups,n,"setup"))));
-          card.append(setupCard);
-        });
+        item.setups.forEach((s,n)=>card.append(el("article",{},field(s,"name","Setup name"),field(s,"link","Setup link"),
+          btn("Move up",()=>move(item.setups,n,-1)),twice("Delete setup",()=>{item.setups.splice(n,1);files.downloads.dirty=true;render()}))));
       }
-      if(String(cat.name).toLowerCase()==="bikes")card.append(button("Add setup",()=>{(item.setups=item.setups||[]).push({name:"",link:""});mark();render()}));
-      card.append(el("div",{className:"actions"},button("Move up",()=>move(cat.downloads,i,-1)),button("Move down",()=>move(cat.downloads,i,1)),button("Delete",()=>remove(cat.downloads,i,"download"))));
+      if(String(cat.name).toLowerCase()==="bikes"||item.setups)card.append(btn("Add setup",()=>{(item.setups=item.setups||[]).push({name:"",link:""});files.downloads.dirty=true;render()}));
+      card.append(btn("Move up",()=>move(cat.downloads,i,-1)),twice("Delete",()=>{cat.downloads.splice(i,1);files.downloads.dirty=true;render()}));
       out.push(card);
     });
-    out.push(button("Add to "+cat.name,()=>{cat.downloads.push({name:"",description:"",link:""});mark();render()},true));
+    out.push(btn("Add to "+cat.name,()=>{cat.downloads.push({name:"",description:"",link:""});files.downloads.dirty=true;render()},"main"));
   });
   return out;
 }
-
-function render(){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));const items=tab==="announcements"?renderAnnouncements():tab==="round"?renderChampionship():renderDownloads();const name=tab==="round"?"championship schedule":tab;$("view").replaceChildren(...items,el("div",{className:"footer-actions"},button("Publish "+name,publish,true),button("Download JSON",download)));}
+function render(){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  const f=files[tab], list=tab==="announcements"?renderAnnouncements():tab==="round"?renderRound():renderDownloads();
+  const names={announcements:"announcements",round:"next round",downloads:"downloads"};
+  $("view").replaceChildren(...list,el("div",{},btn("Publish "+names[tab],publish,"main"),btn("Download file",download)));
+}
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{if(busy)return;tab=b.dataset.tab;status("");render()});
-function download(){const f=files[tab];const blob=new Blob([JSON.stringify(f.data,null,2)+"\n"],{type:"application/json"}),a=el("a",{href:URL.createObjectURL(blob),download:f.path});a.click();status("Downloaded "+f.path)}
-async function publish(){const f=files[tab];if(!$("token").value.trim())return status("Paste your GitHub token first.");if(tab==="announcements"&&f.data.announcements.some(x=>!(x.title||"").trim()))return status("Every announcement needs a title.");if(tab==="round"){ensureData();if(f.data.rounds.some(r=>!r.date||!r.track))return status("Every race needs a date and a track.");if([...f.data.bikes,...f.data.tracks].some(x=>!(x.name||"").trim()))return status("Every bike and track needs a name.");const today=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}),next=[...f.data.rounds].filter(r=>r.date>=today).sort((a,b)=>a.date.localeCompare(b.date))[0]||null;Object.assign(f.data,{date:next?.date||"",time:next?.time||"",track:next?.track||"",bike:next?.bike||"",note:next?.note||""})}
- busy=true;$("view").inert=true;try{if(tab==="announcements"){for(const item of f.data.announcements){for(let i=0;i<item.images.length;i++){if(!item.images[i].startsWith("data:"))continue;status("Uploading announcement image…");const path="images/announcements/"+Date.now()+"-"+i+".jpg",res=await api(path,{message:"Add announcement image",content:item.images[i].split(",")[1]});item.images[i]=path}}}status("Publishing to GitHub…");const res=await api(f.path,{message:"Update "+f.path,content:enc(JSON.stringify(f.data,null,2)+"\n"),...(f.sha?{sha:f.sha}:{})});f.sha=res.content.sha;f.dirty=false;status("Published. GitHub Pages may take a minute or two to update.")}catch(e){status(e.message)}busy=false;$("view").inert=false;render()}
+
+/* ---------- saving ---------- */
+function download(){
+  const f=files[tab];let photos=0;
+  if(tab==="announcements")f.data.announcements.forEach((item,i)=>(item.images||[]).forEach((src,n)=>{
+    if(!src.startsWith("data:"))return;
+    const name=Date.now()+"-"+i+"-"+n+".jpg";save(src,name);item.images[n]=name;photos++;}));
+  save(URL.createObjectURL(new Blob([JSON.stringify(f.data,null,2)],{type:"application/json"})),f.path);
+  f.dirty=false;render();
+  status("Downloaded. Upload "+f.path+(photos?" and the photos":"")+" to your repo.");
+}
+async function publish(){
+  const f=files[tab];
+  if(!$("token").value.trim())return status("Paste your GitHub token first.");
+  if(tab==="announcements"&&f.data.announcements.some(a=>!(a.title||"").trim()))return status("Every announcement needs a title.");
+  if(tab==="round"){const d=f.data;if((d.rounds||[]).some(r=>(r.date||r.track||r.bike)&&!(r.date&&r.track)))return status("Every race date needs at least a date and a track.");const upcoming=(d.rounds||[]).filter(r=>r.date&&r.track).sort((a,b)=>a.date.localeCompare(b.date))[0];if(upcoming)Object.assign(d,{date:upcoming.date,time:upcoming.time||"",track:upcoming.track,bike:upcoming.bike||"",trackLink:upcoming.trackLink||"",bikeLink:upcoming.bikeLink||"",note:upcoming.note||""});else Object.assign(d,{date:"",time:"",track:"",bike:"",trackLink:"",bikeLink:"",note:""})}
+  busy=true;$("view").inert=true;
+  try{
+    if(tab==="announcements")for(const item of f.data.announcements)for(let n=0;n<(item.images||[]).length;n++){
+      if(!item.images[n].startsWith("data:"))continue;
+      status("Uploading photo...");
+      const path="images/announcements/"+Date.now()+"-"+n+".jpg";
+      await api(path,{message:"Add announcement photo",content:item.images[n].split(",")[1]});
+      item.images[n]=path;
+    }
+    status("Publishing...");
+    const res=await api(f.path,{message:"Update "+f.path,content:encode(JSON.stringify(f.data,null,2)+"\n"),...(f.sha?{sha:f.sha}:{})});
+    f.sha=res.content.sha;f.dirty=false;
+    status("Published. The site can take a few minutes to update.");
+  }catch(e){status(e.message)}
+  busy=false;$("view").inert=false;render();
+}
 window.addEventListener("beforeunload",e=>{if(Object.values(files).some(f=>f.dirty))e.preventDefault()});
-(async()=>{try{for(const k of Object.keys(files)){const res=await api(files[k].path);if(res){files[k].data=JSON.parse(dec(res.content));files[k].sha=res.sha}else if(k==="downloads")throw Error("downloads.json not found")};files.announcements.data.announcements=files.announcements.data.announcements||[];ensureData();try{const r=await fetch(RAW+"ranked_today.json?v="+Date.now(),{cache:"no-store"}),lib=r.ok?(await r.json()).library||{}:{};const fill=(id,values)=>$(id).replaceChildren(...[...new Set(values.filter(Boolean))].map(v=>el("option",{value:v})));fill("tracks",[...(lib.tracks||[]),...files.round.data.tracks.map(x=>x.name)]);fill("bikes",[...(lib.bikes||[]),...files.round.data.bikes.map(x=>x.name),...(files.downloads.data.categories||[]).filter(c=>String(c.name).toLowerCase()==="bikes").flatMap(c=>c.downloads.map(x=>x.name))])}catch(e){}status("");render()}catch(e){status("Could not load the website files: "+e.message)}})();
-</script></body></html>
+
+(async()=>{
+  try{
+    for(const k of Object.keys(files)){
+      const res=await api(files[k].path);
+      if(res){files[k].data=JSON.parse(decode(res.content));files[k].sha=res.sha}
+      else if(k==="downloads")throw Error("downloads.json was not found.");
+    }
+    files.announcements.data.announcements=files.announcements.data.announcements||[];
+    const rd=files.round.data;
+    if(!Array.isArray(rd.rounds))rd.rounds=(rd.date||rd.track||rd.bike)?[{date:rd.date||"",time:rd.time||"",track:rd.track||"",bike:rd.bike||"",note:rd.note||""}]:[];
+    const splitMarkdown=(r,key,linkKey)=>{const m=String(r[key]||"").match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/i);if(m){r[key]=m[1];if(!r[linkKey])r[linkKey]=m[2]}};
+    rd.rounds.forEach(r=>{splitMarkdown(r,"track","trackLink");splitMarkdown(r,"bike","bikeLink");r.trackLink=r.trackLink||"";r.bikeLink=r.bikeLink||""});
+    try{
+      const r=await fetch(RAW+"ranked_today.json?t="+Date.now(),{cache:"no-store"});
+      const lib=r.ok?(await r.json()).library||{}:{};
+      const fill=(id,arr)=>$(id).replaceChildren(...(arr||[]).map(v=>el("option",{value:v})));
+      fill("tracks",lib.tracks);fill("bikes",[...new Set([...(lib.bikes||[]),...(files.downloads.data.categories||[]).filter(c=>String(c.name).toLowerCase()==="bikes").flatMap(c=>c.downloads.map(d=>d.name))])]);
+    }catch(e){}
+    loaded=true;status("");render();
+  }catch(e){status("Could not load the files. Reload to try again. "+e.message)}
+})();
+</script>
+</body>
+</html>

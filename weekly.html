@@ -11,116 +11,42 @@
   <style>
     .championship-info { margin:0 0 30px; }
     .championship-info h2 { margin:22px 0 10px; font-size:18px; }
-    .round-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
-    .round-entry { padding:12px 14px; background:#0e0e0e; }
-    .round-date { margin:0 0 5px; color:#bbb; font-size:12px; text-transform:uppercase; }
-    .round-track { margin:0 0 4px; font-size:17px; font-weight:700; }
-    .round-meta { margin:0; color:#ccc; font-size:13px; line-height:1.5; }
-    .resource-list { display:flex; flex-wrap:wrap; gap:8px 18px; margin:0; padding:0; list-style:none; }
-    .resource-list a { color:#ddd; text-decoration:underline; text-underline-offset:3px; }
-    .resource-list a:hover { color:#fff; }
+    .round-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+    .round-entry { min-width:0; padding:14px 16px; background:#0e0e0e; }
+    .round-date { margin:0 0 7px; color:#aaa; font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+    .round-track { margin:0 0 6px; font-size:18px; font-weight:700; line-height:1.3; }
+    .round-meta { margin:0; color:#ccc; font-size:14px; line-height:1.55; }
+    .round-entry a { color:#fff; text-decoration:underline; text-decoration-color:#777; text-underline-offset:3px; }
+    .round-entry a:hover { text-decoration-color:#fff; }
     .championship-empty { color:#aaa; font-size:13px; }
-    .standings { font-family:'Oswald', sans-serif; display:grid; grid-auto-flow:column; grid-template-rows:repeat(var(--rows, 18), 36px); grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px 36px; }
-    .standing { display:flex; align-items:stretch; height:36px; box-shadow:0 2px 6px rgba(0, 0, 0, 0.45); }
-    .standing-pos { display:flex; align-items:center; justify-content:center; width:44px; min-width:44px; background-color:#3d3d40; color:#f4f3f6; font-size:1.35rem; font-weight:400; letter-spacing:0.5px; line-height:1; }
-    .standing-info { flex:1; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 14px; background:linear-gradient(90deg, #e7e5ea 0%, #dcd9e0 72%, #d2cfd8 100%); }
-    .standing-name { font-size:1.15rem; font-weight:600; text-transform:uppercase; letter-spacing:0.4px; color:#121214; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .standing-pts { font-size:1.1rem; font-weight:700; letter-spacing:0.5px; color:#18181b; white-space:nowrap; }
-    .standings .status-message { grid-column:1 / -1; font-family:Arial, Helvetica, sans-serif; }
-    @media (max-width:900px) { .standings { grid-auto-flow:row; grid-template-rows:none; grid-auto-rows:36px; grid-template-columns:1fr; gap:8px; } }
+    .standings { font-family:'Oswald',sans-serif; display:grid; grid-auto-flow:column; grid-template-rows:repeat(var(--rows,18),36px); grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 36px; }
+    .standing { display:flex; align-items:stretch; height:36px; box-shadow:0 2px 6px rgba(0,0,0,.45); }
+    .standing-pos { display:flex; align-items:center; justify-content:center; width:44px; min-width:44px; background:#3d3d40; color:#f4f3f6; font-size:1.35rem; }
+    .standing-info { flex:1; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 14px; background:linear-gradient(90deg,#e7e5ea 0%,#dcd9e0 72%,#d2cfd8 100%); }
+    .standing-name { font-size:1.15rem; font-weight:600; text-transform:uppercase; letter-spacing:.4px; color:#121214; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .standing-pts { font-size:1.1rem; font-weight:700; color:#18181b; white-space:nowrap; }
+    .standings .status-message { grid-column:1/-1; font-family:Arial,Helvetica,sans-serif; }
+    @media(max-width:900px){.standings{grid-auto-flow:row;grid-template-rows:none;grid-auto-rows:36px;grid-template-columns:1fr;gap:8px}}
   </style>
 </head>
-
 <body>
-
-<header class="masthead">
-    <div class="masthead-inner">
-      <a class="brand" href="./index.html">GP Bikes Academy</a>
-      <nav class="menu">
-        <a href="./ranked.html">Ranked</a>
-        <a href="./weekly.html" class="active">Weekly Championship</a>
-        <a href="./announcements.html">Announcements</a>
-        <a href="./downloads.html">Downloads</a>
-        <a href="https://discord.gg/NGwKCQ96m8" target="_blank" rel="noopener noreferrer">Join the Discord</a>
-      </nav>
-    </div>
-  </header>
-
-<main class="page">
-  <div class="page-content">
-    <div class="page-title">
-      <div>
-        <h1>Weekly Championship</h1>
-      </div>
-    </div>
-
-    <section class="championship-info" id="championship-info">
-      <h2>Upcoming rounds</h2><p class="championship-empty">Loading race calendar...</p>
-    </section>
-    <h2 style="margin:28px 0 12px;font-size:18px">Championship standings</h2>
-    <div id="standings" class="standings">
-      <div class="status-message">Loading standings...</div>
-    </div>
-
-    <script>
-    const DATA_BASE = "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/";
-    const WEEKLY_URL = DATA_BASE + "weekly.json";
-
-    function safeLink(value){try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:""}catch(e){return ""}}
-    async function loadChampionship(){
-      const box=document.getElementById("championship-info");
-      try{
-        const res=await fetch(DATA_BASE+"next_round.json?v="+Date.now(),{cache:"no-store"});
-        if(!res.ok)throw new Error("load");
-        const data=await res.json();
-        const today=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"});
-        const rounds=(Array.isArray(data.rounds)?data.rounds:(data.date?[data]:[])).filter(r=>r.date&&r.track&&r.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
-        const heading=box.querySelector("h2");box.replaceChildren(heading);
-        if(!rounds.length)box.append(Object.assign(document.createElement("p"),{className:"championship-empty",textContent:"No upcoming race dates have been published."}));
-        else{
-          const list=document.createElement("div");list.className="round-list";
-          rounds.forEach((r,i)=>{
-            const card=document.createElement("article");card.className="round-entry";
-            const date=document.createElement("p");date.className="round-date";date.textContent="Round "+(i+1)+" · "+new Date(r.date+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-            const track=document.createElement("p");track.className="round-track";track.textContent=r.track;
-            const meta=document.createElement("p");meta.className="round-meta";meta.textContent=(r.time?r.time+" UK time":"Time TBC")+(r.bike?" · "+r.bike:"")+(r.note?" · "+r.note:"");
-            card.append(date,track,meta);list.append(card);
-          });box.append(list);
-        }
-        function resources(title,items){
-          const h=document.createElement("h2");h.textContent=title;box.append(h);
-          const ul=document.createElement("ul");ul.className="resource-list";
-          (items||[]).forEach(item=>{if(!item.name)return;const li=document.createElement("li");const href=safeLink(item.link);if(href){const a=document.createElement("a");a.href=href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=item.name;li.append(a)}else li.textContent=item.name;ul.append(li)});
-          if(!ul.children.length){const p=document.createElement("p");p.className="championship-empty";p.textContent="No list published yet.";box.append(p)}else box.append(ul);
-        }
-        resources("Bikes",data.bikes);resources("Tracks",data.tracks);
-      }catch(e){box.innerHTML="<h2>Upcoming rounds</h2><p class=\"championship-empty\">Race calendar could not be loaded.</p>"}
-    }
-    loadChampionship();
-
-    (async () => {
-      const box = document.getElementById("standings");
-      try {
-        const res = await fetch(WEEKLY_URL + "?v=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const list = (await res.json()).standings || [];
-        if (!list.length) { box.textContent = "No standings yet."; return; }
-        box.style.setProperty("--rows", Math.ceil(list.length / 2));
-        box.replaceChildren(...list.map(r => {
-          const row = document.createElement("div");
-          row.className = "standing";
-          const make = (cls, text) => { const d = document.createElement("div"); d.className = cls; d.textContent = text; return d; };
-          const info = make("standing-info", "");
-          info.append(make("standing-name", r.name), make("standing-pts", r.pts + " PTS"));
-          row.append(make("standing-pos", r.pos), info);
-          return row;
-        }));
-      } catch (e) {
-        box.textContent = "Standings could not be loaded.";
-      }
-    })();
-    </script>
-  </div>
-</main>
+<header class="masthead"><div class="masthead-inner">
+  <a class="brand" href="./index.html">GP Bikes Academy</a>
+  <nav class="menu"><a href="./ranked.html">Ranked</a><a href="./weekly.html" class="active">Weekly Championship</a><a href="./announcements.html">Announcements</a><a href="./downloads.html">Downloads</a><a href="https://discord.gg/NGwKCQ96m8" target="_blank" rel="noopener noreferrer">Join the Discord</a></nav>
+</div></header>
+<main class="page"><div class="page-content">
+  <div class="page-title"><div><h1>Weekly Championship</h1></div></div>
+  <section class="championship-info" id="championship-info"><h2>Upcoming rounds</h2><p class="championship-empty">Loading race calendar...</p></section>
+  <h2 style="margin:28px 0 12px;font-size:18px">Championship standings</h2>
+  <div id="standings" class="standings"><div class="status-message">Loading standings...</div></div>
+</div></main>
+<script>
+const DATA_BASE="https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/";
+function safeLink(value){try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:""}catch(e){return ""}}
+function linked(parent,value,explicit){let label=String(value||"").trim(),href=safeLink(explicit);const m=label.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/i);if(m){label=m[1];if(!href)href=safeLink(m[2])}if(href){const a=document.createElement("a");a.href=href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;parent.append(a)}else parent.append(document.createTextNode(label))}
+async function loadChampionship(){const box=document.getElementById("championship-info");try{const res=await fetch(DATA_BASE+"next_round.json?v="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("load");const data=await res.json();const today=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"});const rounds=(Array.isArray(data.rounds)?data.rounds:(data.date?[data]:[])).filter(r=>r.date&&r.track&&r.date>=today).sort((a,b)=>a.date.localeCompare(b.date));const heading=box.querySelector("h2");box.replaceChildren(heading);if(!rounds.length){const p=document.createElement("p");p.className="championship-empty";p.textContent="No upcoming race dates have been published.";box.append(p);return}const list=document.createElement("div");list.className="round-list";rounds.forEach((r,i)=>{const card=document.createElement("article");card.className="round-entry";const date=document.createElement("p");date.className="round-date";date.textContent="Round "+(i+1)+" · "+new Date(r.date+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});const track=document.createElement("p");track.className="round-track";linked(track,r.track,r.trackLink);const meta=document.createElement("p");meta.className="round-meta";meta.append(document.createTextNode((r.time?r.time+" UK time":"Time TBC")+(r.bike?" · ":"") ));if(r.bike)linked(meta,r.bike,r.bikeLink);if(r.note)meta.append(document.createTextNode(" · "+r.note));card.append(date,track,meta);list.append(card)});box.append(list)}catch(e){box.innerHTML="<h2>Upcoming rounds</h2><p class=\"championship-empty\">Race calendar could not be loaded.</p>"}}
+loadChampionship();
+(async()=>{const box=document.getElementById("standings");try{const res=await fetch(DATA_BASE+"weekly.json?v="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("load");const list=(await res.json()).standings||[];if(!list.length){box.textContent="No standings yet.";return}box.style.setProperty("--rows",Math.ceil(list.length/2));box.replaceChildren(...list.map(r=>{const row=document.createElement("div");row.className="standing";const make=(cls,text)=>{const d=document.createElement("div");d.className=cls;d.textContent=text;return d};const info=make("standing-info","");info.append(make("standing-name",r.name),make("standing-pts",r.pts+" PTS"));row.append(make("standing-pos",r.pos),info);return row}))}catch(e){box.textContent="Standings could not be loaded."}})();
+</script>
 </body>
 </html>
