@@ -275,6 +275,8 @@
     .archive-select:focus { outline:none; border-color:#ff0000; }
     .archive-reset { padding:10px 13px; border:1px solid #191919; border-radius:3px; background:#0e0e0e; color:#ffffff; font-size:13px; font-weight:bold; text-decoration:none; white-space:nowrap; }
     .archive-reset:hover, .archive-reset:focus-visible { background:#191919; }
+    .records-tab { display:inline-flex; align-items:center; height:44px; padding:0 16px; border:1px solid #191919; border-radius:3px; background:#0e0e0e; color:#ffffff; font-size:14px; font-weight:bold; text-decoration:none; white-space:nowrap; margin-left:auto; }
+    .records-tab:hover, .records-tab:focus-visible { background:#191919; }
   </style>
 </head>
 
@@ -295,7 +297,6 @@
         <a href="./weekly.html">Weekly Championship</a>
         <a href="./announcements.html">Announcements</a>
         <a href="./downloads.html">Downloads</a>
-        <a href="https://discord.gg/NGwKCQ96m8" target="_blank" rel="noopener noreferrer">Join the Discord</a>
       </nav>
     </div>
   </header>
@@ -320,6 +321,7 @@
         <select id="period-select" class="archive-select" aria-label="Select 3-month timeframe"></select>
         <a id="archive-reset" class="archive-reset" href="./ranked.html" hidden>Current standings</a>
       </div>
+      <a class="records-tab" href="./records.html">Lap Records</a>
     </div>
 
     <section class="panel">
@@ -509,7 +511,7 @@ function setupPeriodControls(periods, activePeriod) {
 
   if (label && activePeriod) {
     label.textContent = activePeriod.isCurrent
-      ? activePeriod.label
+      ? ""
       : activePeriod.label + " \u00b7 Archive";
   }
 
@@ -1033,6 +1035,7 @@ function draw(name,current){
 .social-footer .youtube img{width:29px;height:22px}
 </style>
 <footer class="social-footer" aria-label="Social media">
+  <a href="https://discord.gg/NGwKCQ96m8" target="_blank" rel="noopener noreferrer" aria-label="Discord"><img src="https://cdn.simpleicons.org/discord/ffffff" alt="Discord"></a>
   <a href="https://www.tiktok.com/@gpbikesacademy" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok"></a>
   <a class="youtube" href="https://www.youtube.com/@Branny32" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ffffff" alt="YouTube"></a>
 </footer>

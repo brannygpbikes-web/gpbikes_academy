@@ -27,15 +27,16 @@
     .records-controls input:focus { border-color: #ff0000; }
     .records-controls select {
       height: 44px;
-      padding: 0 14px;
+      padding: 0 30px 0 14px;
       border: 1px solid #191919;
       border-radius: 3px;
       outline: none;
-      background: #0e0e0e;
+      background: #0e0e0e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 11px center;
+      appearance: none;
+      -webkit-appearance: none;
       color: #ffffff;
       font: inherit;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
     }
     .records-controls select:focus { border-color: #ff0000; }
@@ -157,7 +158,6 @@
       <a href="./weekly.html">Weekly Championship</a>
       <a href="./announcements.html">Announcements</a>
       <a href="./downloads.html">Downloads</a>
-      <a href="https://discord.gg/NGwKCQ96m8" target="_blank" rel="noopener noreferrer">Join the Discord</a>
     </nav>
   </div>
 </header>
@@ -407,6 +407,7 @@ loadRecords();
 .social-footer .youtube img{width:29px;height:22px}
 </style>
 <footer class="social-footer" aria-label="Social media">
+  <a href="https://discord.gg/NGwKCQ96m8" target="_blank" rel="noopener noreferrer" aria-label="Discord"><img src="https://cdn.simpleicons.org/discord/ffffff" alt="Discord"></a>
   <a href="https://www.tiktok.com/@gpbikesacademy" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok"></a>
   <a class="youtube" href="https://www.youtube.com/@Branny32" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ffffff" alt="YouTube"></a>
 </footer>

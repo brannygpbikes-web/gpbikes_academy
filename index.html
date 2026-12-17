@@ -64,7 +64,6 @@
         <a href="./weekly.html">Weekly Championship</a>
         <a href="./announcements.html">Announcements</a>
         <a href="./downloads.html">Downloads</a>
-        <a href="https://discord.gg/NGwKCQ96m8" target="_blank" rel="noopener noreferrer">Join the Discord</a>
       </nav>
     </div>
   </header>
@@ -109,7 +108,7 @@ async function loadInfo(){
   const rounds=Array.isArray(roundData?.rounds)?roundData.rounds:(roundData?.date?[roundData]:[]);
   const next=rounds.filter(r=>r.date&&r.track&&r.date>=today).sort((a,b)=>a.date.localeCompare(b.date))[0];
   const cards=[];
-  if(next){const date=new Date(next.date+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});const track=make("p","info-main");track.append(linkedValue(next.track,next.trackLink));const lines=[track];if(next.bike){const bike=make("p","");bike.append(linkedValue(next.bike,next.bikeLink));lines.push(bike)}lines.push(make("p","",date+(next.time?" at "+next.time+" UK time":"")));if(next.note)lines.push(make("p","",next.note));const details=make("a","","Championship details");details.href="./weekly.html";lines.push(details);cards.push(infoCard("Next championship round",...lines))}
+  if(next){const date=new Date(next.date+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});const track=make("p","info-main");track.append(linkedValue(next.track,next.trackLink));const lines=[track];if(next.bike){const bike=make("p","");bike.append(linkedValue(next.bike,next.bikeLink));lines.push(bike)}lines.push(make("p","",date+(next.time?" at "+next.time+" UK time":"")));if(next.note)lines.push(make("p","",next.note));cards.push(infoCard("Next championship round",...lines))}
   if(ranked&&ranked.date===today&&(ranked.tracks||[]).length){const list=make("ul");ranked.tracks.forEach(t=>list.append(make("li","",t)));cards.push(infoCard("Ranked today",make("p","info-main",ranked.bike||""),list))}
   if(cards.length){info.replaceChildren(...cards);infoReady=true}else{info.replaceChildren();infoReady=false}applyInfo();
 }
@@ -127,6 +126,7 @@ loadInfo();window.addEventListener("hashchange",route);
 .social-footer .youtube img{width:29px;height:22px}
 </style>
 <footer class="social-footer" aria-label="Social media">
+  <a href="https://discord.gg/NGwKCQ96m8" target="_blank" rel="noopener noreferrer" aria-label="Discord"><img src="https://cdn.simpleicons.org/discord/ffffff" alt="Discord"></a>
   <a href="https://www.tiktok.com/@gpbikesacademy" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok"></a>
   <a class="youtube" href="https://www.youtube.com/@Branny32" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ffffff" alt="YouTube"></a>
 </footer>
