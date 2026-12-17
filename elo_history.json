@@ -939,6 +939,15 @@
             "track": "",
             "finish": 2,
             "race_id": "b283f54ff21f0c7f2cf7a08a74e96708d5b1fec5fc64e1c95f02fedde3a7d1be"
+        },
+        {
+            "date": "2026-12-17T16:27:14",
+            "elo": 1140,
+            "elo_before": 1135,
+            "change": 5,
+            "track": "",
+            "finish": 1,
+            "race_id": "a6c01540225442d12770e47be7d75bb914616cc68e78365cc37c68915d72911a"
         }
     ],
     "Rk_44": [
@@ -1364,6 +1373,15 @@
             "track": "",
             "finish": 3,
             "race_id": "37b9a6728add16d58163e238b580051d1f48da102d9dd0e80594da00001f546c"
+        },
+        {
+            "date": "2026-12-17T16:27:14",
+            "elo": 847,
+            "elo_before": 852,
+            "change": -5,
+            "track": "",
+            "finish": 3,
+            "race_id": "a6c01540225442d12770e47be7d75bb914616cc68e78365cc37c68915d72911a"
         }
     ],
     "Billy Jones": [
@@ -16834,6 +16852,17 @@
             "track": "",
             "finish": 2,
             "race_id": "37b9a6728add16d58163e238b580051d1f48da102d9dd0e80594da00001f546c"
+        }
+    ],
+    "B3n_0": [
+        {
+            "date": "2026-12-17T16:27:14",
+            "elo": 1000,
+            "elo_before": 1000,
+            "change": 0,
+            "track": "",
+            "finish": 2,
+            "race_id": "a6c01540225442d12770e47be7d75bb914616cc68e78365cc37c68915d72911a"
         }
     ]
 }

@@ -1,11 +1,11 @@
 {
     "Miquel_Sinke60": {
-        "safety": 105,
-        "races": 38,
-        "contacts": 70,
+        "safety": 87,
+        "races": 39,
+        "contacts": 76,
         "clean_races": 12,
         "large_lobby_clean_streak": 0,
-        "grade": "C"
+        "grade": "D"
     },
     "branny": {
         "safety": 165,
@@ -24,9 +24,9 @@
         "grade": "S"
     },
     "Rk_44": {
-        "safety": 300,
-        "races": 52,
-        "contacts": 29,
+        "safety": 294,
+        "races": 53,
+        "contacts": 31,
         "clean_races": 33,
         "large_lobby_clean_streak": 0,
         "grade": "S"
@@ -2120,5 +2120,13 @@
         "clean_races": 1,
         "large_lobby_clean_streak": 0,
         "grade": "B"
+    },
+    "B3n_0": {
+        "safety": 113,
+        "races": 1,
+        "contacts": 4,
+        "clean_races": 0,
+        "large_lobby_clean_streak": 0,
+        "grade": "C"
     }
 }
