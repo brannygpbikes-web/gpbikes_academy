@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Records | GP Bikes Academy</title>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <style>
+    .records-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0 0 18px;
+    }
+    .records-controls input {
+      flex: 1 1 280px;
+      max-width: 520px;
+      height: 44px;
+      padding: 0 16px;
+      border: 1px solid #191919;
+      border-radius: 3px;
+      outline: none;
+      background: #0e0e0e;
+      color: #ffffff;
+      font: inherit;
+    }
+    .records-controls input:focus { border-color: #ff0000; }
+    .records-controls select {
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid #191919;
+      border-radius: 3px;
+      outline: none;
+      background: #0e0e0e;
+      color: #ffffff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .records-controls select:focus { border-color: #ff0000; }
+
+    .record-track-section {
+      border-bottom: 10px solid #191919;
+    }
+    .record-track-section:last-child {
+      border-bottom: 0;
+    }
+    .record-track-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 45px;
+      padding: 0 20px;
+      background: #0e0e0e;
+      border-bottom: 1px solid #191919;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #ffffff;
+    }
+    .record-track-races {
+      font-size: 11px;
+      color: #9a9a9a;
+      white-space: nowrap;
+    }
+
+    .record-table {
+      overflow-x: auto;
+    }
+    .record-row {
+      display: grid;
+      grid-template-columns: 165px 105px minmax(150px, 1fr) minmax(170px, 1.1fr) 95px 95px;
+      align-items: center;
+      gap: 12px;
+      min-height: 52px;
+      padding: 0 20px;
+      border-bottom: 1px solid #191919;
+      font-size: 14px;
+      transition: background 0.15s ease;
+    }
+    .record-row:last-child {
+      border-bottom: 0;
+    }
+    .record-row:not(.record-header):hover {
+      background: #191919;
+    }
+    .record-header {
+      min-height: 38px;
+      background: #0e0e0e;
+      color: #9a9a9a;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .record-class {
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .record-lap {
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+    .record-rider {
+      font-weight: 700;
+      color: #ffffff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .record-rider:hover,
+    .record-rider:focus-visible {
+      text-decoration: underline;
+    }
+    .record-bike {
+      color: #cccccc;
+      font-size: 13px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .record-session,
+    .record-date {
+      color: #9a9a9a;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 850px) {
+      .record-row {
+        width: 780px;
+        padding: 0 14px;
+      }
+      .record-track-header {
+        padding: 0 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="./index.html">GP Bikes Academy</a>
+    <nav class="menu">
+      <div class="nav-dropdown">
+        <a href="./ranked.html">Ranked</a>
+        <div class="nav-dropdown-menu" aria-label="Ranked timeframes">
+          <a href="./ranked.html"><span>Nov 2026 &ndash; Jan 2027</span><span class="nav-dropdown-tag">Current</span></a>
+        </div>
+      </div>
+      <a href="./records.html" class="active">Track Records</a>
+      <a href="./weekly.html">Weekly Championship</a>
+      <a href="./announcements.html">Announcements</a>
+      <a href="./downloads.html">Downloads</a>
+      <a href="https://discord.gg/NGwKCQ96m8" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-content">
+    <div class="page-title">
+      <div>
+        <h1>Track Records</h1>
+      </div>
+    </div>
+
+    <div class="records-controls">
+      <input id="record-search" type="search" placeholder="Search track or rider..." autocomplete="off">
+      <select id="class-filter" aria-label="Filter by bike class">
+        <option value="">All bike classes</option>
+      </select>
+    </div>
+
+    <section class="panel">
+      <div class="panel-title">
+        <div>Fastest Laps</div>
+        <span id="records-count"></span>
+      </div>
+      <div id="records">
+        <div class="status-message">Loading track records...</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="./ranked-nav.js"></script>
+<script>
+const ANALYTICS_URL = "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/race_analytics.json";
+let trackGroups = [];
+
+function formatLap(seconds) {
+  const value = Number(seconds);
+  if (!Number.isFinite(value) || value <= 0) return "\u2014";
+  const mins = Math.floor(value / 60);
+  const secs = (value - mins * 60).toFixed(3).padStart(6, "0");
+  return mins ? mins + ":" + secs : secs + "s";
+}
+
+function formatDate(iso) {
+  if (!iso) return "\u2014";
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "\u2014" : d.toLocaleDateString("en-GB");
+}
+
+function buildTrackRecords(analytics) {
+  const byTrack = new Map();
+
+  for (const race of analytics?.races || []) {
+    const track = String(race?.track || "").trim();
+    if (!track) continue;
+
+    let entry = byTrack.get(track);
+    if (!entry) {
+      entry = { track, raceCount: 0, records: new Map() };
+      byTrack.set(track, entry);
+    }
+    entry.raceCount += 1;
+
+    for (const rider of race.riders || []) {
+      const category = String(rider?.category || rider?.bike || "Unknown").trim();
+      const candidates = [
+        ["Race", rider?.fastest_lap],
+        ["Qualifying", rider?.qualifying_time]
+      ];
+
+      for (const [session, rawTime] of candidates) {
+        const lap = Number(rawTime);
+        if (!Number.isFinite(lap) || lap <= 0) continue;
+
+        const existing = entry.records.get(category);
+        if (!existing || lap < existing.lap) {
+          entry.records.set(category, {
+            category,
+            lap,
+            rider: String(rider?.name || "Unknown").trim(),
+            bike: String(rider?.bike || "").trim(),
+            session,
+            date: race.date || ""
+          });
+        }
+      }
+    }
+  }
+
+  return Array.from(byTrack.values())
+    .map(group => ({
+      track: group.track,
+      raceCount: group.raceCount,
+      records: Array.from(group.records.values()).sort((a, b) => a.lap - b.lap)
+    }))
+    .filter(group => group.records.length > 0)
+    .sort((a, b) => a.track.localeCompare(b.track));
+}
+
+function populateClassFilter(groups) {
+  const select = document.getElementById("class-filter");
+  const classes = Array.from(new Set(groups.flatMap(g => g.records.map(r => r.category)))).sort((a, b) => a.localeCompare(b));
+  select.replaceChildren(
+    new Option("All bike classes", ""),
+    ...classes.map(c => new Option(c, c))
+  );
+}
+
+function renderRecords() {
+  const container = document.getElementById("records");
+  const countLabel = document.getElementById("records-count");
+  const query = (document.getElementById("record-search")?.value || "").trim().toLowerCase();
+  const selectedClass = document.getElementById("class-filter")?.value || "";
+
+  const filtered = [];
+  for (const group of trackGroups) {
+    const trackMatches = !query || group.track.toLowerCase().includes(query);
+    const rows = group.records.filter(rec => {
+      if (selectedClass && rec.category !== selectedClass) return false;
+      if (trackMatches) return true;
+      return rec.rider.toLowerCase().includes(query) || rec.bike.toLowerCase().includes(query);
+    });
+    if (rows.length) filtered.push({ track: group.track, raceCount: group.raceCount, records: rows });
+  }
+
+  countLabel.textContent = filtered.length + (filtered.length === 1 ? " track" : " tracks");
+
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "status-message";
+    empty.textContent = "No matching track records found.";
+    container.replaceChildren(empty);
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  for (const group of filtered) {
+    const section = document.createElement("section");
+    section.className = "record-track-section";
+
+    const header = document.createElement("div");
+    header.className = "record-track-header";
+    const title = document.createElement("span");
+    title.textContent = group.track;
+    const races = document.createElement("span");
+    races.className = "record-track-races";
+    races.textContent = group.raceCount + (group.raceCount === 1 ? " race" : " races");
+    header.append(title, races);
+
+    const table = document.createElement("div");
+    table.className = "record-table";
+
+    const colHeader = document.createElement("div");
+    colHeader.className = "record-row record-header";
+    for (const label of ["Class", "Lap Time", "Rider", "Bike", "Session", "Date"]) {
+      const cell = document.createElement("div");
+      cell.textContent = label;
+      colHeader.append(cell);
+    }
+    table.append(colHeader);
+
+    for (const rec of group.records) {
+      const row = document.createElement("div");
+      row.className = "record-row";
+
+      const cls = document.createElement("div");
+      cls.className = "record-class";
+      cls.textContent = rec.category;
+
+      const lap = document.createElement("div");
+      lap.className = "record-lap";
+      lap.textContent = formatLap(rec.lap);
+
+      const riderCell = document.createElement("div");
+      const riderLink = document.createElement("a");
+      riderLink.className = "record-rider";
+      riderLink.href = "./ranked.html#rider=" + encodeURIComponent(rec.rider);
+      riderLink.textContent = rec.rider;
+      riderCell.append(riderLink);
+
+      const bike = document.createElement("div");
+      bike.className = "record-bike";
+      bike.textContent = rec.bike || "\u2014";
+
+      const session = document.createElement("div");
+      session.className = "record-session";
+      session.textContent = rec.session;
+
+      const date = document.createElement("div");
+      date.className = "record-date";
+      date.textContent = formatDate(rec.date);
+
+      row.append(cls, lap, riderCell, bike, session, date);
+      table.append(row);
+    }
+
+    section.append(header, table);
+    fragment.append(section);
+  }
+
+  container.replaceChildren(fragment);
+}
+
+async function loadRecords() {
+  const container = document.getElementById("records");
+  try {
+    const cacheBuster = "?v=" + Date.now();
+    let data = null;
+    for (const url of [ANALYTICS_URL + cacheBuster, "./race_analytics.json" + cacheBuster]) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (res.ok) {
+          data = await res.json();
+          break;
+        }
+      } catch (e) {}
+    }
+    if (!data) throw new Error("Analytics data unavailable");
+
+    trackGroups = buildTrackRecords(data);
+    populateClassFilter(trackGroups);
+    renderRecords();
+  } catch (error) {
+    console.error("Track records error:", error);
+    const err = document.createElement("div");
+    err.className = "status-message error-message";
+    const strong = document.createElement("strong");
+    strong.textContent = "Track records could not be loaded.";
+    const small = document.createElement("small");
+    small.textContent = error.message;
+    err.append(strong, small);
+    container.replaceChildren(err);
+  }
+}
+
+document.getElementById("record-search").addEventListener("input", renderRecords);
+document.getElementById("class-filter").addEventListener("change", renderRecords);
+loadRecords();
+</script>
+
+<style>
+.social-footer{display:flex;justify-content:center;align-items:center;gap:22px;padding:28px 16px 30px;margin-top:36px;background:transparent}
+.social-footer a{display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;opacity:.78;transition:opacity .18s ease,transform .18s ease}
+.social-footer a:hover{opacity:1;transform:translateY(-2px)}
+.social-footer img{display:block;width:25px;height:25px;object-fit:contain}
+.social-footer .youtube img{width:29px;height:22px}
+</style>
+<footer class="social-footer" aria-label="Social media">
+  <a href="https://www.tiktok.com/@gpbikesacademy" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok"></a>
+  <a class="youtube" href="https://www.youtube.com/@Branny32" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ffffff" alt="YouTube"></a>
+</footer>
+
+<style id="site-corner-consistency">
+  html body *, html body *::before, html body *::after {
+    border-radius: 3px !important;
+  }
+  html body input[type="search"], html body .rider-search input,
+  html body .round-entry, html body .round-list {
+    border-radius: 3px !important;
+  }
+</style>
+</body>
+</html>

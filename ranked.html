@@ -267,6 +267,14 @@
     .back-button { display:inline-flex; align-items:center; justify-content:center; padding:4px; border:0; border-radius:4px; background:none; color:#ffffff; cursor:pointer; }
     .back-button:hover { opacity:0.75; }
     .back-button svg { display:block; width:20px; height:20px; }
+    .ranked-controls { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin:0 0 18px; }
+    .ranked-controls .rider-search { flex:1 1 280px; margin:0; }
+    .archive-controls { display:flex; align-items:center; gap:10px; }
+    .archive-controls[hidden] { display:none; }
+    .archive-select { height:44px; padding:0 12px; border:1px solid #191919; border-radius:3px; background:#0e0e0e; color:#ffffff; font:inherit; font-size:13px; font-weight:bold; cursor:pointer; }
+    .archive-select:focus { outline:none; border-color:#ff0000; }
+    .archive-reset { padding:10px 13px; border:1px solid #191919; border-radius:3px; background:#0e0e0e; color:#ffffff; font-size:13px; font-weight:bold; text-decoration:none; white-space:nowrap; }
+    .archive-reset:hover, .archive-reset:focus-visible { background:#191919; }
   </style>
 </head>
 
@@ -277,7 +285,13 @@
     <div class="masthead-inner">
       <a class="brand" href="./index.html">GP Bikes Academy</a>
       <nav class="menu">
-        <a href="./ranked.html" class="active">Ranked</a>
+        <div class="nav-dropdown">
+          <a href="./ranked.html" class="active">Ranked</a>
+          <div class="nav-dropdown-menu" aria-label="Ranked timeframes">
+            <a href="./ranked.html"><span>Nov 2026 &ndash; Jan 2027</span><span class="nav-dropdown-tag">Current</span></a>
+          </div>
+        </div>
+        <a href="./records.html">Track Records</a>
         <a href="./weekly.html">Weekly Championship</a>
         <a href="./announcements.html">Announcements</a>
         <a href="./downloads.html">Downloads</a>
@@ -298,8 +312,14 @@
 
     </div>
 
-    <div class="rider-search">
-      <input id="rider-search" type="search" placeholder="Search your in-game name..." autocomplete="off">
+    <div class="ranked-controls">
+      <div class="rider-search">
+        <input id="rider-search" type="search" placeholder="Search your in-game name..." autocomplete="off">
+      </div>
+      <div id="archive-controls" class="archive-controls" hidden>
+        <select id="period-select" class="archive-select" aria-label="Select 3-month timeframe"></select>
+        <a id="archive-reset" class="archive-reset" href="./ranked.html" hidden>Current standings</a>
+      </div>
     </div>
 
     <section class="panel">
@@ -309,6 +329,8 @@
         <div>
           Leaderboard
         </div>
+
+        <span id="period-label"></span>
 
       </div>
 
@@ -382,20 +404,136 @@
       <div id="profile" class="stats-hidden"></div>
     </section>
 
+    <div id="ranked-rules" class="rules-note">
+      <strong>Rules:</strong>
+      <ol>
+        <li>Ride respectfully otherwise you will be banned.</li>
+        <li>Only switch bike when the race restarts! To avoid double riders. Double riders can also be caused by disconnecting and connecting to the server - so please try and minimise that.</li>
+        <li>Once you drop below 20 Safety Rating you will be suspended.</li>
+      </ol>
+    </div>
+
   </div>
 
 </main>
 
+<script src="./ranked-nav.js"></script>
 <script>
-const ELO_URL =
-  "https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/elo_db.json";
+const ACADEMY_BASE =
+  "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/";
 
-const SAFETY_URL =
-  "https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/safety_db.json";
+const ELO_URL = ACADEMY_BASE + "elo_db.json";
+const SAFETY_URL = ACADEMY_BASE + "safety_db.json";
+const HISTORY_URL = ACADEMY_BASE + "elo_history.json";
 
 let playerData = [];
 let sortBy = "elo";
 let sortDirection = "desc";
+
+
+async function fetchJsonWithFallback(primaryUrl, localName) {
+  const cacheBuster = "?v=" + Date.now();
+  for (const url of [primaryUrl + cacheBuster, "./" + localName + cacheBuster]) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (res.ok) return await res.json();
+    } catch (e) {}
+  }
+  throw new Error("Could not load " + localName);
+}
+
+function buildPlayersFromMaps(eloData, safetyData) {
+  return Object.entries(eloData || {}).map(([name, stats]) => {
+    if (!stats || typeof stats !== "object" || stats.elo === undefined) return null;
+    const safetyKey = Object.keys(safetyData || {}).find(
+      key => key.toLowerCase() === name.toLowerCase()
+    );
+    const safetyStats = safetyKey ? safetyData[safetyKey] : null;
+    const hasSafety =
+      safetyStats !== null && typeof safetyStats === "object"
+      && safetyStats.safety !== undefined;
+
+    return {
+      name: name,
+      elo: Number(stats.elo) || 0,
+      wins: Number(stats.wins) || 0,
+      races: Number(stats.races) || 0,
+      podiums: Number(stats.podiums) || 0,
+      safety:
+        hasSafety && Number.isFinite(Number(safetyStats.safety))
+          ? Number(safetyStats.safety)
+          : null,
+      safetyGrade: hasSafety ? getSafetyGrade(safetyStats) : null
+    };
+  }).filter(Boolean);
+}
+
+function buildPlayersFromHistory(historyData, startYM, endYM) {
+  const players = [];
+  for (const [name, entries] of Object.entries(historyData || {})) {
+    if (!Array.isArray(entries)) continue;
+    const inPeriod = entries
+      .filter(e => {
+        const ym = String(e?.date || "").slice(0, 7);
+        return ym >= startYM && ym <= endYM;
+      })
+      .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+    if (!inPeriod.length) continue;
+
+    let wins = 0;
+    let podiums = 0;
+    for (const item of inPeriod) {
+      const fin = Number(item.finish);
+      if (fin === 1) wins++;
+      if (fin >= 1 && fin <= 3) podiums++;
+    }
+
+    players.push({
+      name,
+      elo: Number(inPeriod[inPeriod.length - 1].elo) || 0,
+      wins,
+      races: inPeriod.length,
+      podiums,
+      safety: null,
+      safetyGrade: null
+    });
+  }
+  return players;
+}
+
+function setupPeriodControls(periods, activePeriod) {
+  const label = document.getElementById("period-label");
+  const controls = document.getElementById("archive-controls");
+  const select = document.getElementById("period-select");
+  const reset = document.getElementById("archive-reset");
+
+  if (label && activePeriod) {
+    label.textContent = activePeriod.isCurrent
+      ? activePeriod.label
+      : activePeriod.label + " \u00b7 Archive";
+  }
+
+  if (!controls || !select) return;
+  const showControls = periods.length > 1 || (activePeriod && !activePeriod.isCurrent);
+  controls.hidden = !showControls;
+  if (!showControls) return;
+
+  select.replaceChildren(...periods.map(p => {
+    const opt = document.createElement("option");
+    opt.value = p.isCurrent ? "" : p.id;
+    opt.textContent = p.isCurrent ? p.label + " (Current)" : p.label;
+    opt.selected = activePeriod ? p.id === activePeriod.id : Boolean(p.isCurrent);
+    return opt;
+  }));
+
+  select.onchange = () => {
+    location.href = select.value
+      ? "./ranked.html?period=" + encodeURIComponent(select.value)
+      : "./ranked.html";
+  };
+
+  if (reset) reset.hidden = !activePeriod || Boolean(activePeriod.isCurrent);
+}
 
 
 /* Grades come directly from safety_db.json, not website thresholds. */
@@ -412,77 +550,44 @@ async function loadPlayers() {
     document.getElementById("players");
 
   try {
-    const cacheBuster =
-      "?v=" + Date.now();
+    const requestedId = new URLSearchParams(location.search).get("period");
+    const { periods } = window.GPB_PERIODS
+      ? await window.GPB_PERIODS.ready
+      : { periods: [{ id: "2026-11_2027-01", start: "2026-11", end: "2027-01", label: "Nov 2026 \u2013 Jan 2027", isCurrent: true }] };
 
-    const [eloResponse, safetyResponse] =
-      await Promise.all([
-        fetch(ELO_URL + cacheBuster, {
-          cache: "no-store"
-        }),
+    const activePeriod = (requestedId && periods.find(p => p.id === requestedId))
+      || periods.find(p => p.isCurrent)
+      || periods[0];
 
-        fetch(SAFETY_URL + cacheBuster, {
-          cache: "no-store"
-        })
+    setupPeriodControls(periods, activePeriod);
+
+    if (!activePeriod || activePeriod.isCurrent) {
+      const [eloData, safetyData] = await Promise.all([
+        fetchJsonWithFallback(ELO_URL, "elo_db.json"),
+        fetchJsonWithFallback(SAFETY_URL, "safety_db.json")
       ]);
-
-    if (!eloResponse.ok) {
-      throw new Error(
-        "Elo database HTTP " +
-        eloResponse.status
-      );
+      playerData = buildPlayersFromMaps(eloData, safetyData);
+    } else if (Array.isArray(activePeriod.players)) {
+      playerData = activePeriod.players.map(p => ({
+        name: String(p.name || ""),
+        elo: Number(p.elo) || 0,
+        wins: Number(p.wins) || 0,
+        races: Number(p.races) || 0,
+        podiums: Number(p.podiums) || 0,
+        safety: Number.isFinite(Number(p.safety)) ? Number(p.safety) : null,
+        safetyGrade: p.safetyGrade || null
+      }));
+    } else if (activePeriod.elo) {
+      playerData = buildPlayersFromMaps(activePeriod.elo, activePeriod.safety || {});
+    } else if (activePeriod.file) {
+      const snap = await fetchJsonWithFallback(ACADEMY_BASE + activePeriod.file, activePeriod.file);
+      playerData = Array.isArray(snap.players)
+        ? snap.players
+        : buildPlayersFromMaps(snap.elo || snap, snap.safety || {});
+    } else {
+      const historyData = await fetchJsonWithFallback(HISTORY_URL, "elo_history.json");
+      playerData = buildPlayersFromHistory(historyData, activePeriod.start, activePeriod.end);
     }
-
-    if (!safetyResponse.ok) {
-      throw new Error(
-        "Safety database HTTP " +
-        safetyResponse.status
-      );
-    }
-
-    const eloData =
-      await eloResponse.json();
-
-    const safetyData =
-      await safetyResponse.json();
-
-
-    playerData =
-      Object.entries(eloData).map(
-        ([name, stats]) => {
-
-          const safetyKey = Object.keys(safetyData).find(
-            key => key.toLowerCase() === name.toLowerCase()
-          );
-          const safetyStats = safetyKey ? safetyData[safetyKey] : null;
-
-          const hasSafety =
-            safetyStats !== null && typeof safetyStats === "object"
-            && safetyStats.safety !== undefined;
-
-          return {
-            name: name,
-
-            elo:
-              Number(stats.elo) || 0,
-
-            wins:
-              Number(stats.wins) || 0,
-
-            races:
-              Number(stats.races) || 0,
-
-            podiums:
-              Number(stats.podiums) || 0,
-
-            safety:
-              hasSafety && Number.isFinite(Number(safetyStats.safety))
-                ? Number(safetyStats.safety)
-                : null,
-            safetyGrade: hasSafety ? getSafetyGrade(safetyStats) : null
-          };
-        }
-      );
 
     sortAndRender();
 
@@ -856,9 +961,9 @@ loadPlayers();
 (()=>{
 const $=id=>document.getElementById(id);
 const profile=$("profile"),loading=$("loading"),view=$("rider-view");
-const board=document.querySelector(".leaderboard").closest(".panel"),searchBox=document.querySelector(".rider-search");
+const board=document.querySelector(".leaderboard").closest(".panel"),controlsBox=document.querySelector(".ranked-controls"),rulesBox=document.getElementById("ranked-rules");
 let ready=null;
-const BASE="https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/";
+const BASE="https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/";
 let data=null,elo={},safety={},history={};
 const esc=v=>{const d=document.createElement("div");d.textContent=String(v??"");return d.innerHTML};
 const n=(v,d=1)=>v==null?"—":Number(v).toFixed(d).replace(/\.0$/,"");
@@ -870,12 +975,18 @@ function safetyBadge(v, suppliedGrade){
   return `${esc(v)}${/^[SABCDE]$/.test(g)?" "+g:""}`;
 }
 function find(obj,name){if(!obj)return null;if(obj[name]!=null)return obj[name];const k=Object.keys(obj).find(k=>k.toLowerCase()===name.toLowerCase());return k?obj[k]:null}
-async function j(name,opt=false){try{const r=await fetch(BASE+name+"?v="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error(name);return await r.json()}catch(e){if(opt)return{};throw e}}
+async function j(name,opt=false){
+  for(const u of [BASE+name+"?v="+Date.now(),"./"+name+"?v="+Date.now()]){
+    try{const r=await fetch(u,{cache:"no-store"});if(r.ok)return await r.json()}catch(e){}
+  }
+  if(opt)return{};
+  throw Error(name);
+}
 const load=()=>ready||(ready=Promise.all([j("race_analytics.json"),j("elo_db.json",true),j("safety_db.json",true),j("elo_history.json",true)]).then(a=>{[data,elo,safety,history]=a}).catch(e=>{ready=null;throw e}));
 const current=()=>{const m=location.hash.match(/^#rider=(.+)$/);try{return m?decodeURIComponent(m[1]):null}catch(e){return null}};
 async function route(){
   const name=current();
-  view.hidden=!name;board.hidden=searchBox.hidden=!!name;
+  view.hidden=!name;board.hidden=!!name;if(controlsBox)controlsBox.hidden=!!name;if(rulesBox)rulesBox.hidden=!!name;
   if(!name)return;
   window.scrollTo(0,0);
   profile.classList.add("stats-hidden");loading.classList.remove("stats-hidden");

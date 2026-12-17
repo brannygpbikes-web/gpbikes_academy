@@ -54,7 +54,13 @@
     <div class="masthead-inner">
       <a class="brand" href="./index.html">GP Bikes Academy</a>
       <nav class="menu">
-        <a href="./ranked.html">Ranked</a>
+        <div class="nav-dropdown">
+          <a href="./ranked.html">Ranked</a>
+          <div class="nav-dropdown-menu" aria-label="Ranked timeframes">
+            <a href="./ranked.html"><span>Nov 2026 &ndash; Jan 2027</span><span class="nav-dropdown-tag">Current</span></a>
+          </div>
+        </div>
+        <a href="./records.html">Track Records</a>
         <a href="./weekly.html">Weekly Championship</a>
         <a href="./announcements.html">Announcements</a>
         <a href="./downloads.html">Downloads</a>
@@ -67,6 +73,7 @@
     <div id="info" class="info" hidden></div>
   </main>
 </div>
+<script src="./ranked-nav.js"></script>
 <script>
 const ANNOUNCEMENTS_URL = "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/announcements.json";
 const DATA_BASE = "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/";

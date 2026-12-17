@@ -32,14 +32,23 @@
 <body>
 <header class="masthead"><div class="masthead-inner">
   <a class="brand" href="./index.html">GP Bikes Academy</a>
-  <nav class="menu"><a href="./ranked.html">Ranked</a><a href="./weekly.html" class="active">Weekly Championship</a><a href="./announcements.html">Announcements</a><a href="./downloads.html">Downloads</a><a href="https://discord.gg/NGwKCQ96m8" target="_blank" rel="noopener noreferrer">Join the Discord</a></nav>
+  <nav class="menu"><div class="nav-dropdown"><a href="./ranked.html">Ranked</a><div class="nav-dropdown-menu" aria-label="Ranked timeframes"><a href="./ranked.html"><span>Nov 2026 &ndash; Jan 2027</span><span class="nav-dropdown-tag">Current</span></a></div></div><a href="./records.html">Track Records</a><a href="./weekly.html" class="active">Weekly Championship</a><a href="./announcements.html">Announcements</a><a href="./downloads.html">Downloads</a><a href="https://discord.gg/NGwKCQ96m8" target="_blank" rel="noopener noreferrer">Join the Discord</a></nav>
 </div></header>
 <main class="page"><div class="page-content">
   <div class="page-title"><div><h1>Weekly Championship</h1></div></div>
   <section class="championship-info" id="championship-info"><h2>Upcoming rounds</h2><p class="championship-empty">Loading race calendar...</p></section>
   <h2 style="margin:28px 0 12px;font-size:18px">Championship standings</h2>
   <div id="standings" class="standings"><div class="status-message">Loading standings...</div></div>
+  <div class="rules-note">
+    <strong>Rules:</strong>
+    <ol>
+      <li>Ride respectfully otherwise you will be banned.</li>
+      <li>Only switch bike when the race restarts! To avoid double riders. Double riders can also be caused by disconnecting and connecting to the server - so please try and minimise that.</li>
+      <li>Once you drop below 20 Safety Rating you will be suspended.</li>
+    </ol>
+  </div>
 </div></main>
+<script src="./ranked-nav.js"></script>
 <script>
 const DATA_BASE="https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/";
 function safeLink(value){try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:""}catch(e){return ""}}
