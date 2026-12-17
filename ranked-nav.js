@@ -11,7 +11,7 @@
 
   function monthLabel(year, monthIndex) {
     const d = new Date(Date.UTC(year, monthIndex, 1));
-    return MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear();
+    return MONTHS[d.getUTCMonth()] + " " + String(d.getUTCFullYear()).slice(-2);
   }
 
   function buildPeriod(startYear, startMonth) {
@@ -88,28 +88,11 @@
     periods.forEach(p => {
       const a = document.createElement("a");
       a.href = p.isCurrent ? "./ranked.html" : "./ranked.html?period=" + encodeURIComponent(p.id);
-      const text = document.createElement("span");
-      text.textContent = p.label;
-      a.append(text);
-      if (p.isCurrent) {
-        const tag = document.createElement("span");
-        tag.className = "nav-dropdown-tag";
-        tag.textContent = "Current";
-        a.append(tag);
-      }
+      a.textContent = p.label;
       const isSelected = onRanked && (activePeriodId ? activePeriodId === p.id : p.isCurrent);
       if (isSelected) a.classList.add("active");
       menu.append(a);
     });
-
-    if (periods.length <= 1) {
-      const note = document.createElement("div");
-      note.className = "nav-dropdown-note";
-      const nextSerial = START_YEAR * 12 + START_MONTH + 3;
-      const nextLabel = monthLabel(Math.floor(nextSerial / 12), nextSerial % 12);
-      note.textContent = "3-month archive begins " + nextLabel;
-      menu.append(note);
-    }
   }
 
   const generated = generateIntervals();

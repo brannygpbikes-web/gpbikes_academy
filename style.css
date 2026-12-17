@@ -1136,7 +1136,7 @@ body::before { left:0; }
     position:absolute;
     top:calc(100% + 4px);
     left:0;
-    min-width:235px;
+    min-width:170px;
     padding:6px;
     background:#0e0e0e;
     border:1px solid #242424;
@@ -1148,10 +1148,7 @@ body::before { left:0; }
 .nav-dropdown:hover .nav-dropdown-menu,
 .nav-dropdown:focus-within .nav-dropdown-menu { display:flex; flex-direction:column; gap:2px; }
 .nav-dropdown-menu a {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:14px;
+    display:block;
     padding:9px 11px;
     font-size:13px;
     font-weight:bold;
@@ -1161,8 +1158,6 @@ body::before { left:0; }
 .nav-dropdown-menu a:hover,
 .nav-dropdown-menu a:focus-visible,
 .nav-dropdown-menu a.active { background:#191919; }
-.nav-dropdown-tag { font-size:10px; text-transform:uppercase; letter-spacing:.5px; color:#ff0000; }
-.nav-dropdown-note { padding:7px 11px 5px; font-size:11px; color:#888888; border-top:1px solid #191919; margin-top:4px; }
 
 /* Small-print rules block on Ranked & Weekly */
 .rules-note {
