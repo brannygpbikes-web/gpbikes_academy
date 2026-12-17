@@ -948,6 +948,15 @@
             "track": "",
             "finish": 1,
             "race_id": "a6c01540225442d12770e47be7d75bb914616cc68e78365cc37c68915d72911a"
+        },
+        {
+            "date": "2026-12-17T17:57:11",
+            "elo": 1158,
+            "elo_before": 1140,
+            "change": 18,
+            "track": "",
+            "finish": 1,
+            "race_id": "a3988a12ff318f742cc54cf1675f0ea1b8bb418f979ae5b3efd8d90ce857062f"
         }
     ],
     "Rk_44": [
@@ -1409,6 +1418,15 @@
             "track": "",
             "finish": 6,
             "race_id": "608ad13b62730994e7b0c6547bd854ef53c1242b900ff05ff9470edc85b17832"
+        },
+        {
+            "date": "2026-12-17T17:57:11",
+            "elo": 831,
+            "elo_before": 820,
+            "change": 11,
+            "track": "",
+            "finish": 6,
+            "race_id": "a3988a12ff318f742cc54cf1675f0ea1b8bb418f979ae5b3efd8d90ce857062f"
         }
     ],
     "Billy Jones": [
@@ -10285,6 +10303,15 @@
             "track": "",
             "finish": 2,
             "race_id": "608ad13b62730994e7b0c6547bd854ef53c1242b900ff05ff9470edc85b17832"
+        },
+        {
+            "date": "2026-12-17T17:57:11",
+            "elo": 1003,
+            "elo_before": 993,
+            "change": 10,
+            "track": "",
+            "finish": 4,
+            "race_id": "a3988a12ff318f742cc54cf1675f0ea1b8bb418f979ae5b3efd8d90ce857062f"
         }
     ],
     "MARCO": [
@@ -14922,6 +14949,15 @@
             "track": "",
             "finish": 3,
             "race_id": "608ad13b62730994e7b0c6547bd854ef53c1242b900ff05ff9470edc85b17832"
+        },
+        {
+            "date": "2026-12-17T17:57:11",
+            "elo": 985,
+            "elo_before": 981,
+            "change": 4,
+            "track": "",
+            "finish": 5,
+            "race_id": "a3988a12ff318f742cc54cf1675f0ea1b8bb418f979ae5b3efd8d90ce857062f"
         }
     ],
     "pableko": [
@@ -15314,6 +15350,15 @@
             "track": "",
             "finish": 4,
             "race_id": "85614f96f4cdf702eb75261a21ab060a603895d18ec9db57aa7c8a0b99431666"
+        },
+        {
+            "date": "2026-12-17T17:57:11",
+            "elo": 935,
+            "elo_before": 902,
+            "change": 33,
+            "track": "",
+            "finish": 2,
+            "race_id": "a3988a12ff318f742cc54cf1675f0ea1b8bb418f979ae5b3efd8d90ce857062f"
         }
     ],
     "Mikrowelle": [
@@ -15717,6 +15762,15 @@
             "track": "",
             "finish": 2,
             "race_id": "ff104680d3b4cc99a227107d96dec35af3d503d9ee2180f7da04cce846071cf6"
+        },
+        {
+            "date": "2026-12-17T17:57:11",
+            "elo": 1012,
+            "elo_before": 1042,
+            "change": -30,
+            "track": "",
+            "finish": 9,
+            "race_id": "a3988a12ff318f742cc54cf1675f0ea1b8bb418f979ae5b3efd8d90ce857062f"
         }
     ],
     "P-DUKIsalmon": [
@@ -15748,6 +15802,15 @@
             "track": "",
             "finish": 9,
             "race_id": "dac53358dcc0631a8d2675d92636bc2a8e84f9842e84bbafdeff0ed86785c461"
+        },
+        {
+            "date": "2026-12-17T17:57:11",
+            "elo": 947,
+            "elo_before": 963,
+            "change": -16,
+            "track": "",
+            "finish": 8,
+            "race_id": "a3988a12ff318f742cc54cf1675f0ea1b8bb418f979ae5b3efd8d90ce857062f"
         }
     ],
     "Rayo__Wombat": [
@@ -16980,6 +17043,39 @@
             "track": "",
             "finish": 2,
             "race_id": "a6c01540225442d12770e47be7d75bb914616cc68e78365cc37c68915d72911a"
+        }
+    ],
+    "F1and3R5": [
+        {
+            "date": "2026-12-17T17:57:11",
+            "elo": 1016,
+            "elo_before": 1000,
+            "change": 16,
+            "track": "",
+            "finish": 3,
+            "race_id": "a3988a12ff318f742cc54cf1675f0ea1b8bb418f979ae5b3efd8d90ce857062f"
+        }
+    ],
+    "deantje18": [
+        {
+            "date": "2026-12-17T17:57:11",
+            "elo": 988,
+            "elo_before": 1000,
+            "change": -12,
+            "track": "",
+            "finish": 7,
+            "race_id": "a3988a12ff318f742cc54cf1675f0ea1b8bb418f979ae5b3efd8d90ce857062f"
+        }
+    ],
+    "Cabá du Cabá": [
+        {
+            "date": "2026-12-17T17:57:11",
+            "elo": 966,
+            "elo_before": 1000,
+            "change": -34,
+            "track": "",
+            "finish": 10,
+            "race_id": "a3988a12ff318f742cc54cf1675f0ea1b8bb418f979ae5b3efd8d90ce857062f"
         }
     ]
 }

@@ -1,8 +1,8 @@
 {
     "Miquel_Sinke60": {
-        "safety": 87,
-        "races": 39,
-        "contacts": 76,
+        "safety": 85,
+        "races": 40,
+        "contacts": 78,
         "clean_races": 12,
         "large_lobby_clean_streak": 0,
         "grade": "D"
@@ -24,9 +24,9 @@
         "grade": "S"
     },
     "Rk_44": {
-        "safety": 300,
-        "races": 56,
-        "contacts": 31,
+        "safety": 296,
+        "races": 57,
+        "contacts": 35,
         "clean_races": 36,
         "large_lobby_clean_streak": 0,
         "grade": "S"
@@ -315,7 +315,7 @@
     },
     "SleppyGame23": {
         "safety": 167,
-        "races": 32,
+        "races": 33,
         "contacts": 28,
         "clean_races": 14,
         "large_lobby_clean_streak": 0,
@@ -714,12 +714,12 @@
         "grade": "B"
     },
     "EgoMan": {
-        "safety": 157,
-        "races": 89,
+        "safety": 167,
+        "races": 90,
         "contacts": 155,
-        "clean_races": 35,
-        "large_lobby_clean_streak": 0,
-        "grade": "B"
+        "clean_races": 36,
+        "large_lobby_clean_streak": 1,
+        "grade": "A"
     },
     "TheJr": {
         "safety": 125,
@@ -1546,9 +1546,9 @@
         "grade": "D"
     },
     "Lookin": {
-        "safety": 131,
-        "races": 3,
-        "contacts": 2,
+        "safety": 129,
+        "races": 4,
+        "contacts": 4,
         "clean_races": 2,
         "large_lobby_clean_streak": 0,
         "grade": "B"
@@ -1602,12 +1602,12 @@
         "grade": "B"
     },
     "ola13": {
-        "safety": 161,
-        "races": 12,
+        "safety": 171,
+        "races": 13,
         "contacts": 14,
-        "clean_races": 8,
-        "large_lobby_clean_streak": 0,
-        "grade": "B"
+        "clean_races": 9,
+        "large_lobby_clean_streak": 1,
+        "grade": "A"
     },
     "Mikrowelle": {
         "safety": 145,
@@ -1666,9 +1666,9 @@
         "grade": "C"
     },
     "Revil6745": {
-        "safety": 267,
-        "races": 26,
-        "contacts": 21,
+        "safety": 265,
+        "races": 27,
+        "contacts": 23,
         "clean_races": 16,
         "large_lobby_clean_streak": 0,
         "grade": "S"
@@ -1682,12 +1682,12 @@
         "grade": "C"
     },
     "pr1c3y": {
-        "safety": 120,
-        "races": 2,
+        "safety": 130,
+        "races": 3,
         "contacts": 5,
-        "clean_races": 0,
-        "large_lobby_clean_streak": 0,
-        "grade": "C"
+        "clean_races": 1,
+        "large_lobby_clean_streak": 1,
+        "grade": "B"
     },
     "Rayo__Wombat": {
         "safety": 145,
@@ -1818,12 +1818,12 @@
         "grade": "B"
     },
     "Cabá du Cabá": {
-        "safety": 125,
-        "races": 1,
-        "contacts": 0,
+        "safety": 123,
+        "races": 2,
+        "contacts": 2,
         "clean_races": 0,
         "large_lobby_clean_streak": 0,
-        "grade": "B"
+        "grade": "C"
     },
     "Gabri Quiles": {
         "safety": 125,
@@ -2042,12 +2042,12 @@
         "grade": "B"
     },
     "F1and3R5": {
-        "safety": 125,
-        "races": 1,
-        "contacts": 0,
+        "safety": 123,
+        "races": 2,
+        "contacts": 2,
         "clean_races": 0,
         "large_lobby_clean_streak": 0,
-        "grade": "B"
+        "grade": "C"
     },
     "Mkbillion": {
         "safety": 130,
@@ -2128,5 +2128,13 @@
         "clean_races": 0,
         "large_lobby_clean_streak": 0,
         "grade": "C"
+    },
+    "deantje18": {
+        "safety": 135,
+        "races": 1,
+        "contacts": 0,
+        "clean_races": 1,
+        "large_lobby_clean_streak": 1,
+        "grade": "B"
     }
 }
