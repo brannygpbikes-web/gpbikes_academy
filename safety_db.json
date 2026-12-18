@@ -25,10 +25,10 @@
     },
     "Rk_44": {
         "safety": 290,
-        "races": 58,
+        "races": 59,
         "contacts": 38,
-        "clean_races": 36,
-        "large_lobby_clean_streak": 0,
+        "clean_races": 37,
+        "large_lobby_clean_streak": 1,
         "grade": "S"
     },
     "safety_grades": {
@@ -115,10 +115,10 @@
     },
     "tacticworks": {
         "safety": 124,
-        "races": 34,
+        "races": 35,
         "contacts": 67,
-        "clean_races": 13,
-        "large_lobby_clean_streak": 0,
+        "clean_races": 14,
+        "large_lobby_clean_streak": 1,
         "grade": "C"
     },
     "Jack": {
@@ -266,9 +266,9 @@
         "grade": "C"
     },
     "sergioo14": {
-        "safety": 43,
-        "races": 78,
-        "contacts": 204,
+        "safety": 41,
+        "races": 79,
+        "contacts": 206,
         "clean_races": 10,
         "large_lobby_clean_streak": 0,
         "grade": "E"
@@ -659,10 +659,10 @@
     },
     "izan curia": {
         "safety": 77,
-        "races": 30,
+        "races": 31,
         "contacts": 69,
-        "clean_races": 7,
-        "large_lobby_clean_streak": 0,
+        "clean_races": 8,
+        "large_lobby_clean_streak": 1,
         "grade": "D"
     },
     "vat1028": {
@@ -714,9 +714,9 @@
         "grade": "B"
     },
     "EgoMan": {
-        "safety": 183,
-        "races": 94,
-        "contacts": 157,
+        "safety": 180,
+        "races": 95,
+        "contacts": 160,
         "clean_races": 38,
         "large_lobby_clean_streak": 0,
         "grade": "A"
@@ -1435,7 +1435,7 @@
     },
     "HAVEL": {
         "safety": 130,
-        "races": 7,
+        "races": 8,
         "contacts": 12,
         "clean_races": 3,
         "large_lobby_clean_streak": 0,
@@ -1603,10 +1603,10 @@
     },
     "ola13": {
         "safety": 171,
-        "races": 13,
+        "races": 14,
         "contacts": 14,
-        "clean_races": 9,
-        "large_lobby_clean_streak": 1,
+        "clean_races": 10,
+        "large_lobby_clean_streak": 2,
         "grade": "A"
     },
     "Mikrowelle": {
@@ -1779,10 +1779,10 @@
     },
     "AITOR_44 on ig": {
         "safety": 77,
-        "races": 17,
+        "races": 18,
         "contacts": 37,
-        "clean_races": 3,
-        "large_lobby_clean_streak": 0,
+        "clean_races": 4,
+        "large_lobby_clean_streak": 1,
         "grade": "D"
     },
     "vegasan88": {
@@ -1946,9 +1946,9 @@
         "grade": "B"
     },
     "URSZIN": {
-        "safety": 120,
-        "races": 6,
-        "contacts": 14,
+        "safety": 117,
+        "races": 7,
+        "contacts": 17,
         "clean_races": 1,
         "large_lobby_clean_streak": 0,
         "grade": "C"
@@ -1970,9 +1970,9 @@
         "grade": "B"
     },
     "21vitalio": {
-        "safety": 105,
-        "races": 3,
-        "contacts": 11,
+        "safety": 101,
+        "races": 4,
+        "contacts": 15,
         "clean_races": 0,
         "large_lobby_clean_streak": 0,
         "grade": "C"
@@ -2144,5 +2144,21 @@
         "clean_races": 1,
         "large_lobby_clean_streak": 0,
         "grade": "B"
+    },
+    "teeds": {
+        "safety": 125,
+        "races": 1,
+        "contacts": 0,
+        "clean_races": 1,
+        "large_lobby_clean_streak": 1,
+        "grade": "B"
+    },
+    "Saura": {
+        "safety": 122,
+        "races": 1,
+        "contacts": 3,
+        "clean_races": 0,
+        "large_lobby_clean_streak": 0,
+        "grade": "C"
     }
 }
