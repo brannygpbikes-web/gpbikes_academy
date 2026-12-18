@@ -1,10 +1,10 @@
 {
     "Miquel_Sinke60": {
         "safety": 90,
-        "races": 41,
+        "races": 42,
         "contacts": 78,
-        "clean_races": 13,
-        "large_lobby_clean_streak": 0,
+        "clean_races": 14,
+        "large_lobby_clean_streak": 1,
         "grade": "D"
     },
     "branny": {
@@ -17,16 +17,16 @@
     },
     "AhyaAL": {
         "safety": 300,
-        "races": 48,
+        "races": 49,
         "contacts": 24,
         "clean_races": 31,
-        "large_lobby_clean_streak": 2,
+        "large_lobby_clean_streak": 0,
         "grade": "S"
     },
     "Rk_44": {
-        "safety": 286,
-        "races": 61,
-        "contacts": 42,
+        "safety": 283,
+        "races": 62,
+        "contacts": 45,
         "clean_races": 37,
         "large_lobby_clean_streak": 0,
         "grade": "S"
@@ -315,10 +315,10 @@
     },
     "SleppyGame23": {
         "safety": 170,
-        "races": 39,
+        "races": 40,
         "contacts": 39,
-        "clean_races": 17,
-        "large_lobby_clean_streak": 1,
+        "clean_races": 18,
+        "large_lobby_clean_streak": 2,
         "grade": "A"
     },
     "MaonFedrick50": {
@@ -419,10 +419,10 @@
     },
     "will 77": {
         "safety": 50,
-        "races": 29,
+        "races": 30,
         "contacts": 64,
-        "clean_races": 8,
-        "large_lobby_clean_streak": 1,
+        "clean_races": 9,
+        "large_lobby_clean_streak": 2,
         "grade": "E"
     },
     "alexiis_1622": {
@@ -595,10 +595,10 @@
     },
     "chilliams": {
         "safety": 147,
-        "races": 18,
+        "races": 19,
         "contacts": 18,
         "clean_races": 7,
-        "large_lobby_clean_streak": 2,
+        "large_lobby_clean_streak": 0,
         "grade": "B"
     },
     "Vinsky": {
@@ -714,9 +714,9 @@
         "grade": "B"
     },
     "EgoMan": {
-        "safety": 174,
-        "races": 98,
-        "contacts": 166,
+        "safety": 169,
+        "races": 99,
+        "contacts": 171,
         "clean_races": 39,
         "large_lobby_clean_streak": 0,
         "grade": "A"
@@ -787,7 +787,7 @@
     },
     "Spr0cket": {
         "safety": 110,
-        "races": 13,
+        "races": 14,
         "contacts": 22,
         "clean_races": 1,
         "large_lobby_clean_streak": 0,
@@ -1131,10 +1131,10 @@
     },
     "Danny Hinkelmann14": {
         "safety": 144,
-        "races": 33,
+        "races": 34,
         "contacts": 61,
-        "clean_races": 13,
-        "large_lobby_clean_streak": 3,
+        "clean_races": 14,
+        "large_lobby_clean_streak": 4,
         "grade": "B"
     },
     "popcoin": {
@@ -1810,9 +1810,9 @@
         "grade": "B"
     },
     "sbara": {
-        "safety": 128,
-        "races": 5,
-        "contacts": 8,
+        "safety": 126,
+        "races": 6,
+        "contacts": 10,
         "clean_races": 3,
         "large_lobby_clean_streak": 0,
         "grade": "B"
@@ -1946,11 +1946,11 @@
         "grade": "B"
     },
     "URSZIN": {
-        "safety": 137,
-        "races": 10,
-        "contacts": 22,
+        "safety": 128,
+        "races": 11,
+        "contacts": 31,
         "clean_races": 3,
-        "large_lobby_clean_streak": 1,
+        "large_lobby_clean_streak": 0,
         "grade": "B"
     },
     "Tescoskolbi": {
@@ -2059,10 +2059,10 @@
     },
     "Yung Savade": {
         "safety": 118,
-        "races": 3,
+        "races": 4,
         "contacts": 6,
-        "clean_races": 0,
-        "large_lobby_clean_streak": 0,
+        "clean_races": 1,
+        "large_lobby_clean_streak": 1,
         "grade": "C"
     },
     "JaviLapLab": {
@@ -2168,5 +2168,29 @@
         "clean_races": 0,
         "large_lobby_clean_streak": 0,
         "grade": "C"
+    },
+    "GermpiL": {
+        "safety": 121,
+        "races": 1,
+        "contacts": 4,
+        "clean_races": 0,
+        "large_lobby_clean_streak": 0,
+        "grade": "C"
+    },
+    "Freddie Barnes": {
+        "safety": 121,
+        "races": 1,
+        "contacts": 4,
+        "clean_races": 0,
+        "large_lobby_clean_streak": 0,
+        "grade": "C"
+    },
+    "billy88": {
+        "safety": 125,
+        "races": 1,
+        "contacts": 0,
+        "clean_races": 1,
+        "large_lobby_clean_streak": 1,
+        "grade": "B"
     }
 }
