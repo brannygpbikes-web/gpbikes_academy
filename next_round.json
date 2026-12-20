@@ -1,22 +1,24 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "time": "19:00",
-  "track": "Oulton park V1.0",
-  "bike": "BSB23 1.1",
+  "track": "Phillip Island Circuit v1.0",
+  "bike": "Moto3 - 2026",
   "note": "",
   "rounds": [
     {
-      "date": "2026-12-20",
+      "roundLabel": "10",
+      "date": "2026-12-27",
       "time": "19:00",
-      "track": "Oulton park V1.0",
-      "bike": "BSB23 1.1",
-      "note": "",
-      "trackLink": "https://gpb-mods.com/oulton-park-v1-0/",
-      "bikeLink": "https://gpb-mods.com/bsb-23/"
+      "track": "Phillip Island Circuit v1.0",
+      "trackLink": "https://gpb-mods.com/phillip-island-circuit-v1-0/",
+      "bike": "Moto3 - 2026",
+      "bikeLink": "https://gpb-mods.com/moto-3-2026-v0-1/",
+      "note": ""
     }
   ],
   "bikes": [],
   "tracks": [],
-  "trackLink": "https://gpb-mods.com/oulton-park-v1-0/",
-  "bikeLink": "https://gpb-mods.com/bsb-23/"
+  "trackLink": "https://gpb-mods.com/phillip-island-circuit-v1-0/",
+  "bikeLink": "https://gpb-mods.com/moto-3-2026-v0-1/",
+  "roundLabel": "10"
 }
