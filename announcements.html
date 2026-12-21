@@ -221,6 +221,7 @@
 </main>
 
 
+<script src="./reactions.js"></script>
 <script src="./ranked-nav.js"></script>
 <script>
 
@@ -339,6 +340,8 @@ async function loadAnnouncements() {
 
                 `;
 
+
+                if (window.Reactions) Reactions.mount(article, Reactions.idFor(announcement));
 
                 container.appendChild(
                     article
