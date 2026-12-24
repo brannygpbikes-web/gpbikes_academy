@@ -5983,6 +5983,15 @@
             "track": "",
             "finish": 2,
             "race_id": "5b96bd8841246a86a22b16f8239d843e3d2b85cd5098564a312d8169648f326f"
+        },
+        {
+            "date": "2026-12-24T19:42:30",
+            "elo": 1008,
+            "elo_before": 977,
+            "change": 31,
+            "track": "",
+            "finish": 1,
+            "race_id": "c86b96011e16654aae3eaa68ca9d0354e72e4a7c15afc6840130b59da828cfdb"
         }
     ],
     "rayzenev": [
@@ -11941,6 +11950,15 @@
             "track": "",
             "finish": 3,
             "race_id": "5b96bd8841246a86a22b16f8239d843e3d2b85cd5098564a312d8169648f326f"
+        },
+        {
+            "date": "2026-12-24T19:42:30",
+            "elo": 969,
+            "elo_before": 988,
+            "change": -19,
+            "track": "",
+            "finish": 6,
+            "race_id": "c86b96011e16654aae3eaa68ca9d0354e72e4a7c15afc6840130b59da828cfdb"
         }
     ],
     "MARCO": [
@@ -16256,6 +16274,15 @@
             "track": "",
             "finish": 4,
             "race_id": "5b96bd8841246a86a22b16f8239d843e3d2b85cd5098564a312d8169648f326f"
+        },
+        {
+            "date": "2026-12-24T19:42:30",
+            "elo": 1039,
+            "elo_before": 1023,
+            "change": 16,
+            "track": "",
+            "finish": 2,
+            "race_id": "c86b96011e16654aae3eaa68ca9d0354e72e4a7c15afc6840130b59da828cfdb"
         }
     ],
     "Yuri Semenov": [
@@ -18985,6 +19012,15 @@
             "track": "",
             "finish": 1,
             "race_id": "5b96bd8841246a86a22b16f8239d843e3d2b85cd5098564a312d8169648f326f"
+        },
+        {
+            "date": "2026-12-24T19:42:30",
+            "elo": 1050,
+            "elo_before": 1045,
+            "change": 5,
+            "track": "",
+            "finish": 3,
+            "race_id": "c86b96011e16654aae3eaa68ca9d0354e72e4a7c15afc6840130b59da828cfdb"
         }
     ],
     "MALOUINE": [
@@ -20451,6 +20487,15 @@
             "track": "",
             "finish": 11,
             "race_id": "e73235aabb8798187d221b84069aca860b95efebbc9d2ce8135b3d5a252d20ac"
+        },
+        {
+            "date": "2026-12-24T19:42:30",
+            "elo": 969,
+            "elo_before": 977,
+            "change": -8,
+            "track": "",
+            "finish": 5,
+            "race_id": "c86b96011e16654aae3eaa68ca9d0354e72e4a7c15afc6840130b59da828cfdb"
         }
     ],
     "Liam Hunneman#37": [
@@ -20529,6 +20574,15 @@
             "track": "",
             "finish": 7,
             "race_id": "5b96bd8841246a86a22b16f8239d843e3d2b85cd5098564a312d8169648f326f"
+        },
+        {
+            "date": "2026-12-24T19:42:30",
+            "elo": 954,
+            "elo_before": 950,
+            "change": 4,
+            "track": "",
+            "finish": 4,
+            "race_id": "c86b96011e16654aae3eaa68ca9d0354e72e4a7c15afc6840130b59da828cfdb"
         }
     ],
     "DeeDeeDene": [
@@ -20571,6 +20625,17 @@
             "track": "",
             "finish": 10,
             "race_id": "e73235aabb8798187d221b84069aca860b95efebbc9d2ce8135b3d5a252d20ac"
+        }
+    ],
+    "Gui Dias": [
+        {
+            "date": "2026-12-24T19:42:30",
+            "elo": 971,
+            "elo_before": 1000,
+            "change": -29,
+            "track": "",
+            "finish": 7,
+            "race_id": "c86b96011e16654aae3eaa68ca9d0354e72e4a7c15afc6840130b59da828cfdb"
         }
     ]
 }
