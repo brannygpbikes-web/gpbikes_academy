@@ -30,10 +30,10 @@
         "podiums": 3
     },
     "sandnes": {
-        "elo": 1023,
-        "wins": 2,
-        "races": 11,
-        "podiums": 9
+        "elo": 1038,
+        "wins": 3,
+        "races": 12,
+        "podiums": 10
     },
     "Bonzo": {
         "elo": 1000,
@@ -1140,10 +1140,10 @@
         "podiums": 4
     },
     "Boxeador": {
-        "elo": 994,
+        "elo": 995,
         "wins": 0,
-        "races": 1,
-        "podiums": 0
+        "races": 2,
+        "podiums": 1
     },
     "Mohze": {
         "elo": 1001,
@@ -1500,15 +1500,15 @@
         "podiums": 2
     },
     "Henrik83": {
-        "elo": 1000,
+        "elo": 985,
         "wins": 0,
-        "races": 1,
+        "races": 2,
         "podiums": 1
     },
     "B3n_0": {
-        "elo": 1021,
+        "elo": 1012,
         "wins": 0,
-        "races": 4,
+        "races": 5,
         "podiums": 1
     },
     "F1and3R5": {
@@ -1684,5 +1684,11 @@
         "wins": 0,
         "races": 1,
         "podiums": 0
+    },
+    "KeithyLemon2006": {
+        "elo": 1008,
+        "wins": 0,
+        "races": 1,
+        "podiums": 1
     }
 }

@@ -58,9 +58,9 @@
         "grade": "B"
     },
     "sandnes": {
-        "safety": 102,
-        "races": 11,
-        "contacts": 21,
+        "safety": 100,
+        "races": 12,
+        "contacts": 22,
         "clean_races": 4,
         "large_lobby_clean_streak": 0,
         "grade": "C"
@@ -715,7 +715,7 @@
     },
     "EgoMan": {
         "safety": 215,
-        "races": 135,
+        "races": 136,
         "contacts": 226,
         "clean_races": 55,
         "large_lobby_clean_streak": 0,
@@ -1586,9 +1586,9 @@
         "grade": "B"
     },
     "Boxeador": {
-        "safety": 132,
-        "races": 2,
-        "contacts": 3,
+        "safety": 126,
+        "races": 3,
+        "contacts": 6,
         "clean_races": 1,
         "large_lobby_clean_streak": 0,
         "grade": "B"
@@ -2114,17 +2114,17 @@
         "grade": "B"
     },
     "Henrik83": {
-        "safety": 130,
-        "races": 1,
+        "safety": 140,
+        "races": 2,
         "contacts": 0,
-        "clean_races": 1,
+        "clean_races": 2,
         "large_lobby_clean_streak": 0,
         "grade": "B"
     },
     "B3n_0": {
-        "safety": 105,
-        "races": 4,
-        "contacts": 12,
+        "safety": 101,
+        "races": 5,
+        "contacts": 14,
         "clean_races": 1,
         "large_lobby_clean_streak": 0,
         "grade": "C"
@@ -2344,5 +2344,13 @@
         "clean_races": 1,
         "large_lobby_clean_streak": 0,
         "grade": "B"
+    },
+    "KeithyLemon2006": {
+        "safety": 123,
+        "races": 1,
+        "contacts": 1,
+        "clean_races": 0,
+        "large_lobby_clean_streak": 0,
+        "grade": "C"
     }
 }

@@ -1971,6 +1971,15 @@
             "track": "",
             "finish": 3,
             "race_id": "4cdd6ee495b9597cb30ddfd7f29b394d5ce803ad67ca4e9db251e90e0ab163e6"
+        },
+        {
+            "date": "2026-12-26T19:30:56",
+            "elo": 1038,
+            "elo_before": 1023,
+            "change": 15,
+            "track": "",
+            "finish": 1,
+            "race_id": "0dd73c781a9cebd3935244b22c24f8d908dc09af005bc1c2a397c03f20ecd58d"
         }
     ],
     "Bonzo": [
@@ -17875,6 +17884,15 @@
             "track": "",
             "finish": 6,
             "race_id": "b283f54ff21f0c7f2cf7a08a74e96708d5b1fec5fc64e1c95f02fedde3a7d1be"
+        },
+        {
+            "date": "2026-12-26T19:30:56",
+            "elo": 995,
+            "elo_before": 994,
+            "change": 1,
+            "track": "",
+            "finish": 3,
+            "race_id": "0dd73c781a9cebd3935244b22c24f8d908dc09af005bc1c2a397c03f20ecd58d"
         }
     ],
     "Mohze": [
@@ -20290,6 +20308,15 @@
             "track": "",
             "finish": 2,
             "race_id": "37b9a6728add16d58163e238b580051d1f48da102d9dd0e80594da00001f546c"
+        },
+        {
+            "date": "2026-12-26T19:30:56",
+            "elo": 985,
+            "elo_before": 1000,
+            "change": -15,
+            "track": "",
+            "finish": 5,
+            "race_id": "0dd73c781a9cebd3935244b22c24f8d908dc09af005bc1c2a397c03f20ecd58d"
         }
     ],
     "B3n_0": [
@@ -20328,6 +20355,15 @@
             "track": "",
             "finish": 6,
             "race_id": "6aba786fe3294b7d1ec29e132bc7d2e7c2c2080e2819ce8d2a66ec99095737cf"
+        },
+        {
+            "date": "2026-12-26T19:30:56",
+            "elo": 1012,
+            "elo_before": 1021,
+            "change": -9,
+            "track": "",
+            "finish": 4,
+            "race_id": "0dd73c781a9cebd3935244b22c24f8d908dc09af005bc1c2a397c03f20ecd58d"
         }
     ],
     "F1and3R5": [
@@ -21052,6 +21088,17 @@
             "track": "",
             "finish": 8,
             "race_id": "71ad0ab71a9c9bb9ca0f0593e0097c186bd42381c0f01d64a9329db3be436880"
+        }
+    ],
+    "KeithyLemon2006": [
+        {
+            "date": "2026-12-26T19:30:56",
+            "elo": 1008,
+            "elo_before": 1000,
+            "change": 8,
+            "track": "",
+            "finish": 2,
+            "race_id": "0dd73c781a9cebd3935244b22c24f8d908dc09af005bc1c2a397c03f20ecd58d"
         }
     ]
 }
