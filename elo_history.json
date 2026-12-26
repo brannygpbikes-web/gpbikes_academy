@@ -12211,6 +12211,15 @@
             "track": "",
             "finish": 3,
             "race_id": "05c164202c492bc42d3177a8c60ca4cb149987136d973e6faa6d75a853258efa"
+        },
+        {
+            "date": "2026-12-26T20:10:25",
+            "elo": 1013,
+            "elo_before": 997,
+            "change": 16,
+            "track": "",
+            "finish": 1,
+            "race_id": "93327520d94a077fcd8d77439fea8bf615046464e8c4231f89ff8a943297e1d0"
         }
     ],
     "MARCO": [
@@ -14511,6 +14520,15 @@
             "track": "",
             "finish": 6,
             "race_id": "9dfb9ecad2dbd5f5433962981599515506ee0bfb4985bdc0140a1cc815a4a106"
+        },
+        {
+            "date": "2026-12-26T20:10:25",
+            "elo": 972,
+            "elo_before": 971,
+            "change": 1,
+            "track": "",
+            "finish": 3,
+            "race_id": "93327520d94a077fcd8d77439fea8bf615046464e8c4231f89ff8a943297e1d0"
         }
     ],
     "jackdunabie413": [
@@ -15528,6 +15546,15 @@
             "track": "",
             "finish": 2,
             "race_id": "228674c4317bf93a1f927fc911d9833341c1f8aef26206e173a27f842be6b03b"
+        },
+        {
+            "date": "2026-12-26T20:10:25",
+            "elo": 1001,
+            "elo_before": 1010,
+            "change": -9,
+            "track": "",
+            "finish": 4,
+            "race_id": "93327520d94a077fcd8d77439fea8bf615046464e8c4231f89ff8a943297e1d0"
         }
     ],
     "Bacov": [
@@ -17181,6 +17208,15 @@
             "track": "",
             "finish": 4,
             "race_id": "b643f7486eb3d2d1e4186bfc9c9ffa484ea3c57954964aac3796883d0effb0be"
+        },
+        {
+            "date": "2026-12-26T20:10:25",
+            "elo": 1006,
+            "elo_before": 998,
+            "change": 8,
+            "track": "",
+            "finish": 2,
+            "race_id": "93327520d94a077fcd8d77439fea8bf615046464e8c4231f89ff8a943297e1d0"
         }
     ],
     "Fury of Energy": [
@@ -21135,6 +21171,17 @@
             "track": "",
             "finish": 2,
             "race_id": "0dd73c781a9cebd3935244b22c24f8d908dc09af005bc1c2a397c03f20ecd58d"
+        }
+    ],
+    "Skizzme": [
+        {
+            "date": "2026-12-26T20:10:25",
+            "elo": 984,
+            "elo_before": 1000,
+            "change": -16,
+            "track": "",
+            "finish": 5,
+            "race_id": "93327520d94a077fcd8d77439fea8bf615046464e8c4231f89ff8a943297e1d0"
         }
     ]
 }
