@@ -26,6 +26,14 @@
     .standing-name { font-size:1.15rem; font-weight:600; text-transform:uppercase; letter-spacing:.4px; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .standing-pts { font-size:1.1rem; font-weight:700; color:#ffffff; white-space:nowrap; }
     .standings .status-message { grid-column:1/-1; font-family:Arial,Helvetica,sans-serif; }
+    .past-seasons h2 { margin:34px 0 12px; font-size:18px; }
+    .season { margin:0 0 8px; }
+    .season summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; background:#0e0e0e; box-shadow:0 2px 6px rgba(0,0,0,.45); font-family:'Oswald',sans-serif; font-size:1.15rem; font-weight:600; text-transform:uppercase; letter-spacing:.4px; color:#fff; cursor:pointer; list-style:none; }
+    .season summary::-webkit-details-marker { display:none; }
+    .season summary::after { content:""; width:8px; height:8px; margin-right:4px; border:solid #aaa; border-width:0 2px 2px 0; transform:rotate(45deg); }
+    .season[open] summary::after { transform:rotate(225deg); }
+    .season summary:focus-visible { outline:2px solid #aaa; outline-offset:2px; }
+    .season .standings { margin:10px 0 18px; }
     @media(max-width:900px){.standings{grid-auto-flow:row;grid-template-rows:none;grid-auto-rows:36px;grid-template-columns:1fr;gap:8px}}
   </style>
 </head>
@@ -46,6 +54,7 @@
       <li>Please stay on one bike after connecting to stop double riders.</li>
     </ol>
   </div>
+  <section class="past-seasons" id="past-seasons" hidden><h2>Past championships</h2></section>
 </div></main>
 <script src="./ranked-nav.js"></script>
 <script>
@@ -54,7 +63,22 @@ function safeLink(value){try{const u=new URL(value);return ["http:","https:"].in
 function linked(parent,value,explicit){let label=String(value||"").trim(),href=safeLink(explicit);const m=label.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/i);if(m){label=m[1];if(!href)href=safeLink(m[2])}if(href){const a=document.createElement("a");a.href=href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;parent.append(a)}else parent.append(document.createTextNode(label))}
 async function loadChampionship(){const box=document.getElementById("championship-info");try{const res=await fetch(DATA_BASE+"next_round.json?v="+Date.now(),{cache: "no-store", signal: AbortSignal.timeout(15000)});if(!res.ok)throw Error("load");const data=await res.json();const today=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"});const rounds=(Array.isArray(data.rounds)?data.rounds:(data.date?[data]:[])).filter(r=>r.date&&r.track&&r.date>=today).sort((a,b)=>a.date.localeCompare(b.date));const heading=box.querySelector("h2");box.replaceChildren(heading);if(!rounds.length){const p=document.createElement("p");p.className="championship-empty";p.textContent="No upcoming race dates have been published.";box.append(p);return}const list=document.createElement("div");list.className="round-list";rounds.forEach((r,i)=>{const card=document.createElement("article");card.className="round-entry";const date=document.createElement("p");date.className="round-date";date.textContent=(r.roundLabel?String(r.roundLabel).trim()+" · ":"")+new Date(r.date+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});const track=document.createElement("p");track.className="round-track";linked(track,r.track,r.trackLink);const meta=document.createElement("p");meta.className="round-meta";meta.append(document.createTextNode((r.time?r.time+" UK time":"Time TBC")+(r.bike?" · ":"") ));if(r.bike)linked(meta,r.bike,r.bikeLink);if(r.note)meta.append(document.createTextNode(" · "+r.note));card.append(date,track,meta);list.append(card)});box.append(list)}catch(e){box.innerHTML="<h2>Upcoming rounds</h2><p class=\"championship-empty\">Race calendar could not be loaded.</p>"}}
 loadChampionship();
-(async()=>{const box=document.getElementById("standings");try{const res=await fetch(DATA_BASE+"weekly.json?v="+Date.now(),{cache: "no-store", signal: AbortSignal.timeout(15000)});if(!res.ok)throw Error("load");const list=(await res.json()).standings||[];if(!list.length){box.textContent="No standings yet.";return}box.style.setProperty("--rows",Math.ceil(list.length/2));box.replaceChildren(...list.map(r=>{const row=document.createElement("div");row.className="standing";const make=(cls,text)=>{const d=document.createElement("div");d.className=cls;d.textContent=text;return d};const info=make("standing-info","");info.append(make("standing-name",r.name),make("standing-pts",r.pts+" PTS"));row.append(make("standing-pos",r.pos),info);return row}))}catch(e){box.textContent="Standings could not be loaded."}})();
+function fillStandings(box,list){
+  box.style.setProperty("--rows",Math.ceil(list.length/2));
+  box.replaceChildren(...list.map(r=>{const row=document.createElement("div");row.className="standing";const make=(cls,text)=>{const d=document.createElement("div");d.className=cls;d.textContent=text;return d};const info=make("standing-info","");info.append(make("standing-name",r.name),make("standing-pts",r.pts+" PTS"));row.append(make("standing-pos",r.pos),info);return row}));
+}
+function showArchive(archive){
+  const section=document.getElementById("past-seasons");
+  [...archive].sort((a,b)=>b.season-a.season).forEach(s=>{
+    const item=document.createElement("details");item.className="season";
+    const title=document.createElement("summary");title.textContent="Season "+s.season;
+    const table=document.createElement("div");table.className="standings";
+    fillStandings(table,s.standings||[]);
+    item.append(title,table);section.append(item);
+  });
+  section.hidden=!archive.length;
+}
+(async()=>{const box=document.getElementById("standings");try{const res=await fetch(DATA_BASE+"weekly.json?v="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error("load");const data=await res.json();const archive=data.archive||[];showArchive(archive);const list=data.standings||[];if(data.active===false&&archive.length){box.style.display="block";box.innerHTML='<div class="status-message">Season '+Number(data.season)+' has finished. See the final standings under Past championships below.</div>';return}if(!list.length){box.textContent="No standings yet.";return}fillStandings(box,list)}catch(e){box.textContent="Standings could not be loaded."}})();
 </script>
 
 <style>
@@ -85,21 +109,20 @@ loadChampionship();
 
 <style id="championship-standings-edge-radius">
   /* Championship rows: rounded only at the two outside ends. */
-  #standings .standing {
+  .standings .standing {
     border-radius: 3px !important;
     overflow: hidden;
   }
-  #standings .standing-pos {
+  .standings .standing-pos {
     border-radius: 3px 0 0 3px !important;
   }
-  #standings .standing-info {
+  .standings .standing-info {
     border-radius: 0 3px 3px 0 !important;
   }
-  #standings .standing-name,
-  #standings .standing-pts {
+  .standings .standing-name,
+  .standings .standing-pts {
     border-radius: 0 !important;
   }
 </style>
 </body>
 </html>
-```[cite: 1]
