@@ -421,7 +421,7 @@
 <script src="./ranked-nav.js"></script>
 <script>
 const ACADEMY_BASE =
-  "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/";
+  "./";
 
 const ELO_URL = ACADEMY_BASE + "elo_db.json";
 const SAFETY_URL = ACADEMY_BASE + "safety_db.json";
@@ -436,7 +436,7 @@ async function fetchJsonWithFallback(primaryUrl, localName) {
   const cacheBuster = "?v=" + Date.now();
   for (const url of [primaryUrl + cacheBuster, "./" + localName + cacheBuster]) {
     try {
-      const res = await fetch(url, { cache: "no-store" });
+      const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(15000) });
       if (res.ok) return await res.json();
     } catch (e) {}
   }
@@ -964,7 +964,7 @@ const $=id=>document.getElementById(id);
 const profile=$("profile"),loading=$("loading"),view=$("rider-view");
 const board=document.querySelector(".leaderboard").closest(".panel"),controlsBox=document.querySelector(".ranked-controls"),rulesBox=document.getElementById("ranked-rules");
 let ready=null;
-const BASE="https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/";
+const BASE="./";
 let data=null,elo={},safety={},history={};
 const esc=v=>{const d=document.createElement("div");d.textContent=String(v??"");return d.innerHTML};
 const n=(v,d=1)=>v==null?"—":Number(v).toFixed(d).replace(/\.0$/,"");
@@ -978,7 +978,7 @@ function safetyBadge(v, suppliedGrade){
 function find(obj,name){if(!obj)return null;if(obj[name]!=null)return obj[name];const k=Object.keys(obj).find(k=>k.toLowerCase()===name.toLowerCase());return k?obj[k]:null}
 async function j(name,opt=false){
   for(const u of [BASE+name+"?v="+Date.now(),"./"+name+"?v="+Date.now()]){
-    try{const r=await fetch(u,{cache:"no-store"});if(r.ok)return await r.json()}catch(e){}
+    try{const r=await fetch(u,{cache: "no-store", signal: AbortSignal.timeout(15000)});if(r.ok)return await r.json()}catch(e){}
   }
   if(opt)return{};
   throw Error(name);

@@ -143,7 +143,7 @@
 <script src="./ranked-nav.js"></script>
 <script>
 const DOWNLOADS_URL =
-  "https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/downloads.json";
+  "./downloads.json";
 
 async function loadDownloads() {
   const container = document.getElementById("downloads");
@@ -152,7 +152,7 @@ async function loadDownloads() {
     const response = await fetch(
       DOWNLOADS_URL + "?v=" + Date.now(),
       {
-        cache: "no-store"
+        cache: "no-store", signal: AbortSignal.timeout(15000)
       }
     );
 

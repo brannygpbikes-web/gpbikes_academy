@@ -190,7 +190,7 @@
 
 <script src="./ranked-nav.js"></script>
 <script>
-const ANALYTICS_URL = "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/race_analytics.json";
+const ANALYTICS_URL = "./race_analytics.json";
 let trackGroups = [];
 
 function formatLap(seconds) {
@@ -368,7 +368,7 @@ async function loadRecords() {
     let data = null;
     for (const url of [ANALYTICS_URL + cacheBuster, "./race_analytics.json" + cacheBuster]) {
       try {
-        const res = await fetch(url, { cache: "no-store" });
+        const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(15000) });
         if (res.ok) {
           data = await res.json();
           break;

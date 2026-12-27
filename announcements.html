@@ -226,7 +226,7 @@
 <script>
 
 const ANNOUNCEMENTS_URL =
-    "https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/announcements.json";
+    "./announcements.json";
 
 
 async function loadAnnouncements() {
@@ -246,7 +246,7 @@ async function loadAnnouncements() {
             Date.now(),
 
             {
-                cache: "no-store"
+                cache: "no-store", signal: AbortSignal.timeout(15000)
             }
 
         );

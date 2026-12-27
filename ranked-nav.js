@@ -2,7 +2,7 @@
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const START_YEAR = 2026;
   const START_MONTH = 10; // November (0-indexed)
-  const RAW_BASE = "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/";
+  const RAW_BASE = "./";
 
   function monthKey(year, monthIndex) {
     const d = new Date(Date.UTC(year, monthIndex, 1));
@@ -54,7 +54,7 @@
   async function fetchArchivesManifest() {
     for (const url of [RAW_BASE + "archives.json?v=" + Date.now(), "./archives.json?v=" + Date.now()]) {
       try {
-        const res = await fetch(url, { cache: "no-store" });
+        const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(15000) });
         if (res.ok) return await res.json();
       } catch (e) {}
     }
