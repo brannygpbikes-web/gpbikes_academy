@@ -1,4 +1,6 @@
 {
+    "season": 4,
+    "active": false,
     "standings": [
         {
             "pos": "1",
@@ -204,6 +206,219 @@
             "pos": "37=",
             "name": "vankyll",
             "pts": 1
+        }
+    ],
+    "archive": [
+        {
+            "season": 4,
+            "finished_at": "2026-12-27T23:49:07",
+            "standings": [
+                {
+                    "pos": "1",
+                    "name": "Dede",
+                    "pts": 169
+                },
+                {
+                    "pos": "2",
+                    "name": "branny",
+                    "pts": 121
+                },
+                {
+                    "pos": "3",
+                    "name": "oover",
+                    "pts": 93
+                },
+                {
+                    "pos": "4",
+                    "name": "Triton",
+                    "pts": 62
+                },
+                {
+                    "pos": "5=",
+                    "name": "Lou",
+                    "pts": 47
+                },
+                {
+                    "pos": "5=",
+                    "name": "tacticworks",
+                    "pts": 47
+                },
+                {
+                    "pos": "7",
+                    "name": "Mikrowelle",
+                    "pts": 44
+                },
+                {
+                    "pos": "8",
+                    "name": "Gonzalo Molina",
+                    "pts": 33
+                },
+                {
+                    "pos": "9",
+                    "name": "Creisi48",
+                    "pts": 32
+                },
+                {
+                    "pos": "10",
+                    "name": "chilliams",
+                    "pts": 18
+                },
+                {
+                    "pos": "11=",
+                    "name": "Billy Jones",
+                    "pts": 15
+                },
+                {
+                    "pos": "11=",
+                    "name": "ffdez__",
+                    "pts": 15
+                },
+                {
+                    "pos": "11=",
+                    "name": "Miquel_Sinke60",
+                    "pts": 15
+                },
+                {
+                    "pos": "14=",
+                    "name": "chi",
+                    "pts": 12
+                },
+                {
+                    "pos": "14=",
+                    "name": "moe",
+                    "pts": 12
+                },
+                {
+                    "pos": "14=",
+                    "name": "skalf",
+                    "pts": 12
+                },
+                {
+                    "pos": "17",
+                    "name": "Markus Fester",
+                    "pts": 11
+                },
+                {
+                    "pos": "18=",
+                    "name": "adrix",
+                    "pts": 10
+                },
+                {
+                    "pos": "18=",
+                    "name": "Carlos_mr",
+                    "pts": 10
+                },
+                {
+                    "pos": "18=",
+                    "name": "DUC",
+                    "pts": 10
+                },
+                {
+                    "pos": "18=",
+                    "name": "Nuno",
+                    "pts": 10
+                },
+                {
+                    "pos": "18=",
+                    "name": "ShaiGP",
+                    "pts": 10
+                },
+                {
+                    "pos": "18=",
+                    "name": "Spiderman2005",
+                    "pts": 10
+                },
+                {
+                    "pos": "24=",
+                    "name": "maxithm",
+                    "pts": 8
+                },
+                {
+                    "pos": "24=",
+                    "name": "Outrunning Child Support",
+                    "pts": 8
+                },
+                {
+                    "pos": "26=",
+                    "name": "Ahy",
+                    "pts": 6
+                },
+                {
+                    "pos": "26=",
+                    "name": "AwashMicrobe",
+                    "pts": 6
+                },
+                {
+                    "pos": "26=",
+                    "name": "Eneko Garcia #14",
+                    "pts": 6
+                },
+                {
+                    "pos": "26=",
+                    "name": "Karchin278",
+                    "pts": 6
+                },
+                {
+                    "pos": "26=",
+                    "name": "Scorlog",
+                    "pts": 6
+                },
+                {
+                    "pos": "31=",
+                    "name": "Agatino Bivona",
+                    "pts": 4
+                },
+                {
+                    "pos": "31=",
+                    "name": "BOMBOCLATT",
+                    "pts": 4
+                },
+                {
+                    "pos": "31=",
+                    "name": "HAVEL",
+                    "pts": 4
+                },
+                {
+                    "pos": "31=",
+                    "name": "indi_racing",
+                    "pts": 4
+                },
+                {
+                    "pos": "35=",
+                    "name": "Ibai Merino",
+                    "pts": 2
+                },
+                {
+                    "pos": "35=",
+                    "name": "teeds",
+                    "pts": 2
+                },
+                {
+                    "pos": "37=",
+                    "name": "Aggressive Tax collector",
+                    "pts": 1
+                },
+                {
+                    "pos": "37=",
+                    "name": "Boxeador",
+                    "pts": 1
+                },
+                {
+                    "pos": "37=",
+                    "name": "Mkbillion",
+                    "pts": 1
+                },
+                {
+                    "pos": "37=",
+                    "name": "ska",
+                    "pts": 1
+                },
+                {
+                    "pos": "37=",
+                    "name": "vankyll",
+                    "pts": 1
+                }
+            ]
         }
     ]
 }
