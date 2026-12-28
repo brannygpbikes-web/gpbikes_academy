@@ -13879,6 +13879,15 @@
             "track": "",
             "finish": 9,
             "race_id": "1cf68fc81ab46f1540e2983842d3d9684659d534a692b136082fefb139aeb52d"
+        },
+        {
+            "date": "2026-12-28T20:37:22",
+            "elo": 1006,
+            "elo_before": 1001,
+            "change": 5,
+            "track": "",
+            "finish": 2,
+            "race_id": "3902f2ffc2b0a9c137916fed31ef569c0e24d0b8795ae89051ebdede68386373"
         }
     ],
     "vasco19": [
@@ -18852,6 +18861,15 @@
             "track": "",
             "finish": 4,
             "race_id": "a912697ddf6ddeb174b096911e234530435ee3dcf8b11076324ce891d7269fdc"
+        },
+        {
+            "date": "2026-12-28T20:37:22",
+            "elo": 1007,
+            "elo_before": 991,
+            "change": 16,
+            "track": "",
+            "finish": 1,
+            "race_id": "3902f2ffc2b0a9c137916fed31ef569c0e24d0b8795ae89051ebdede68386373"
         }
     ],
     "Milan Hunneman #6": [
@@ -21865,6 +21883,26 @@
             "track": "",
             "finish": 3,
             "race_id": "a912697ddf6ddeb174b096911e234530435ee3dcf8b11076324ce891d7269fdc"
+        },
+        {
+            "date": "2026-12-28T20:37:22",
+            "elo": 991,
+            "elo_before": 996,
+            "change": -5,
+            "track": "",
+            "finish": 3,
+            "race_id": "3902f2ffc2b0a9c137916fed31ef569c0e24d0b8795ae89051ebdede68386373"
+        }
+    ],
+    "JZ Kubon": [
+        {
+            "date": "2026-12-28T20:37:22",
+            "elo": 984,
+            "elo_before": 1000,
+            "change": -16,
+            "track": "",
+            "finish": 4,
+            "race_id": "3902f2ffc2b0a9c137916fed31ef569c0e24d0b8795ae89051ebdede68386373"
         }
     ]
 }
