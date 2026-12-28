@@ -3027,6 +3027,15 @@
             "track": "",
             "finish": 3,
             "race_id": "d439e87b63d43d10afed42996ec1400b0fb9d57cdcee39e9d8d026f8895fa91a"
+        },
+        {
+            "date": "2026-12-28T20:16:26",
+            "elo": 1042,
+            "elo_before": 1027,
+            "change": 15,
+            "track": "",
+            "finish": 1,
+            "race_id": "a912697ddf6ddeb174b096911e234530435ee3dcf8b11076324ce891d7269fdc"
         }
     ],
     "tacticworks": [
@@ -16074,6 +16083,15 @@
             "track": "",
             "finish": 1,
             "race_id": "775a54403e4eea3df9850f0a214fdda97f6592c602ebc6a410a752dbaa9bf902"
+        },
+        {
+            "date": "2026-12-28T20:16:26",
+            "elo": 1031,
+            "elo_before": 1026,
+            "change": 5,
+            "track": "",
+            "finish": 2,
+            "race_id": "a912697ddf6ddeb174b096911e234530435ee3dcf8b11076324ce891d7269fdc"
         }
     ],
     "Matteo 42": [
@@ -18825,6 +18843,15 @@
             "track": "",
             "finish": 12,
             "race_id": "bd9087ba926172a78d9dc13e14997492d7c7d5b735d955450ce701dcce6c7754"
+        },
+        {
+            "date": "2026-12-28T20:16:26",
+            "elo": 991,
+            "elo_before": 1007,
+            "change": -16,
+            "track": "",
+            "finish": 4,
+            "race_id": "a912697ddf6ddeb174b096911e234530435ee3dcf8b11076324ce891d7269fdc"
         }
     ],
     "Milan Hunneman #6": [
@@ -21827,6 +21854,17 @@
             "track": "",
             "finish": 5,
             "race_id": "d439e87b63d43d10afed42996ec1400b0fb9d57cdcee39e9d8d026f8895fa91a"
+        }
+    ],
+    "lekkerballeneten!!": [
+        {
+            "date": "2026-12-28T20:16:26",
+            "elo": 996,
+            "elo_before": 1000,
+            "change": -4,
+            "track": "",
+            "finish": 3,
+            "race_id": "a912697ddf6ddeb174b096911e234530435ee3dcf8b11076324ce891d7269fdc"
         }
     ]
 }
