@@ -1245,6 +1245,15 @@
             "track": "",
             "finish": 1,
             "race_id": "48f7cf20831623143850649401ef6dba9b2ed2caf9805d641dd96520abfb791e"
+        },
+        {
+            "date": "2026-12-28T19:07:16",
+            "elo": 1162,
+            "elo_before": 1184,
+            "change": -22,
+            "track": "",
+            "finish": 7,
+            "race_id": "bed1ac4337468af8470b7198cfdb3fdf9d908b277d37ded14f7262cffdb74327"
         }
     ],
     "Rk_44": [
@@ -2764,6 +2773,15 @@
             "track": "",
             "finish": 5,
             "race_id": "d57388a60fa52a1cd600810a4dcc79b6009d5bd5593ed759174b682e5bca4a79"
+        },
+        {
+            "date": "2026-12-28T19:07:16",
+            "elo": 1174,
+            "elo_before": 1173,
+            "change": 1,
+            "track": "",
+            "finish": 4,
+            "race_id": "bed1ac4337468af8470b7198cfdb3fdf9d908b277d37ded14f7262cffdb74327"
         }
     ],
     "ShaiGP": [
@@ -10665,6 +10683,15 @@
             "track": "",
             "finish": 2,
             "race_id": "d57388a60fa52a1cd600810a4dcc79b6009d5bd5593ed759174b682e5bca4a79"
+        },
+        {
+            "date": "2026-12-28T19:07:16",
+            "elo": 1092,
+            "elo_before": 1115,
+            "change": -23,
+            "track": "",
+            "finish": 8,
+            "race_id": "bed1ac4337468af8470b7198cfdb3fdf9d908b277d37ded14f7262cffdb74327"
         }
     ],
     "Nuno": [
@@ -12481,6 +12508,15 @@
             "track": "",
             "finish": 6,
             "race_id": "d57388a60fa52a1cd600810a4dcc79b6009d5bd5593ed759174b682e5bca4a79"
+        },
+        {
+            "date": "2026-12-28T19:07:16",
+            "elo": 965,
+            "elo_before": 984,
+            "change": -19,
+            "track": "",
+            "finish": 9,
+            "race_id": "bed1ac4337468af8470b7198cfdb3fdf9d908b277d37ded14f7262cffdb74327"
         }
     ],
     "MARCO": [
@@ -15138,6 +15174,15 @@
             "track": "",
             "finish": 12,
             "race_id": "d57388a60fa52a1cd600810a4dcc79b6009d5bd5593ed759174b682e5bca4a79"
+        },
+        {
+            "date": "2026-12-28T19:07:16",
+            "elo": 1100,
+            "elo_before": 1084,
+            "change": 16,
+            "track": "",
+            "finish": 3,
+            "race_id": "bed1ac4337468af8470b7198cfdb3fdf9d908b277d37ded14f7262cffdb74327"
         }
     ],
     "arifinekohartono": [
@@ -15596,6 +15641,15 @@
             "track": "",
             "finish": 3,
             "race_id": "d57388a60fa52a1cd600810a4dcc79b6009d5bd5593ed759174b682e5bca4a79"
+        },
+        {
+            "date": "2026-12-28T19:07:16",
+            "elo": 1191,
+            "elo_before": 1176,
+            "change": 15,
+            "track": "",
+            "finish": 2,
+            "race_id": "bed1ac4337468af8470b7198cfdb3fdf9d908b277d37ded14f7262cffdb74327"
         }
     ],
     "skalf": [
@@ -16830,6 +16884,15 @@
             "track": "",
             "finish": 1,
             "race_id": "d57388a60fa52a1cd600810a4dcc79b6009d5bd5593ed759174b682e5bca4a79"
+        },
+        {
+            "date": "2026-12-28T19:07:16",
+            "elo": 1158,
+            "elo_before": 1132,
+            "change": 26,
+            "track": "",
+            "finish": 1,
+            "race_id": "bed1ac4337468af8470b7198cfdb3fdf9d908b277d37ded14f7262cffdb74327"
         }
     ],
     "Sergi04ab": [
@@ -18296,6 +18359,15 @@
             "track": "",
             "finish": 10,
             "race_id": "e9a48fd8dea4ed14ac34736f8630dfbf61a9de7062a36cf7c3c19a8a70930449"
+        },
+        {
+            "date": "2026-12-28T19:07:16",
+            "elo": 1043,
+            "elo_before": 1046,
+            "change": -3,
+            "track": "",
+            "finish": 6,
+            "race_id": "bed1ac4337468af8470b7198cfdb3fdf9d908b277d37ded14f7262cffdb74327"
         }
     ],
     "Boxeador": [
@@ -21625,6 +21697,17 @@
             "track": "",
             "finish": 15,
             "race_id": "1fcc9b5d4abc46140fe69342b79c1c3b87cf6f9c5bd5bf8c533f0be6526f4e6c"
+        }
+    ],
+    "bart": [
+        {
+            "date": "2026-12-28T19:07:16",
+            "elo": 1009,
+            "elo_before": 1000,
+            "change": 9,
+            "track": "",
+            "finish": 5,
+            "race_id": "bed1ac4337468af8470b7198cfdb3fdf9d908b277d37ded14f7262cffdb74327"
         }
     ]
 }
