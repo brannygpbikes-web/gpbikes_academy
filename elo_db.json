@@ -534,9 +534,9 @@
         "podiums": 4
     },
     "Quidel Gaétan": {
-        "elo": 1000,
+        "elo": 998,
         "wins": 0,
-        "races": 1,
+        "races": 2,
         "podiums": 1
     },
     "Maximo Giro": {
@@ -654,10 +654,10 @@
         "podiums": 0
     },
     "Victorug0": {
-        "elo": 1006,
-        "wins": 0,
-        "races": 4,
-        "podiums": 2
+        "elo": 1032,
+        "wins": 1,
+        "races": 5,
+        "podiums": 3
     },
     "vasco19": {
         "elo": 977,
@@ -1182,10 +1182,10 @@
         "podiums": 0
     },
     "Outrunning Child Support": {
-        "elo": 1007,
+        "elo": 1024,
         "wins": 2,
-        "races": 9,
-        "podiums": 3
+        "races": 10,
+        "podiums": 4
     },
     "Milan Hunneman #6": {
         "elo": 998,
@@ -1542,15 +1542,15 @@
         "podiums": 4
     },
     "Saura": {
-        "elo": 842,
+        "elo": 825,
         "wins": 0,
-        "races": 13,
+        "races": 14,
         "podiums": 0
     },
     "GRSB27": {
-        "elo": 993,
+        "elo": 972,
         "wins": 0,
-        "races": 1,
+        "races": 2,
         "podiums": 0
     },
     "GermpiL": {
@@ -1716,9 +1716,9 @@
         "podiums": 0
     },
     "lekkerballeneten!!": {
-        "elo": 991,
+        "elo": 980,
         "wins": 0,
-        "races": 2,
+        "races": 3,
         "podiums": 2
     },
     "JZ Kubon": {
@@ -1726,5 +1726,11 @@
         "wins": 0,
         "races": 1,
         "podiums": 0
+    },
+    "mborrelld": {
+        "elo": 1008,
+        "wins": 0,
+        "races": 1,
+        "podiums": 1
     }
 }

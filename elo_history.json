@@ -12849,6 +12849,15 @@
             "track": "",
             "finish": 3,
             "race_id": "1453915cd14368712b1ed56ab25814a55142b9368d91dc152d4aad86e0c1b483"
+        },
+        {
+            "date": "2026-12-28T20:56:38",
+            "elo": 998,
+            "elo_before": 1000,
+            "change": -2,
+            "track": "",
+            "finish": 4,
+            "race_id": "7d37d019e9afe477cec604c7bf00e21f461fa6995be8260d92e2174d909ceef1"
         }
     ],
     "Maximo Giro": [
@@ -13888,6 +13897,15 @@
             "track": "",
             "finish": 2,
             "race_id": "3902f2ffc2b0a9c137916fed31ef569c0e24d0b8795ae89051ebdede68386373"
+        },
+        {
+            "date": "2026-12-28T20:56:38",
+            "elo": 1032,
+            "elo_before": 1006,
+            "change": 26,
+            "track": "",
+            "finish": 1,
+            "race_id": "7d37d019e9afe477cec604c7bf00e21f461fa6995be8260d92e2174d909ceef1"
         }
     ],
     "vasco19": [
@@ -18870,6 +18888,15 @@
             "track": "",
             "finish": 1,
             "race_id": "3902f2ffc2b0a9c137916fed31ef569c0e24d0b8795ae89051ebdede68386373"
+        },
+        {
+            "date": "2026-12-28T20:56:38",
+            "elo": 1024,
+            "elo_before": 1007,
+            "change": 17,
+            "track": "",
+            "finish": 2,
+            "race_id": "7d37d019e9afe477cec604c7bf00e21f461fa6995be8260d92e2174d909ceef1"
         }
     ],
     "Milan Hunneman #6": [
@@ -21303,6 +21330,15 @@
             "track": "",
             "finish": 6,
             "race_id": "71ad0ab71a9c9bb9ca0f0593e0097c186bd42381c0f01d64a9329db3be436880"
+        },
+        {
+            "date": "2026-12-28T20:56:38",
+            "elo": 825,
+            "elo_before": 842,
+            "change": -17,
+            "track": "",
+            "finish": 7,
+            "race_id": "7d37d019e9afe477cec604c7bf00e21f461fa6995be8260d92e2174d909ceef1"
         }
     ],
     "GRSB27": [
@@ -21314,6 +21350,15 @@
             "track": "",
             "finish": 9,
             "race_id": "6aba786fe3294b7d1ec29e132bc7d2e7c2c2080e2819ce8d2a66ec99095737cf"
+        },
+        {
+            "date": "2026-12-28T20:56:38",
+            "elo": 972,
+            "elo_before": 993,
+            "change": -21,
+            "track": "",
+            "finish": 6,
+            "race_id": "7d37d019e9afe477cec604c7bf00e21f461fa6995be8260d92e2174d909ceef1"
         }
     ],
     "GermpiL": [
@@ -21892,6 +21937,15 @@
             "track": "",
             "finish": 3,
             "race_id": "3902f2ffc2b0a9c137916fed31ef569c0e24d0b8795ae89051ebdede68386373"
+        },
+        {
+            "date": "2026-12-28T20:56:38",
+            "elo": 980,
+            "elo_before": 991,
+            "change": -11,
+            "track": "",
+            "finish": 5,
+            "race_id": "7d37d019e9afe477cec604c7bf00e21f461fa6995be8260d92e2174d909ceef1"
         }
     ],
     "JZ Kubon": [
@@ -21903,6 +21957,17 @@
             "track": "",
             "finish": 4,
             "race_id": "3902f2ffc2b0a9c137916fed31ef569c0e24d0b8795ae89051ebdede68386373"
+        }
+    ],
+    "mborrelld": [
+        {
+            "date": "2026-12-28T20:56:38",
+            "elo": 1008,
+            "elo_before": 1000,
+            "change": 8,
+            "track": "",
+            "finish": 3,
+            "race_id": "7d37d019e9afe477cec604c7bf00e21f461fa6995be8260d92e2174d909ceef1"
         }
     ]
 }
