@@ -1,11 +1,11 @@
 {
     "Miquel_Sinke60": {
-        "safety": 98,
-        "races": 49,
+        "safety": 103,
+        "races": 50,
         "contacts": 86,
-        "clean_races": 18,
+        "clean_races": 19,
         "large_lobby_clean_streak": 0,
-        "grade": "D"
+        "grade": "C"
     },
     "branny": {
         "safety": 165,
@@ -90,10 +90,10 @@
         "grade": "C"
     },
     "ShaiGP": {
-        "safety": 134,
-        "races": 24,
+        "safety": 139,
+        "races": 25,
         "contacts": 40,
-        "clean_races": 8,
+        "clean_races": 9,
         "large_lobby_clean_streak": 0,
         "grade": "B"
     },
@@ -266,10 +266,10 @@
         "grade": "C"
     },
     "sergioo14": {
-        "safety": 42,
-        "races": 92,
+        "safety": 47,
+        "races": 93,
         "contacts": 225,
-        "clean_races": 16,
+        "clean_races": 17,
         "large_lobby_clean_streak": 1,
         "grade": "E"
     },
@@ -1698,12 +1698,12 @@
         "grade": "B"
     },
     "Creisi48": {
-        "safety": 160,
-        "races": 3,
+        "safety": 165,
+        "races": 4,
         "contacts": 0,
-        "clean_races": 3,
+        "clean_races": 4,
         "large_lobby_clean_streak": 2,
-        "grade": "B"
+        "grade": "A"
     },
     "Jardoo": {
         "safety": 135,
@@ -2382,6 +2382,14 @@
         "races": 1,
         "contacts": 0,
         "clean_races": 0,
+        "large_lobby_clean_streak": 0,
+        "grade": "B"
+    },
+    "agomoto1975": {
+        "safety": 130,
+        "races": 1,
+        "contacts": 0,
+        "clean_races": 1,
         "large_lobby_clean_streak": 0,
         "grade": "B"
     }
