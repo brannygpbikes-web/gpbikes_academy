@@ -95,12 +95,7 @@
     <div class="masthead-inner">
       <a class="brand" href="./index.html">GP Bikes Academy</a>
       <nav class="menu">
-        <div class="nav-dropdown">
-          <a href="./ranked.html">Ranked</a>
-          <div class="nav-dropdown-menu" aria-label="Ranked timeframes">
-            <a href="./ranked.html">Nov 26 &ndash; Jan 27</a>
-          </div>
-        </div>
+        <a href="./ranked.html">Ranked</a>
         <a href="./weekly.html">Weekly Championship</a>
         <a href="./announcements.html">Announcements</a>
         <a href="./downloads.html" class="active">Downloads</a>
@@ -140,10 +135,9 @@
 
 </main>
 
-<script src="./ranked-nav.js"></script>
 <script>
 const DOWNLOADS_URL =
-  "./downloads.json";
+  "https://raw.githubusercontent.com/brannygpbikes-web/brannygpbikes.github.io/refs/heads/main/downloads.json";
 
 async function loadDownloads() {
   const container = document.getElementById("downloads");
@@ -152,7 +146,7 @@ async function loadDownloads() {
     const response = await fetch(
       DOWNLOADS_URL + "?v=" + Date.now(),
       {
-        cache: "no-store", signal: AbortSignal.timeout(15000)
+        cache: "no-store"
       }
     );
 

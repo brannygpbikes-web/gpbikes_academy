@@ -54,12 +54,7 @@
     <div class="masthead-inner">
       <a class="brand" href="./index.html">GP Bikes Academy</a>
       <nav class="menu">
-        <div class="nav-dropdown">
-          <a href="./ranked.html">Ranked</a>
-          <div class="nav-dropdown-menu" aria-label="Ranked timeframes">
-            <a href="./ranked.html">Nov 26 &ndash; Jan 27</a>
-          </div>
-        </div>
+        <a href="./ranked.html">Ranked</a>
         <a href="./weekly.html">Weekly Championship</a>
         <a href="./announcements.html">Announcements</a>
         <a href="./downloads.html">Downloads</a>
@@ -71,11 +66,9 @@
     <div id="info" class="info" hidden></div>
   </main>
 </div>
-<script src="./ranked-nav.js"></script>
-<script src="./reactions.js"></script>
 <script>
-const ANNOUNCEMENTS_URL = "./announcements.json";
-const DATA_BASE = "./";
+const ANNOUNCEMENTS_URL = "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/announcements.json";
+const DATA_BASE = "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/";
 const news = document.getElementById("news");
 const info = document.getElementById("info");
 let stories = null, infoReady = false;
@@ -96,9 +89,9 @@ function showStory(title) {
   if(!item){news.replaceChildren(back,make("p","note","That story could not be found."));return}
   const article=make("article","article");article.append(make("h1","",item.title||""));if(item.date)article.append(make("p","meta",item.date));article.append(make("p","body",(item.message||"").trim()));
   for(const src of item.images||[]){const img=make("img");img.src=src;img.alt="";article.append(img)}
-  const wrap=make("div","article-wrap");wrap.append(back,article);if(window.Reactions)Reactions.mount(article,Reactions.idFor(item));news.replaceChildren(wrap);window.scrollTo(0,0);
+  const wrap=make("div","article-wrap");wrap.append(back,article);news.replaceChildren(wrap);window.scrollTo(0,0);
 }
-async function loadJSON(name){try{const res=await fetch(DATA_BASE+name+"?v="+Date.now(),{cache: "no-store", signal: AbortSignal.timeout(15000)});return res.ok?await res.json():null}catch(e){return null}}
+async function loadJSON(name){try{const res=await fetch(DATA_BASE+name+"?v="+Date.now(),{cache:"no-store"});return res.ok?await res.json():null}catch(e){return null}}
 function safeExternalUrl(value){try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:""}catch(e){return ""}}
 function linkedValue(value,explicitUrl){let label=String(value||"").trim(),url=safeExternalUrl(explicitUrl||"");const m=label.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/i);if(m){label=m[1];if(!url)url=safeExternalUrl(m[2])}if(url){const a=make("a","",label);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a}return document.createTextNode(label)}
 function infoCard(title,...content){const card=make("section","info-card");card.append(make("h2","",title),...content);return card}
@@ -114,7 +107,7 @@ async function loadInfo(){
 }
 function applyInfo(){info.hidden=!infoReady||/^#story=/.test(location.hash)}
 function route(){applyInfo();if(!stories)return;const m=location.hash.match(/^#story=(.*)$/);if(!m){showFront();return}try{showStory(decodeURIComponent(m[1]))}catch(e){showFront()}}
-(async()=>{try{const res=await fetch(ANNOUNCEMENTS_URL+"?v="+Date.now(),{cache: "no-store", signal: AbortSignal.timeout(15000)});if(!res.ok)throw Error("HTTP "+res.status);stories=(await res.json()).announcements||[];route()}catch(e){news.replaceChildren(make("p","note","News could not be loaded."))}})();
+(async()=>{try{const res=await fetch(ANNOUNCEMENTS_URL+"?v="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("HTTP "+res.status);stories=(await res.json()).announcements||[];route()}catch(e){news.replaceChildren(make("p","note","News could not be loaded."))}})();
 loadInfo();window.addEventListener("hashchange",route);
 </script>
 

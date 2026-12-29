@@ -1129,36 +1129,6 @@ body::before { left:0; }
 .menu a { padding:12px 13px; font-size:16px; color:#ffffff; font-weight:bold; text-decoration:none; border-radius:4px; }
 .menu a:hover, .menu a:focus-visible, .menu a.active { background:#191919; outline:none; }
 
-/* Ranked 3-month archive dropdown */
-.nav-dropdown { position:relative; display:inline-flex; align-items:center; }
-.nav-dropdown-menu {
-    display:none;
-    position:absolute;
-    top:calc(100% + 4px);
-    left:0;
-    min-width:170px;
-    padding:6px;
-    background:#0e0e0e;
-    border:1px solid #242424;
-    border-radius:3px;
-    box-shadow:0 10px 24px rgba(0,0,0,.6);
-    z-index:1000;
-}
-.nav-dropdown-menu::before { content:""; position:absolute; top:-6px; left:0; right:0; height:6px; }
-.nav-dropdown:hover .nav-dropdown-menu,
-.nav-dropdown:focus-within .nav-dropdown-menu { display:flex; flex-direction:column; gap:2px; }
-.nav-dropdown-menu a {
-    display:block;
-    padding:9px 11px;
-    font-size:13px;
-    font-weight:bold;
-    color:#ffffff;
-    white-space:nowrap;
-}
-.nav-dropdown-menu a:hover,
-.nav-dropdown-menu a:focus-visible,
-.nav-dropdown-menu a.active { background:#191919; }
-
 /* Small-print rules block on Ranked & Weekly */
 .rules-note {
     margin-top:26px;

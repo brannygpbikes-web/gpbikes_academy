@@ -148,12 +148,7 @@
   <div class="masthead-inner">
     <a class="brand" href="./index.html">GP Bikes Academy</a>
     <nav class="menu">
-      <div class="nav-dropdown">
-        <a href="./ranked.html" class="active">Ranked</a>
-        <div class="nav-dropdown-menu" aria-label="Ranked timeframes">
-          <a href="./ranked.html">Nov 26 &ndash; Jan 27</a>
-        </div>
-      </div>
+      <a href="./ranked.html" class="active">Ranked</a>
       <a href="./weekly.html">Weekly Championship</a>
       <a href="./announcements.html">Announcements</a>
       <a href="./downloads.html">Downloads</a>
@@ -188,9 +183,8 @@
   </div>
 </main>
 
-<script src="./ranked-nav.js"></script>
 <script>
-const ANALYTICS_URL = "./race_analytics.json";
+const ANALYTICS_URL = "https://raw.githubusercontent.com/brannygpbikes-web/gpbikes_academy/main/race_analytics.json";
 let trackGroups = [];
 
 function formatLap(seconds) {
@@ -368,7 +362,7 @@ async function loadRecords() {
     let data = null;
     for (const url of [ANALYTICS_URL + cacheBuster, "./race_analytics.json" + cacheBuster]) {
       try {
-        const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(15000) });
+        const res = await fetch(url, { cache: "no-store" });
         if (res.ok) {
           data = await res.json();
           break;
