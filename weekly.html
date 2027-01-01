@@ -20,77 +20,108 @@
     .round-entry a:hover, .round-entry a:focus-visible { text-decoration:underline; text-decoration-color:#aaa; text-underline-offset:3px; }
     .championship-empty { color:#aaa; font-size:13px; }
 
-    /* Championship standings - WorldSBK inspired */
+    /* ===== Championship Standings - two column, WorldSBK inspired ===== */
     .standings {
       font-family: 'Oswald', sans-serif;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-width: 720px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 28px;
+      max-width: 980px;
     }
+
     .standing {
       display: flex;
       align-items: stretch;
-      height: 42px;
+      height: 40px;
       background: #0e0e0e;
-      box-shadow: 0 2px 8px rgba(0,0,0,.5);
+      box-shadow: 0 2px 7px rgba(0,0,0,.45);
       overflow: hidden;
     }
+
     .standing-pos {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 52px;
-      min-width: 52px;
-      background: #2a2a2e;
-      color: #f4f3f6;
-      font-size: 1.4rem;
+      width: 48px;
+      min-width: 48px;
+      background: #2c2c30;
+      color: #f0f0f0;
+      font-size: 1.35rem;
       font-weight: 700;
     }
-    .standing:first-child .standing-pos {
+
+    /* Leader gets strong red treatment */
+    .standing.is-leader .standing-pos {
       background: #c8102e;
       color: #fff;
     }
+
     .standing-info {
       flex: 1;
       min-width: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 0 18px;
+      gap: 12px;
+      padding: 0 14px;
+      background: #0e0e0e;
     }
+
     .standing-name {
-      font-size: 1.2rem;
+      font-size: 1.12rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: .5px;
-      color: #fff;
+      letter-spacing: .4px;
+      color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .standing-pts {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #fff;
-      white-space: nowrap;
+
+    .standing-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
     }
+
     .standing-gap {
       font-size: 0.95rem;
       font-weight: 500;
-      color: #aaa;
-      min-width: 48px;
+      color: #999;
+      min-width: 42px;
       text-align: right;
     }
-    .standing:first-child .standing-gap {
-      color: transparent;
+
+    .standing.is-leader .standing-gap {
+      visibility: hidden;
     }
-    @media (max-width: 600px) {
-      .standing { height: 40px; }
-      .standing-pos { width: 44px; min-width: 44px; font-size: 1.25rem; }
-      .standing-name { font-size: 1.05rem; }
-      .standing-pts { font-size: 1.05rem; }
+
+    .standing-pts {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      min-width: 58px;
+      text-align: right;
+    }
+
+    /* Leader row slightly stronger */
+    .standing.is-leader {
+      box-shadow: 0 3px 10px rgba(200,16,46,.25);
+    }
+    .standing.is-leader .standing-name {
+      font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+      .standings {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+      .standing {
+        height: 42px;
+      }
     }
   </style>
 </head>
@@ -102,7 +133,7 @@
 <main class="page"><div class="page-content">
   <div class="page-title"><div><h1>Weekly Championship</h1></div></div>
   <section class="championship-info" id="championship-info"><h2>Upcoming rounds</h2><p class="championship-empty">Loading race calendar...</p></section>
-  <h2 style="margin:28px 0 12px;font-size:18px">Championship standings</h2>
+  <h2 style="margin:28px 0 14px;font-size:18px">Championship standings</h2>
   <div id="standings" class="standings"><div class="status-message">Loading standings...</div></div>
   <div class="rules-note">
     <strong>Rules:</strong>
@@ -135,7 +166,7 @@ loadChampionship();
 
     box.replaceChildren(...list.map((r, i) => {
       const row = document.createElement("div");
-      row.className = "standing";
+      row.className = "standing" + (i === 0 ? " is-leader" : "");
 
       const pos = document.createElement("div");
       pos.className = "standing-pos";
@@ -149,9 +180,7 @@ loadChampionship();
       name.textContent = r.name;
 
       const right = document.createElement("div");
-      right.style.display = "flex";
-      right.style.alignItems = "center";
-      right.style.gap = "14px";
+      right.className = "standing-right";
 
       const gap = document.createElement("div");
       gap.className = "standing-gap";
