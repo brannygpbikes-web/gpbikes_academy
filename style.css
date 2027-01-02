@@ -1267,8 +1267,17 @@ body .player:not(.leaderboard-header) :is(.rank,.wins,.races,.podiums) { font-si
 .community-actions { display:flex; gap:6px; }
 .community-actions a, .community-actions button { display:inline-flex; align-items:center; justify-content:center; min-width:40px; height:40px; padding:0 14px; border:0; background:#0e0e0e; color:#fff; font:700 13px Arial,Helvetica,sans-serif; cursor:pointer; }
 .community-actions a:hover, .community-actions button:hover { background:#191919; }
-.train { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; padding-bottom:10px; scrollbar-width:thin; scrollbar-color:#555 transparent; }
-.train .shot { flex:0 0 min(420px,82%); scroll-snap-align:start; }
+.train-wrap { position:relative; width:100vw; margin-left:calc(50% - 50vw); }
+.train { display:flex; gap:14px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; }
+.train::-webkit-scrollbar { display:none; }
+.train .shot { flex:0 0 min(360px,72vw); }
+.train-arrow { position:absolute; top:0; bottom:0; width:72px; border:0; padding:0; color:#fff; font:300 54px/1 Arial,sans-serif; background:rgba(0,0,0,.35); opacity:.25; cursor:pointer; transition:opacity .25s, background .25s; z-index:2; }
+.train-arrow[hidden] { display:none; }
+.train-arrow.prev { left:0; }
+.train-arrow.next { right:0; }
+.train-arrow:hover, .train-arrow:focus-visible { opacity:1; background:rgba(0,0,0,.75); }
+.train-arrow:active { background:#000; }
+@media (hover:none), (max-width:700px) { .train-arrow { display:none; } }
 .shot { margin:0; background:#0e0e0e; }
 .shot img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
 .shot figcaption { min-height:38px; padding:10px 12px; background:#3a3a3a; color:#fff; font-size:13px; line-height:1.4; overflow-wrap:anywhere; }

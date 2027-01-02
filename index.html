@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GP Bikes Academy</title>
-  <link rel="stylesheet" href="./style.css?v=6">
+  <link rel="stylesheet" href="./style.css?v=7">
   <style>
     .site { position:relative; z-index:1; min-height:100vh; }
     .front { width:min(1150px, calc(100% - 32px)); margin:0 auto; padding:34px 0 70px; }
@@ -69,12 +69,14 @@
       <div class="community-head">
         <h2 class="section-label">Community photos</h2>
         <div class="community-actions">
-          <button type="button" data-scroll="-1" aria-label="Scroll photos left">&#8592;</button>
-          <button type="button" data-scroll="1" aria-label="Scroll photos right">&#8594;</button>
           <a href="./community.html">View all</a>
         </div>
       </div>
-      <div class="train" id="community-photos" tabindex="0"></div>
+      <div class="train-wrap">
+        <button type="button" class="train-arrow prev" data-scroll="-1" aria-label="Scroll photos left" hidden>&#8249;</button>
+        <div class="train" id="community-photos" tabindex="0"></div>
+        <button type="button" class="train-arrow next" data-scroll="1" aria-label="Scroll photos right" hidden>&#8250;</button>
+      </div>
     </section>
   </main>
 </div>
