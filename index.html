@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GP Bikes Academy</title>
-  <link rel="stylesheet" href="./style.css?v=5">
+  <link rel="stylesheet" href="./style.css?v=6">
   <style>
     .site { position:relative; z-index:1; min-height:100vh; }
     .front { width:min(1150px, calc(100% - 32px)); margin:0 auto; padding:34px 0 70px; }
@@ -58,12 +58,24 @@
         <a href="./weekly.html">Weekly Championship</a>
         <a href="./announcements.html">Announcements</a>
         <a href="./downloads.html">Downloads</a>
+        <a href="./community.html">Community</a>
       </nav>
     </div>
   </header>
   <main class="front">
     <div id="news"><p class="note">Loading news...</p></div>
     <div id="info" class="info" hidden></div>
+    <section class="community" id="community-strip">
+      <div class="community-head">
+        <h2 class="section-label">Community photos</h2>
+        <div class="community-actions">
+          <button type="button" data-scroll="-1" aria-label="Scroll photos left">&#8592;</button>
+          <button type="button" data-scroll="1" aria-label="Scroll photos right">&#8594;</button>
+          <a href="./community.html">View all</a>
+        </div>
+      </div>
+      <div class="train" id="community-photos" tabindex="0"></div>
+    </section>
   </main>
 </div>
 <script>
@@ -105,7 +117,7 @@ async function loadInfo(){
   if(ranked&&ranked.date===today&&(ranked.tracks||[]).length){const list=make("ul");ranked.tracks.forEach(t=>list.append(make("li","",t)));cards.push(infoCard("Ranked today",make("p","info-main",ranked.bike||""),list))}
   if(cards.length){info.replaceChildren(...cards);infoReady=true}else{info.replaceChildren();infoReady=false}applyInfo();
 }
-function applyInfo(){info.hidden=!infoReady||/^#story=/.test(location.hash)}
+function applyInfo(){document.getElementById("community-strip").hidden=/^#story=/.test(location.hash);info.hidden=!infoReady||/^#story=/.test(location.hash)}
 function route(){applyInfo();if(!stories)return;const m=location.hash.match(/^#story=(.*)$/);if(!m){showFront();return}try{showStory(decodeURIComponent(m[1]))}catch(e){showFront()}}
 (async()=>{try{const res=await fetch(ANNOUNCEMENTS_URL+"?v="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("HTTP "+res.status);stories=(await res.json()).announcements||[];route()}catch(e){news.replaceChildren(make("p","note","News could not be loaded."))}})();
 loadInfo();window.addEventListener("hashchange",route);
@@ -123,6 +135,7 @@ loadInfo();window.addEventListener("hashchange",route);
   <a href="https://www.tiktok.com/@gpbikesacademy" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok"></a>
   <a class="youtube" href="https://www.youtube.com/@Branny32" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ffffff" alt="YouTube"></a>
 </footer>
+<script src="./community.js" defer></script>
 <script src="./motion.js" defer></script>
 </body>
 </html>

@@ -39,6 +39,7 @@ hidden,[hidden]{display:none!important}
   <button data-tab="announcements" class="on">Announcements</button>
   <button data-tab="round">Next round</button>
   <button data-tab="downloads">Downloads</button>
+  <button data-tab="community">Community photos</button>
 </div>
 <div id="status" role="status">Loading...</div>
 <div id="view"></div>
@@ -54,7 +55,8 @@ const status=t=>$("status").textContent=t;
 const files={
   announcements:{path:"announcements.json",data:{announcements:[]},sha:null,dirty:false},
   round:{path:"next_round.json",data:{rounds:[],bikes:[],tracks:[]},sha:null,dirty:false},
-  downloads:{path:"downloads.json",data:{categories:[]},sha:null,dirty:false}
+  downloads:{path:"downloads.json",data:{categories:[]},sha:null,dirty:false},
+  community:{path:"community.json",data:{photos:[]},sha:null,dirty:false}
 };
 let tab="announcements", loaded=false, busy=false;
 
@@ -145,10 +147,23 @@ function renderDownloads(){
   });
   return out;
 }
+function renderCommunity(){
+  const d=files.community.data;
+  d.photos=d.photos||[];
+  const picker=el("input",{type:"file",accept:"image/*",multiple:true});
+  picker.onchange=async()=>{try{const added=[];for(const f of picker.files)added.push({image:await shrink(f),credit:""});d.photos.unshift(...added);files.community.dirty=true;render()}catch(e){status("That photo could not be read. Try a JPG or PNG.")}};
+  const out=[el("label",{},"Add photos (newest show first)",picker)];
+  d.photos.forEach((p,i)=>out.push(el("article",{},
+    el("div",{className:"photos"},el("div",{},el("img",{src:p.image.startsWith("data:")?p.image:RAW+p.image,alt:""}))),
+    field(p,"credit","Credit (name shown in the grey bar)"),
+    btn("Move up",()=>move(d.photos,i,-1)),btn("Move down",()=>move(d.photos,i,1)),
+    twice("Delete",()=>{d.photos.splice(i,1);files.community.dirty=true;render()}))));
+  return out;
+}
 function render(){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
-  const f=files[tab], list=tab==="announcements"?renderAnnouncements():tab==="round"?renderRound():renderDownloads();
-  const names={announcements:"announcements",round:"next round",downloads:"downloads"};
+  const f=files[tab], list=tab==="announcements"?renderAnnouncements():tab==="round"?renderRound():tab==="community"?renderCommunity():renderDownloads();
+  const names={announcements:"announcements",round:"next round",downloads:"downloads",community:"community photos"};
   $("view").replaceChildren(...list,el("div",{},btn("Publish "+names[tab],publish,"main"),btn("Download file",download)));
 }
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{if(busy)return;tab=b.dataset.tab;status("");render()});
@@ -159,6 +174,9 @@ function download(){
   if(tab==="announcements")f.data.announcements.forEach((item,i)=>(item.images||[]).forEach((src,n)=>{
     if(!src.startsWith("data:"))return;
     const name=Date.now()+"-"+i+"-"+n+".jpg";save(src,name);item.images[n]=name;photos++;}));
+  if(tab==="community")f.data.photos.forEach((p,i)=>{
+    if(!p.image.startsWith("data:"))return;
+    const name=Date.now()+"-community-"+i+".jpg";save(p.image,name);p.image=name;photos++;});
   save(URL.createObjectURL(new Blob([JSON.stringify(f.data,null,2)],{type:"application/json"})),f.path);
   f.dirty=false;render();
   status("Downloaded. Upload "+f.path+(photos?" and the photos":"")+" to your repo.");
@@ -176,6 +194,14 @@ async function publish(){
       const path="images/announcements/"+Date.now()+"-"+n+".jpg";
       await api(path,{message:"Add announcement photo",content:item.images[n].split(",")[1]});
       item.images[n]=path;
+    }
+    if(tab==="community")for(let n=0;n<f.data.photos.length;n++){
+      const p=f.data.photos[n];
+      if(!p.image.startsWith("data:"))continue;
+      status("Uploading photo...");
+      const path="images/community/"+Date.now()+"-"+n+".jpg";
+      await api(path,{message:"Add community photo",content:p.image.split(",")[1]});
+      p.image=path;
     }
     status("Publishing...");
     const res=await api(f.path,{message:"Update "+f.path,content:encode(JSON.stringify(f.data,null,2)+"\n"),...(f.sha?{sha:f.sha}:{})});

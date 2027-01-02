@@ -5,7 +5,8 @@
     ["#news", ".story"],
     ["#info", ".info-card"],
     [".panel", ".player:not(.leaderboard-header), .announcement, .download-item, .record-track-section"],
-    [".round-list", ".round-entry"]
+    [".round-list", ".round-entry"],
+    ["#community-photos", ".shot"]
   ];
   groups.forEach(([root, items]) => {
     document.querySelectorAll(root).forEach(box => {
