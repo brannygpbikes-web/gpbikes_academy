@@ -20,7 +20,7 @@
     .round-entry a:hover, .round-entry a:focus-visible { text-decoration:underline; text-decoration-color:#aaa; text-underline-offset:3px; }
     .championship-empty { color:#aaa; font-size:13px; }
 
-    /* ========== Stronger WorldSBK-style standings ========== */
+    /* Championship standings */
     .standings {
       font-family: 'Oswald', sans-serif;
       display: grid;
@@ -31,18 +31,15 @@
 
     .standing {
       display: grid;
-      grid-template-columns: 46px 1fr auto auto;
+      grid-template-columns: 48px 1fr auto auto;
       align-items: center;
       height: 44px;
       background: #111;
-      border-left: 4px solid #2a2a2e;
       overflow: hidden;
     }
 
-    /* Leader row */
     .standing.is-leader {
       background: linear-gradient(90deg, #1a0a0c 0%, #111 60%);
-      border-left: 4px solid #c8102e;
       box-shadow: 0 0 0 1px rgba(200,16,46,.25);
     }
 
@@ -51,7 +48,6 @@
       align-items: center;
       justify-content: center;
       height: 100%;
-      background: #1c1c1f;
       color: #eee;
       font-size: 1.45rem;
       font-weight: 700;
@@ -110,7 +106,6 @@
       font-size: 1.25rem;
     }
 
-    /* Mobile: single column */
     @media (max-width: 760px) {
       .standings {
         grid-template-columns: 1fr;
