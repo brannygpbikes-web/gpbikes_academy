@@ -7,7 +7,7 @@
 
   <title>Downloads | GP Bikes Academy Ranked</title>
 
-  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="./style.css?v=3">
 
   <style>
     .download-item { border-bottom: 1px solid #191919; }
@@ -61,7 +61,7 @@
       align-items: center;
       gap: 7px;
       padding: 8px 12px;
-      border-radius:0;
+      border-radius:3px;
       background: #ff0000;
       color: #ffffff;
       text-decoration: none;
@@ -87,8 +87,6 @@
     .setup-toggle.open .setup-arrow { border-color: #ff0000; }
   </style>
 
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Titillium+Web:wght@400;600;700&display=swap">
 </head>
 
 <body>
@@ -353,6 +351,18 @@ loadDownloads();
   <a href="https://www.tiktok.com/@gpbikesacademy" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok"></a>
   <a class="youtube" href="https://www.youtube.com/@Branny32" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ffffff" alt="YouTube"></a>
 </footer>
-<script src="./motion.js" defer></script>
+
+
+
+
+<style id="site-corner-consistency">
+  html body *, html body *::before, html body *::after {
+    border-radius: 3px !important;
+  }
+  html body input[type="search"], html body .rider-search input,
+  html body .round-entry, html body .round-list {
+    border-radius: 3px !important;
+  }
+</style>
 </body>
 </html>
