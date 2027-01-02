@@ -1173,20 +1173,6 @@ input, select, textarea, button { border-radius:0; }
   input, select, textarea { font-size:16px !important; }
   .ranked-controls .records-tab { flex:1; justify-content:center; }
 
-  /* Leaderboard: everything visible without sideways scrolling */
-  .leaderboard .player { width:auto; grid-template-columns:30px minmax(0,1fr) 62px 106px; gap:6px 8px; padding:12px 10px; }
-  .leaderboard .player > :nth-child(n+5) { grid-row:2; font-size:11px; white-space:nowrap; }
-  .leaderboard .player > :nth-child(5) { grid-column:2; }
-  .leaderboard .player > :nth-child(6) { grid-column:3; }
-  .leaderboard .player > :nth-child(7) { grid-column:4; }
-  .leaderboard .player:not(.leaderboard-header) > :nth-child(5)::before { content:"Wins "; color:#9a9a9a; font-weight:400; }
-  .leaderboard .player:not(.leaderboard-header) > :nth-child(6)::before { content:"Races "; color:#9a9a9a; font-weight:400; }
-  .leaderboard .player:not(.leaderboard-header) > :nth-child(7)::before { content:"Podiums "; color:#9a9a9a; font-weight:400; }
-  .leaderboard .leaderboard-header { font-size:9px; letter-spacing:0; }
-  .leaderboard .sort-button { min-height:28px; }
-  .leaderboard .see-stats { display:none; }
-  .leaderboard .player-name { min-width:0; }
-
   /* Lap records: one stacked block per record */
   .record-table .record-row { width:auto; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; padding:12px; }
   .record-table .record-header { display:none; }
@@ -1203,3 +1189,55 @@ input, select, textarea, button { border-radius:0; }
 
 /* ---------- NO UNDERLINES ---------- */
 html body a, html body a *, html body button, html body button * { text-decoration:none !important; }
+
+/* ==========================================================
+   TYPE HIERARCHY
+   Shade: primary = what you came for, secondary = reading text,
+   tertiary = labels and dates.
+   ========================================================== */
+:root { --t1:#ffffff; --t2:#c2c2c2; --t3:#8c8c8c; }
+
+/* 1. Page title */
+body .page-title h1, body main h1 { font-size:clamp(32px,5vw,46px); font-weight:800; line-height:1.08; letter-spacing:-.025em; color:var(--t1); }
+body .page-title p { font-size:15px; color:var(--t2); }
+
+/* 2. Section headings */
+body .panel-title > div, body .section-label, body .championship-info h2, body .info-card h2, body .subpanel-title { font-size:20px; font-weight:700; line-height:1.25; letter-spacing:-.01em; text-transform:none; color:var(--t1); }
+body .rider-heading h2 { font-size:28px; font-weight:800; letter-spacing:-.02em; }
+
+/* 3. Item titles */
+body .story h2, body .announcement-title, body .download-name, body .round-track, body .info-card .info-main { font-size:19px; font-weight:700; line-height:1.3; letter-spacing:-.01em; color:var(--t1); }
+body .lead h2 { font-size:clamp(28px,4vw,40px); font-weight:800; line-height:1.12; letter-spacing:-.025em; }
+body .article h1 { font-size:clamp(30px,4.5vw,42px); }
+
+/* 4. Reading text */
+body .story .excerpt, body .announcement-message, body .download-description, body .setup-description, body .round-meta, body .info-card p:not(.info-main), body .info-card li { font-size:15px; font-weight:400; line-height:1.6; color:var(--t2); }
+body .article .body { font-size:17px; color:#dddddd; }
+
+/* 5. Labels, dates, small print */
+body .leaderboard-header, body .record-header, body .stat-card span, body .mini-stat span, body .panel-title > span, body .record-track-races { font-size:11px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--t3); }
+body .story .date, body .article .meta, body .announcement-date, body .round-date, body .muted, body .record-session, body .record-date, body .championship-empty { font-size:12px; font-weight:400; color:var(--t3); }
+body .rules-note { color:var(--t3); }
+
+/* Data rows: name first, key number second, the rest quieter */
+body .player:not(.leaderboard-header) .rank { color:var(--t3); font-variant-numeric:tabular-nums; }
+body .player:not(.leaderboard-header) .rank:is(.rank-gold,.rank-silver,.rank-bronze) { color:#ff0000; }
+body .player:not(.leaderboard-header) .player-name { font-weight:700; color:var(--t1); }
+body .player:not(.leaderboard-header) .elo { font-weight:800; color:var(--t1); font-variant-numeric:tabular-nums; }
+body .player:not(.leaderboard-header) :is(.wins,.races,.podiums) { font-weight:400; color:var(--t2); font-variant-numeric:tabular-nums; }
+body .record-lap { font-size:17px; font-weight:800; color:var(--t1); }
+body .record-rider { font-weight:600; color:var(--t1); }
+body .record-class, body .record-bike { font-size:13px; font-weight:400; color:var(--t2); }
+body .record-track-header { font-size:15px; font-weight:700; letter-spacing:0; text-transform:none; }
+body .stat-card strong { font-weight:800; }
+
+@media (max-width:700px) {
+  body .panel-title > div, body .section-label, body .championship-info h2, body .info-card h2 { font-size:18px; }
+  body .story h2, body .announcement-title, body .download-name, body .round-track, body .info-card .info-main { font-size:17px; }
+  body .lead h2 { font-size:28px; }
+  body .download-description, body .setup-description { font-size:13px; }
+  body .leaderboard-header { font-size:10px; }
+}
+body .player:not(.leaderboard-header) .player-name { font-size:15px; }
+body .player:not(.leaderboard-header) .elo { font-size:15px; }
+body .player:not(.leaderboard-header) :is(.rank,.wins,.races,.podiums) { font-size:13px; }
